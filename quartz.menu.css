@@ -371,3 +371,11 @@ select {
   background: var(--q-play-fill-hover);
   color: var(--q-on-play);
 }
+
+/* High contrast mode replaces background colors, so the checked marker is
+   redrawn with a system color. */
+@media (forced-colors: active) {
+  .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked::before {
+    background: Highlight;
+  }
+}

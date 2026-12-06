@@ -652,6 +652,12 @@ select {
   color: var(--q-text-primary);
 }
 
+/* Steam also fills any hovered child of the selected row, which painted the
+   inner row element blue while the pointer was over it. */
+._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9._1UBpAXP408Ez_L_mXhW5Q9 :hover {
+  background-color: transparent;
+}
+
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9::before {
   content: "";
   position: absolute;
@@ -663,6 +669,20 @@ select {
   border-radius: 2px;
   background-color: var(--q-accent-fill);
   pointer-events: none;
+}
+
+/* High contrast mode drops box shadows and replaces background colors, which
+   would hide the search focus edge and the selected row marker. System colors
+   survive, so both are redrawn with them. */
+@media (forced-colors: active) {
+  ._20QAC4WMXm8qFE8waUT5oo:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9::before {
+    background-color: Highlight;
+  }
 }
 
 /* Library home. The What's New row, the Add shelf row and the shelves below
@@ -1799,4 +1819,12 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Play, .Launch, .Stream, .Connect, .PlayMusic):active {
   background: var(--q-play-fill-hover);
   color: var(--q-on-play);
+}
+
+/* High contrast mode replaces background colors, so the checked marker is
+   redrawn with a system color. */
+@media (forced-colors: active) {
+  .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked::before {
+    background: Highlight;
+  }
 }

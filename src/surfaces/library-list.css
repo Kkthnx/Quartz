@@ -256,6 +256,12 @@
   color: var(--q-text-primary);
 }
 
+/* Steam also fills any hovered child of the selected row, which painted the
+   inner row element blue while the pointer was over it. */
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"][q="GameListEntryContainer.Selected"] :hover {
+  background-color: transparent;
+}
+
 [q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"]::before {
   content: "";
   position: absolute;
@@ -267,4 +273,18 @@
   border-radius: 2px;
   background-color: var(--q-accent-fill);
   pointer-events: none;
+}
+
+/* High contrast mode drops box shadows and replaces background colors, which
+   would hide the search focus edge and the selected row marker. System colors
+   survive, so both are redrawn with them. */
+@media (forced-colors: active) {
+  [q="AdvancedSearchContainer.Container"]:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  [q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"]::before {
+    background-color: Highlight;
+  }
 }
