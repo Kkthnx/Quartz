@@ -155,8 +155,10 @@
   background: var(--q-stroke-control) !important;
 }
 
-/* Submenus that open inside a list instead of as their own popup. */
-[q="ContextMenuPopup.PopoutSubMenu"] [q="ContextMenuPopup.PopoutSubMenuItems"] {
+/* Submenus that open inside a list instead of as their own popup. The rule
+   sits under the menu class, so a main window view that reuses these names
+   never matches it. */
+[q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.PopoutSubMenu"] [q="ContextMenuPopup.PopoutSubMenuItems"] {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: var(--q-shadow-overlay);

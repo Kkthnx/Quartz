@@ -106,9 +106,46 @@
   background: var(--q-surface-hover);
 }
 
+/* Focus. Steam makes the pair of parts one focus target and clips its box with
+   overflow hidden, so the base ring, which sits 2px outside, was cut off and
+   keyboard focus left no mark. The ring moves to the box that clips, which
+   can draw its own outline outside itself. */
+:is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Control:has(.DialogToggleField_OptionPanel:focus-visible) {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+:is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_OptionPanel:focus-visible {
+  outline: none;
+}
+
 /* The panel title is a sticky strip that fades the rows scrolling under it.
    Steam paints it navy, so it takes the panel color and feathers with it. */
 .MillenniumDesktopSidebar .MillenniumDesktopSidebar_Title.MillenniumDesktopSidebar_Title {
   background: var(--sidebar-bg);
   box-shadow: 0 0 7px 12px var(--sidebar-bg);
+}
+
+/* High contrast mode replaces backgrounds and drops box shadows, so the switch
+   lost its edge and the fill that marks the chosen part, and OFF and ON looked
+   identical. The box gets an outline unless it holds focus, which draws its own
+   ring above, and the chosen part is a selection color fill. A disabled switch
+   marks its chosen part in the disabled text color. */
+@media (forced-colors: active) {
+  :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Control.DialogToggleField_Control:not(:has(.DialogToggleField_OptionPanel:focus-visible)) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Option.DialogToggleField_Option.DialogToggleField_Option.Active.Active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField.Disabled .DialogToggleField_Option.DialogToggleField_Option.DialogToggleField_Option.Active {
+    forced-color-adjust: none;
+    background: GrayText;
+    color: Canvas;
+  }
 }

@@ -1875,7 +1875,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-stroke-control) !important;
 }
 
-.Baq37ml_4RsqEDikF0aIo ._2fZ_eG4hoUgJoNBzVAW8wq {
+.PP7LM0Ow1K5qkR8WElLpt .Baq37ml_4RsqEDikF0aIo ._2fZ_eG4hoUgJoNBzVAW8wq {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: var(--q-shadow-overlay);
@@ -2027,6 +2027,10 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-text-secondary);
 }
 
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .eKmEXJCm_lgme24Fp_HWt.aIeh3X5T2M074RLW1qn6_ :is(._3jMlJm4PQCA8SfNlUR99Fo, ._1W1to_azoBRG95oNAFpf9Q) {
+  color: var(--q-text-disabled);
+}
+
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .Detail {
   font-size: 12px;
   line-height: 16px;
@@ -2117,29 +2121,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
 
-.MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
-  background: var(--q-surface-card);
-  color: var(--q-text-secondary);
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.MillenniumWindow_GameProperties .BetaRow.OddRow.OddRow.OddRow {
-  background: var(--q-bg-base);
-}
-
-.MillenniumWindow_GameProperties .BetaRow.EvenRow.EvenRow.EvenRow {
-  background: var(--q-surface-card);
-}
-
-.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow:hover {
-  background: var(--q-surface-hover);
-}
-
-.MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
-  border-inline-start-color: var(--q-accent-fill);
-}
-
 @media (forced-colors: active) {
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
     outline: 1px solid ButtonText;
@@ -2147,6 +2128,10 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   }
 
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+    background: ButtonText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo:hover ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
     background: ButtonText;
   }
 
@@ -2249,7 +2234,35 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-surface-hover);
 }
 
+:is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Control:has(.DialogToggleField_OptionPanel:focus-visible) {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+:is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_OptionPanel:focus-visible {
+  outline: none;
+}
+
 .MillenniumDesktopSidebar .MillenniumDesktopSidebar_Title.MillenniumDesktopSidebar_Title {
   background: var(--sidebar-bg);
   box-shadow: 0 0 7px 12px var(--sidebar-bg);
+}
+
+@media (forced-colors: active) {
+  :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Control.DialogToggleField_Control:not(:has(.DialogToggleField_OptionPanel:focus-visible)) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Option.DialogToggleField_Option.DialogToggleField_Option.Active.Active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField.Disabled .DialogToggleField_Option.DialogToggleField_Option.DialogToggleField_Option.Active {
+    forced-color-adjust: none;
+    background: GrayText;
+    color: Canvas;
+  }
 }

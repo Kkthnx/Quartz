@@ -1,8 +1,11 @@
-/* Steam settings and game properties. Both windows use one paged dialog, a
-   page list on the left and a page on the right, so they share these rules.
-   The scope is the window class Millennium puts on the html element, one for
-   settings and one for properties. Controls inside the pages come from
-   dialogs.css.
+/* The paged dialog shared by the Steam settings window, the game properties
+   window and Millennium's own pages. Each is a page list on the left and a
+   page on the right, so they share one set of rules. The scope list names the
+   window class Millennium puts on the html element for settings and for
+   properties, plus the two containers Millennium's pages render in, and the
+   popup and main entries both import this file. Controls inside the pages come
+   from controls.css and text and surfaces that only the two Steam windows use
+   are in dialogs.css, which the main entry does not load.
 
    Hierarchy. The window and the page list sit on the layer step, the page on
    the base step, and the rows on the card step, so each level reads as one
@@ -114,6 +117,12 @@
   color: var(--q-text-secondary);
 }
 
+/* A disabled row keeps its label and description in the disabled text role.
+   Steam greys them with a blue grey at one class more than the rules above. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="Field"][q="GamepadDialogContent.Disabled"] :is([q="GamepadDialogContent.FieldLabel"], [q="FieldDescription"]) {
+  color: var(--q-text-disabled);
+}
+
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .Detail {
   font-size: 12px;
   line-height: 16px;
@@ -215,38 +224,12 @@
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
 
-/* Game versions list in properties. Steam paints the header and the striped
-   rows in blue greys. The header takes the card step and the rows alternate
-   between the base and card steps. The selected row's 3px start edge bar is the
-   left border Steam gives its radio cell, recolored to the accent. It is the
-   only bar, so no second one is drawn. */
-.MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
-  background: var(--q-surface-card);
-  color: var(--q-text-secondary);
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.MillenniumWindow_GameProperties .BetaRow.OddRow.OddRow.OddRow {
-  background: var(--q-bg-base);
-}
-
-.MillenniumWindow_GameProperties .BetaRow.EvenRow.EvenRow.EvenRow {
-  background: var(--q-surface-card);
-}
-
-.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow:hover {
-  background: var(--q-surface-hover);
-}
-
-.MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
-  border-inline-start-color: var(--q-accent-fill);
-}
-
 /* High contrast mode replaces backgrounds and drops box shadows, which left the
    toggle track, its knob and the active page bar with nothing to draw. Each one
    is redrawn from system colors. The knob and bar are system color fills, which
-   the mode keeps, and the track gets an outline. */
+   the mode keeps, and the track gets an outline. The off knob has a hover copy
+   because the hover rule above carries one more pseudo class than the plain
+   knob, and without it a hovered off knob would lose its fill and vanish. */
 @media (forced-colors: active) {
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
     outline: 1px solid ButtonText;
@@ -254,6 +237,10 @@
   }
 
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+    background: ButtonText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"]:hover [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
     background: ButtonText;
   }
 

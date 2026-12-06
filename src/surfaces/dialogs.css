@@ -123,3 +123,217 @@
 .ModalDialogPopup [q="ExePath"] {
   color: var(--q-text-tertiary);
 }
+
+/* Settings and properties pages. Steam colors their text in two greys and a
+   light blue, and sets blue tracks, a navy card and a dark table edge. All of
+   them become the Quartz text roles and steps. The page body sets the grey
+   that most text inherits, so it moves to secondary text and the labels that
+   Steam lifts to light grey move to primary text. Each rule doubles its class
+   to outweigh Steam's two and three class rules. */
+.ModalDialogPopup .DialogBody.DialogBody {
+  color: var(--q-text-secondary);
+}
+
+.ModalDialogPopup .SettingsDialogDescriptionText.SettingsDialogDescriptionText,
+.ModalDialogPopup :is(.EntryValue, .SteamCloudUsage, .BrowseDiskSizeLabel, .BetaLastUpdated, .DropDownLabelDescription, .DefaultOptionText, .BuildInfo.BuildInfo, .SpecialSectionText.SpecialSectionText.SpecialSectionText.SpecialSectionText) {
+  color: var(--q-text-secondary);
+}
+
+.ModalDialogPopup .SettingsDialogBodyText.SettingsDialogBodyText,
+.ModalDialogPopup :is(.BetaLabel, .DropDownLabelTitle, .DriveUsageNumber) {
+  color: var(--q-text-primary);
+}
+
+.ModalDialogPopup :is(.BetaName.BetaName.BetaName, .SteamInputStatusGrid .SteamInputStatus.SteamInputStatus.SteamInputStatus) {
+  color: var(--q-text-primary);
+}
+
+/* Storage page and the fat buttons on the account page. Steam sets these at
+   three and four classes under the page, so the doubled classes go one higher.
+   The grey on the amounts and the drive path was too dim to read, so they take
+   secondary text. A hovered row lifts its text to primary. */
+.ModalDialogPopup .AppsGrid :is(.AppUsageText.AppUsageText.AppUsageText, .AppUsageValue.AppUsageValue.AppUsageValue),
+.ModalDialogPopup .AppsGrid .AppHeaderValue.AppHeaderValue,
+.ModalDialogPopup .DriveUsage .DriveName.DriveName {
+  color: var(--q-text-secondary);
+}
+
+.ModalDialogPopup .AppsGrid .AppBodyLeft .AppInfo .AppUsageLink:hover :is(.AppUsageText, .AppUsageValue),
+.ModalDialogPopup .AppsGrid .AppBodyLeft .AppInfo .SpecialSectionText:hover {
+  color: var(--q-text-primary);
+}
+
+.ModalDialogPopup .AppsGrid .AppHeader .Rule.Rule {
+  background-color: var(--q-stroke-subtle);
+}
+
+.ModalDialogPopup .DriveSettingsButton.DriveSettingsButton {
+  background-color: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  color: var(--q-text-primary);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+.ModalDialogPopup .DriveSettingsButton.DriveSettingsButton:hover {
+  background-color: var(--q-surface-hover);
+}
+
+.ModalDialogPopup button.FatButton.FatButton:not(.FatButtonFocus) .Details.Details {
+  color: var(--q-text-secondary);
+}
+
+/* Links and the values that act as links. Steam colors them light blue, grey
+   or light grey by page, and brightens some on hover. */
+.ModalDialogPopup :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .SteamInputLink, .LearnMore, .ConfigureMic) {
+  color: var(--q-accent-text);
+}
+
+.ModalDialogPopup :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .SteamInputLink, .LearnMore, .ConfigureMic):hover {
+  color: var(--q-text-primary);
+}
+
+/* Surfaces. The update timing card is a card step, the microphone level track
+   is the control edge step with the accent for its fill, which Steam sets as an
+   inline blue through a variable, and the controller list is a card. */
+.ModalDialogPopup .FakeContainer.FakeContainer {
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+.ModalDialogPopup .ProgressBar.ProgressBar {
+  --gpColor-Blue: var(--q-accent-fill);
+  background: var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+}
+
+.ModalDialogPopup .DialogBody .SteamInputStatusGrid.SteamInputStatusGrid {
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+.ModalDialogPopup .SteamInputStatusGrid .ControllerPip.ControllerPip.ControllerConnected {
+  background-color: var(--q-accent-fill);
+  filter: none;
+}
+
+.ModalDialogPopup .SectionTopLine.SectionTopLine.SectionTopLine {
+  border-top-color: var(--q-stroke-subtle);
+}
+
+/* Select box, used for the notification delivery choices. It is a combobox
+   that takes its colors from variables, so the variables are set and the edge
+   matches the dropdown button in controls.css. */
+.ModalDialogPopup .ControlBox.Variant-basic.Variant-basic {
+  --bg-color: var(--q-surface-card);
+  --bg-color-hover: var(--q-surface-hover);
+  --bg-color-focus: var(--q-surface-hover);
+  --bg-color-active: var(--q-surface-pressed);
+  --text-color: var(--q-text-primary);
+  --color-text-body-title: var(--q-text-primary);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+/* Radio buttons are the native control, so the accent color paints the dot. */
+.ModalDialogPopup input[type="radio"] {
+  accent-color: var(--q-accent-fill);
+}
+
+/* Account card. Steam tints the name and the status line by online state, so
+   the tints map to the Quartz status roles. The state classes sit on the label
+   holder, away sits next to online and is weighed above it. */
+.MillenniumWindow_Settings .online [q="statusAndName.playerName"],
+.MillenniumWindow_Settings .online [q="statusAndName.gameName"][q="statusAndName.gameName"] {
+  color: var(--q-status-online);
+}
+
+.MillenniumWindow_Settings .online.awayOrSnooze [q="statusAndName.playerName"],
+.MillenniumWindow_Settings .online.awayOrSnooze [q="statusAndName.gameName"][q="statusAndName.gameName"] {
+  color: var(--q-status-away);
+}
+
+.MillenniumWindow_Settings .offline [q="statusAndName.playerName"],
+.MillenniumWindow_Settings .offline [q="statusAndName.gameName"][q="statusAndName.gameName"] {
+  color: var(--q-status-offline);
+}
+
+.MillenniumWindow_Settings .ingame [q="statusAndName.playerName"],
+.MillenniumWindow_Settings .ingame [q="statusAndName.gameName"][q="statusAndName.gameName"] {
+  color: var(--q-status-ingame);
+}
+
+.MillenniumWindow_Settings [q="statusAndName.playerNickname"][q="statusAndName.playerNickname"] {
+  color: var(--q-text-tertiary);
+}
+
+/* Window root. Steam makes the whole dialog a focus target, so the keyboard
+   ring is drawn outside a box the size of the window and never shows. The
+   content layer also covers any ring drawn just inside it. A pseudo element
+   on top of the content draws the ring inside the window edge instead. */
+.ModalDialogPopup .ModalPosition:focus-visible {
+  outline: none;
+}
+
+.ModalDialogPopup .ModalPosition:focus-visible::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: -2px;
+}
+
+/* Game versions list in properties. Steam paints the header and the striped
+   rows in blue greys and edges the table in near black. The header takes the card step and the rows alternate
+   between the base and card steps. The selected row's 3px start edge bar is the
+   left border Steam gives its radio cell, recolored to the accent. It is the
+   only bar, so no second one is drawn. */
+.MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
+  background: var(--q-surface-card);
+  color: var(--q-text-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.MillenniumWindow_GameProperties .BetaRow.OddRow.OddRow.OddRow {
+  background: var(--q-bg-base);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.EvenRow.EvenRow.EvenRow {
+  background: var(--q-surface-card);
+}
+
+.MillenniumWindow_GameProperties .BetasTable.BetasTable.BetasTable {
+  border-color: var(--q-stroke-control);
+  box-shadow: none;
+}
+
+.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow:hover {
+  background: var(--q-surface-hover);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
+  border-inline-start-color: var(--q-accent-fill);
+}
+
+
+/* High contrast mode drops box shadows and replaces background colors, so the
+   select box and the drive menu button keep an edge as an outline unless they
+   hold focus, and the focus ring stays. The level bar gets an outline and its
+   fill, which Steam sets inline through a variable, becomes the selection
+   color. */
+@media (forced-colors: active) {
+  .ModalDialogPopup :is(.ControlBox.Variant-basic.Variant-basic, .DriveSettingsButton.DriveSettingsButton):not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  .ModalDialogPopup .ProgressBar.ProgressBar {
+    --gpColor-Blue: Highlight;
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+}

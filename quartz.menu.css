@@ -254,7 +254,7 @@ select {
   background: var(--q-stroke-control) !important;
 }
 
-.Baq37ml_4RsqEDikF0aIo ._2fZ_eG4hoUgJoNBzVAW8wq {
+.PP7LM0Ow1K5qkR8WElLpt .Baq37ml_4RsqEDikF0aIo ._2fZ_eG4hoUgJoNBzVAW8wq {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: var(--q-shadow-overlay);
@@ -310,5 +310,34 @@ select {
 @media (forced-colors: active) {
   .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked::before {
     background: Highlight;
+  }
+}
+
+.HoGkIKTQnkTEFGjqO-GMl :is(._11phBiBefcVQdzrnrezkKa, ._2jphjrSifC6orDT4g_7Wd) {
+  color: var(--q-accent-text);
+}
+
+.MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva._1oERP7bVictkby2hP4BBva {
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  color: var(--q-text-primary);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+.MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva._1oERP7bVictkby2hP4BBva:hover {
+  background: var(--q-surface-hover);
+}
+
+.MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva._1oERP7bVictkby2hP4BBva:active {
+  background: var(--q-surface-pressed);
+}
+
+@media (forced-colors: active) {
+  .MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva._1oERP7bVictkby2hP4BBva:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
   }
 }

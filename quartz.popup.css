@@ -232,6 +232,183 @@ select {
   color: var(--q-text-tertiary);
 }
 
+.ModalDialogPopup .DialogBody.DialogBody {
+  color: var(--q-text-secondary);
+}
+
+.ModalDialogPopup .SettingsDialogDescriptionText.SettingsDialogDescriptionText,
+.ModalDialogPopup :is(.EntryValue, .SteamCloudUsage, .BrowseDiskSizeLabel, .BetaLastUpdated, .DropDownLabelDescription, .DefaultOptionText, .BuildInfo.BuildInfo, .SpecialSectionText.SpecialSectionText.SpecialSectionText.SpecialSectionText) {
+  color: var(--q-text-secondary);
+}
+
+.ModalDialogPopup .SettingsDialogBodyText.SettingsDialogBodyText,
+.ModalDialogPopup :is(.BetaLabel, .DropDownLabelTitle, .DriveUsageNumber) {
+  color: var(--q-text-primary);
+}
+
+.ModalDialogPopup :is(.BetaName.BetaName.BetaName, .SteamInputStatusGrid .SteamInputStatus.SteamInputStatus.SteamInputStatus) {
+  color: var(--q-text-primary);
+}
+
+.ModalDialogPopup .AppsGrid :is(.AppUsageText.AppUsageText.AppUsageText, .AppUsageValue.AppUsageValue.AppUsageValue),
+.ModalDialogPopup .AppsGrid .AppHeaderValue.AppHeaderValue,
+.ModalDialogPopup .DriveUsage .DriveName.DriveName {
+  color: var(--q-text-secondary);
+}
+
+.ModalDialogPopup .AppsGrid .AppBodyLeft .AppInfo .AppUsageLink:hover :is(.AppUsageText, .AppUsageValue),
+.ModalDialogPopup .AppsGrid .AppBodyLeft .AppInfo .SpecialSectionText:hover {
+  color: var(--q-text-primary);
+}
+
+.ModalDialogPopup .AppsGrid .AppHeader .Rule.Rule {
+  background-color: var(--q-stroke-subtle);
+}
+
+.ModalDialogPopup .DriveSettingsButton.DriveSettingsButton {
+  background-color: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  color: var(--q-text-primary);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+.ModalDialogPopup .DriveSettingsButton.DriveSettingsButton:hover {
+  background-color: var(--q-surface-hover);
+}
+
+.ModalDialogPopup button.FatButton.FatButton:not(.FatButtonFocus) .Details.Details {
+  color: var(--q-text-secondary);
+}
+
+.ModalDialogPopup :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .SteamInputLink, .LearnMore, .ConfigureMic) {
+  color: var(--q-accent-text);
+}
+
+.ModalDialogPopup :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .SteamInputLink, .LearnMore, .ConfigureMic):hover {
+  color: var(--q-text-primary);
+}
+
+.ModalDialogPopup .FakeContainer.FakeContainer {
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+.ModalDialogPopup .ProgressBar.ProgressBar {
+  --gpColor-Blue: var(--q-accent-fill);
+  background: var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+}
+
+.ModalDialogPopup .DialogBody .SteamInputStatusGrid.SteamInputStatusGrid {
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+.ModalDialogPopup .SteamInputStatusGrid .ControllerPip.ControllerPip.ControllerConnected {
+  background-color: var(--q-accent-fill);
+  filter: none;
+}
+
+.ModalDialogPopup .SectionTopLine.SectionTopLine.SectionTopLine {
+  border-top-color: var(--q-stroke-subtle);
+}
+
+.ModalDialogPopup .ControlBox.Variant-basic.Variant-basic {
+  --bg-color: var(--q-surface-card);
+  --bg-color-hover: var(--q-surface-hover);
+  --bg-color-focus: var(--q-surface-hover);
+  --bg-color-active: var(--q-surface-pressed);
+  --text-color: var(--q-text-primary);
+  --color-text-body-title: var(--q-text-primary);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+.ModalDialogPopup input[type="radio"] {
+  accent-color: var(--q-accent-fill);
+}
+
+.MillenniumWindow_Settings .online .nOdcT-MoOaXGePXLyPe0H,
+.MillenniumWindow_Settings .online ._1cB0qtF0paHWWyj1XNcnbG._1cB0qtF0paHWWyj1XNcnbG {
+  color: var(--q-status-online);
+}
+
+.MillenniumWindow_Settings .online.awayOrSnooze .nOdcT-MoOaXGePXLyPe0H,
+.MillenniumWindow_Settings .online.awayOrSnooze ._1cB0qtF0paHWWyj1XNcnbG._1cB0qtF0paHWWyj1XNcnbG {
+  color: var(--q-status-away);
+}
+
+.MillenniumWindow_Settings .offline .nOdcT-MoOaXGePXLyPe0H,
+.MillenniumWindow_Settings .offline ._1cB0qtF0paHWWyj1XNcnbG._1cB0qtF0paHWWyj1XNcnbG {
+  color: var(--q-status-offline);
+}
+
+.MillenniumWindow_Settings .ingame .nOdcT-MoOaXGePXLyPe0H,
+.MillenniumWindow_Settings .ingame ._1cB0qtF0paHWWyj1XNcnbG._1cB0qtF0paHWWyj1XNcnbG {
+  color: var(--q-status-ingame);
+}
+
+.MillenniumWindow_Settings ._2saJTAocZ9TnYXTGvnqUMC._2saJTAocZ9TnYXTGvnqUMC {
+  color: var(--q-text-tertiary);
+}
+
+.ModalDialogPopup .ModalPosition:focus-visible {
+  outline: none;
+}
+
+.ModalDialogPopup .ModalPosition:focus-visible::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: -2px;
+}
+
+.MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
+  background: var(--q-surface-card);
+  color: var(--q-text-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.MillenniumWindow_GameProperties .BetaRow.OddRow.OddRow.OddRow {
+  background: var(--q-bg-base);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.EvenRow.EvenRow.EvenRow {
+  background: var(--q-surface-card);
+}
+
+.MillenniumWindow_GameProperties .BetasTable.BetasTable.BetasTable {
+  border-color: var(--q-stroke-control);
+  box-shadow: none;
+}
+
+.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow:hover {
+  background: var(--q-surface-hover);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
+  border-inline-start-color: var(--q-accent-fill);
+}
+
+@media (forced-colors: active) {
+  .ModalDialogPopup :is(.ControlBox.Variant-basic.Variant-basic, .DriveSettingsButton.DriveSettingsButton):not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  .ModalDialogPopup .ProgressBar.ProgressBar {
+    --gpColor-Blue: Highlight;
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+}
+
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton {
   --q-btn-fg: var(--q-text-primary);
   --q-btn-bg: var(--q-surface-card);
@@ -499,6 +676,10 @@ select {
   color: var(--q-text-secondary);
 }
 
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .eKmEXJCm_lgme24Fp_HWt.aIeh3X5T2M074RLW1qn6_ :is(._3jMlJm4PQCA8SfNlUR99Fo, ._1W1to_azoBRG95oNAFpf9Q) {
+  color: var(--q-text-disabled);
+}
+
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .Detail {
   font-size: 12px;
   line-height: 16px;
@@ -589,29 +770,6 @@ select {
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
 
-.MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
-  background: var(--q-surface-card);
-  color: var(--q-text-secondary);
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.MillenniumWindow_GameProperties .BetaRow.OddRow.OddRow.OddRow {
-  background: var(--q-bg-base);
-}
-
-.MillenniumWindow_GameProperties .BetaRow.EvenRow.EvenRow.EvenRow {
-  background: var(--q-surface-card);
-}
-
-.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow:hover {
-  background: var(--q-surface-hover);
-}
-
-.MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
-  border-inline-start-color: var(--q-accent-fill);
-}
-
 @media (forced-colors: active) {
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
     outline: 1px solid ButtonText;
@@ -619,6 +777,10 @@ select {
   }
 
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+    background: ButtonText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo:hover ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
     background: ButtonText;
   }
 
