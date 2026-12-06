@@ -1596,9 +1596,10 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
    window itself is the menu. The library menu opens inside the main window,
    so this file loads in both entries.
 
-   Steam's menus take focus on the popup itself and never move it between
-   items. Arrow keys do not step through items, so there is no per-item focus
-   to show. Hover and the open-submenu class carry the highlight. */
+   Observed with a menu window open and raw key events sent (arrows, Home,
+   End, Tab, Escape). Focus stayed on the popup, no item took it and no item
+   gained a state class. Hover and the active class on an open submenu
+   parent carry the highlight. */
 
 /* Window mode. The menu windows are sized to the popup, so nothing around it
    may paint. Steam adds no shadow here and the window edge would cut one off. */
@@ -1686,10 +1687,25 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   cursor: default;
 }
 
-/* Checked items. Steam colors the text blue and shows a 4px bar that its own
-   selector never reveals, so the accent text carries the state. */
+/* Checked items. Steam colors the text blue and has a 4px bar that its own
+   selector never reveals. Accent text plus a 3px accent marker at the start
+   edge shows the state without color alone. The marker is positioned out of
+   flow, so checked and unchecked rows keep the same size. */
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked {
+  position: relative;
   color: var(--q-accent-text);
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: var(--q-accent-fill);
 }
 
 /* Section headers are labels, not targets. */
