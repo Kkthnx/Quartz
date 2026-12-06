@@ -9,13 +9,13 @@
    solid step above the one behind it. */
 
 /* Page list. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListColumn"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListColumn"] {
   background: var(--q-bg-layer);
   box-shadow: inset -1px 0 0 var(--q-stroke-control);
 }
 
 /* The title is the game name in properties, so it wraps instead of cutting. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_Title"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_Title"] {
   font-family: var(--q-font-display);
   font-size: 18px;
   font-weight: 600;
@@ -29,7 +29,7 @@
    hover fill instead, and the selected one adds the 3px accent bar that the
    library list uses. The bar is a pseudo element so it needs no extra
    markup. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"] {
   position: relative;
   margin-inline: 8px;
   padding-block: calc(10px * var(--q-density));
@@ -41,18 +41,18 @@
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"]:hover,
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"][q="ResponsivePageList.Active"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"]:hover,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"][q="ResponsivePageList.Active"] {
   background: var(--q-surface-hover);
   color: var(--q-text-primary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"]:hover [q="ResponsivePageList.PageListItem_Icon"],
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"] [q="ResponsivePageList.PageListItem_Icon"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"]:hover [q="ResponsivePageList.PageListItem_Icon"],
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"] [q="ResponsivePageList.PageListItem_Icon"] {
   color: var(--q-text-primary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"]::before {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"]::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
@@ -64,28 +64,28 @@
   background: var(--q-accent-fill);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="PageListSeparator"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="PageListSeparator"] {
   background: var(--q-stroke-control);
 }
 
 /* Page. Steam paints a gradient behind the column and a blue-grey fill on the
    page itself. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingDialog_ContentColumn"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingDialog_ContentColumn"] {
   background: var(--q-bg-base);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageContent"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageContent"] {
   background: none;
 }
 
 /* Page title, 20px on 28px. The doubled class outweighs Steam's paged
    dialog title rule. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogHeader.DialogHeader.DialogHeader.DialogHeader {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .DialogHeader.DialogHeader.DialogHeader.DialogHeader {
   margin-block: 8px 16px;
 }
 
 /* Section headings, 14px at weight 600. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SettingsDialogSubHeader {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SettingsDialogSubHeader {
   font-family: var(--q-font-text);
   font-size: 14px;
   font-weight: 600;
@@ -95,34 +95,34 @@
 
 /* Rows. Each setting is a card with the overlay-free control radius. Label
    is primary at 14px and its description is secondary at 12px. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Field"][q="GamepadDialogContent.Background"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="Field"][q="GamepadDialogContent.Background"] {
   background: var(--q-surface-card);
   border-radius: var(--q-radius-control);
   padding-block: calc(12px * var(--q-density));
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.FieldLabel"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.FieldLabel"] {
   font-family: var(--q-font-text);
   font-size: 14px;
   line-height: 20px;
   color: var(--q-text-primary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="FieldDescription"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="FieldDescription"] {
   font-size: 12px;
   line-height: 16px;
   color: var(--q-text-secondary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .Detail {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .Detail {
   font-size: 12px;
   line-height: 16px;
   color: var(--q-text-secondary);
 }
 
 /* Links and highlighted values. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SettingsLink,
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="BlueHighlight"][q="BlueHighlight"][q="BlueHighlight"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SettingsLink,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="BlueHighlight"][q="BlueHighlight"][q="BlueHighlight"] {
   color: var(--q-accent-text);
 }
 
@@ -130,31 +130,31 @@
    the accent track with a dark knob. Steam slides a blue layer under a 22px
    knob, so the layer here only fades and the knob is smaller, which keeps a
    even 4px gap on both ends. Disabled dims the whole toggle. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Toggle"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Toggle"] {
   box-shadow: none;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
   background: none;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
   background: var(--q-accent-fill);
   transform: none;
   opacity: 0;
   transition: opacity 100ms ease-out;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
   box-shadow: none;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
   opacity: 1;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
   top: 4px;
   bottom: 4px;
   left: 4px;
@@ -164,39 +164,39 @@
   transition: transform 100ms ease-out, background-color 100ms ease-out;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"]:hover [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"]:hover [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
   background: var(--q-text-primary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
   background: var(--q-on-accent);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Disabled"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Disabled"] {
   opacity: 0.5;
 }
 
 /* Segmented choice, such as the library display size. Selection is the
    accent fill. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="Group"] {
   background: var(--q-surface-card);
   border-radius: var(--q-radius-control);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group.Button"][q="Group.Button"] {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="Group.Button"][q="Group.Button"] {
   color: var(--q-text-secondary);
   background: none;
   border-radius: var(--q-radius-control);
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group.Button"][q="Group.Button"]:hover {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="Group.Button"][q="Group.Button"]:hover {
   color: var(--q-text-primary);
   background: var(--q-surface-hover);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group.Button"][q="Group.Active"][q="Group.Active"],
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group.Button"][q="Group.Active"][q="Group.Active"]:hover {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="Group.Button"][q="Group.Active"][q="Group.Active"],
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="Group.Button"][q="Group.Active"][q="Group.Active"]:hover {
   color: var(--q-on-accent);
   background: var(--q-accent-fill);
 }
@@ -205,12 +205,12 @@
    plain class names are used. The filled part and the handle take the accent
    and the unfilled track the strong edge color, which stays readable on the
    card. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SliderControl .SliderTrack {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderTrack {
   --left-track-color: var(--q-accent-fill);
   background-color: var(--q-stroke-strong);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SliderControl .SliderHandle {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderHandle {
   background: var(--q-text-primary);
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
@@ -241,4 +241,31 @@
 
 .MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
   border-inline-start-color: var(--q-accent-fill);
+}
+
+/* High contrast mode replaces backgrounds and drops box shadows, which left the
+   toggle track, its knob and the active page bar with nothing to draw. Each one
+   is redrawn from system colors. The knob and bar are system color fills, which
+   the mode keeps, and the track gets an outline. */
+@media (forced-colors: active) {
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+    background: ButtonText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+    background: Highlight;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+    background: HighlightText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"]::before {
+    background: Highlight;
+  }
 }

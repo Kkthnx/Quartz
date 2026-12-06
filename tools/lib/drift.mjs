@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 // Skin selectors written as [q="Anchor.Key"] go through the class map and fail
 // loudly when Steam renames a key. Plain `.Name` selectors bypass it, so this
 // checks that each such name still shows up in Steam's own files.
-const OWN = [/^MillenniumWindow_/, /^q-/];
+const OWN = [/^MillenniumWindow_/, /^Millennium(Settings|DesktopSidebar(_\w+)?)$/, /^q-/];
 const TOKEN = /[A-Za-z_][\w-]*/g;
 
 function walk(dir, ext, out = []) {

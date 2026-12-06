@@ -232,13 +232,13 @@ select {
   color: var(--q-text-tertiary);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton {
   --q-btn-fg: var(--q-text-primary);
   --q-btn-bg: var(--q-surface-card);
   --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
   color: var(--q-btn-fg);
   background: var(--q-btn-bg);
   box-shadow: var(--q-btn-edge);
@@ -250,39 +250,39 @@ select {
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.DialogButton::before {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.DialogButton::before {
   box-shadow: none;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:hover {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:hover {
   --q-btn-bg: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:active {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:active {
   --q-btn-bg: var(--q-surface-pressed);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.Primary {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.Primary {
   --q-btn-fg: var(--q-on-accent);
   --q-btn-bg: var(--q-accent-fill);
   --q-btn-edge: none;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.Primary:not(:disabled, .Disabled):hover {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.Primary:not(:disabled, .Disabled):hover {
   --q-btn-bg: var(--q-accent-fill-hover);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.Primary:not(:disabled, .Disabled):active {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.Primary:not(:disabled, .Disabled):active {
   --q-btn-bg: var(--q-accent-fill-pressed);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:is(:disabled, .Disabled) {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:is(:disabled, .Disabled) {
   --q-btn-fg: var(--q-text-disabled);
   --q-btn-bg: var(--q-surface-card);
   --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
   color: var(--q-text-primary);
   background: var(--q-surface-card);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
@@ -294,27 +294,27 @@ select {
   transition: background-color 100ms ease-out;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:hover {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:hover {
   background: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus,
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus-visible {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus,
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus-visible {
   background: var(--q-surface-card);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled,
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled,
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
   color: var(--q-text-disabled);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, ._12vo5L1hsNGdao6_ssuirS) .DialogInputPlaceholder::placeholder {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, ._12vo5L1hsNGdao6_ssuirS) .DialogInputPlaceholder::placeholder {
   color: var(--q-text-tertiary);
   font-style: normal;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown {
   color: var(--q-text-primary);
   background: var(--q-surface-card);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
@@ -325,93 +325,93 @@ select {
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:hover {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:hover {
   background: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:active {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:active {
   background: var(--q-surface-pressed);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:focus-visible {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:focus-visible {
   box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
   fill: var(--q-text-secondary);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
   border-radius: var(--q-radius-control);
   transition: background-color 100ms ease-out;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover):not(.Disabled) {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover):not(.Disabled) {
   background: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active):not(.Disabled) {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active):not(.Disabled) {
   background: var(--q-surface-pressed);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
   background: var(--q-accent-fill);
   box-shadow: none;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover).Active:not(.Disabled) {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover).Active:not(.Disabled) {
   background: var(--q-accent-fill-hover);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active).Active:not(.Disabled) {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active).Active:not(.Disabled) {
   background: var(--q-accent-fill-pressed);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
   background: var(--q-text-disabled);
   box-shadow: none;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
   stroke: var(--q-on-accent);
   transition: none;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
   display: none;
 }
 
 @media (forced-colors: active) {
-  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
 
-  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
     background: Highlight;
   }
 
-  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
     stroke: HighlightText;
   }
 
-  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
     background: GrayText;
   }
 
-  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:is(:disabled, .Disabled) {
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:is(:disabled, .Disabled) {
     color: GrayText;
   }
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._2kwFFHckg8jvnwJfg9-la8 {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._2kwFFHckg8jvnwJfg9-la8 {
   background: var(--q-bg-layer);
   box-shadow: inset -1px 0 0 var(--q-stroke-control);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._2rjVTGz8aLvqOdz5v2gq5C {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._2rjVTGz8aLvqOdz5v2gq5C {
   font-family: var(--q-font-display);
   font-size: 18px;
   font-weight: 600;
@@ -421,7 +421,7 @@ select {
   overflow-wrap: anywhere;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO {
   position: relative;
   margin-inline: 8px;
   padding-block: calc(10px * var(--q-density));
@@ -433,18 +433,18 @@ select {
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO:hover,
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7._2DpXjzK3WWsOtUWUrcuOG7 {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO:hover,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7._2DpXjzK3WWsOtUWUrcuOG7 {
   background: var(--q-surface-hover);
   color: var(--q-text-primary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO:hover ._1rD8X96FdnksZLvRRlEiCR,
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 ._1rD8X96FdnksZLvRRlEiCR {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO:hover ._1rD8X96FdnksZLvRRlEiCR,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 ._1rD8X96FdnksZLvRRlEiCR {
   color: var(--q-text-primary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7::before {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
@@ -456,23 +456,23 @@ select {
   background: var(--q-accent-fill);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1Hye7o1wYIfc9TE9QKRW4T {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1Hye7o1wYIfc9TE9QKRW4T {
   background: var(--q-stroke-control);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .OX7USkJ5dDP_icD00Gal6 {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .OX7USkJ5dDP_icD00Gal6 {
   background: var(--q-bg-base);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .CFTLX2wIKOK3hNV-fS7_V {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .CFTLX2wIKOK3hNV-fS7_V {
   background: none;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogHeader.DialogHeader.DialogHeader.DialogHeader {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .DialogHeader.DialogHeader.DialogHeader.DialogHeader {
   margin-block: 8px 16px;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SettingsDialogSubHeader {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SettingsDialogSubHeader {
   font-family: var(--q-font-text);
   font-size: 14px;
   font-weight: 600;
@@ -480,61 +480,61 @@ select {
   color: var(--q-text-primary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .eKmEXJCm_lgme24Fp_HWt._2CCdODv0vfzOMrEBUzZwfI {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .eKmEXJCm_lgme24Fp_HWt._2CCdODv0vfzOMrEBUzZwfI {
   background: var(--q-surface-card);
   border-radius: var(--q-radius-control);
   padding-block: calc(12px * var(--q-density));
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._3jMlJm4PQCA8SfNlUR99Fo {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._3jMlJm4PQCA8SfNlUR99Fo {
   font-family: var(--q-font-text);
   font-size: 14px;
   line-height: 20px;
   color: var(--q-text-primary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1W1to_azoBRG95oNAFpf9Q {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1W1to_azoBRG95oNAFpf9Q {
   font-size: 12px;
   line-height: 16px;
   color: var(--q-text-secondary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .Detail {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .Detail {
   font-size: 12px;
   line-height: 16px;
   color: var(--q-text-secondary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SettingsLink,
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1KmR8MOpvgQ9OO2AmwOCca._1KmR8MOpvgQ9OO2AmwOCca._1KmR8MOpvgQ9OO2AmwOCca {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SettingsLink,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1KmR8MOpvgQ9OO2AmwOCca._1KmR8MOpvgQ9OO2AmwOCca._1KmR8MOpvgQ9OO2AmwOCca {
   color: var(--q-accent-text);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo._9Ql-oVe_j8E-vsDdyVdWo {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo._9Ql-oVe_j8E-vsDdyVdWo {
   box-shadow: none;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
   background: none;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
   background: var(--q-accent-fill);
   transform: none;
   opacity: 0;
   transition: opacity 100ms ease-out;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
   box-shadow: none;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
   opacity: 1;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
   top: 4px;
   bottom: 4px;
   left: 4px;
@@ -544,47 +544,47 @@ select {
   transition: transform 100ms ease-out, background-color 100ms ease-out;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo:hover ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo:hover ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
   background: var(--q-text-primary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
   background: var(--q-on-accent);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ {
   opacity: 0.5;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1ml4SNc3LIyBDHIf8ekVSw {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1ml4SNc3LIyBDHIf8ekVSw {
   background: var(--q-surface-card);
   border-radius: var(--q-radius-control);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl {
   color: var(--q-text-secondary);
   background: none;
   border-radius: var(--q-radius-control);
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl:hover {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl:hover {
   color: var(--q-text-primary);
   background: var(--q-surface-hover);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q._3-_jME_xsuvgT3Dvq4bw_q,
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q._3-_jME_xsuvgT3Dvq4bw_q:hover {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q._3-_jME_xsuvgT3Dvq4bw_q,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q._3-_jME_xsuvgT3Dvq4bw_q:hover {
   color: var(--q-on-accent);
   background: var(--q-accent-fill);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SliderControl .SliderTrack {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderTrack {
   --left-track-color: var(--q-accent-fill);
   background-color: var(--q-stroke-strong);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SliderControl .SliderHandle {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderHandle {
   background: var(--q-text-primary);
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
@@ -610,4 +610,27 @@ select {
 
 .MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
   border-inline-start-color: var(--q-accent-fill);
+}
+
+@media (forced-colors: active) {
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+    background: ButtonText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
+    background: Highlight;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+    background: HighlightText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7::before {
+    background: Highlight;
+  }
 }
