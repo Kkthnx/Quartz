@@ -1,0 +1,60 @@
+import { readFileSync } from "node:fs";
+import { dirname, resolve, relative } from "node:path";
+import { resolveRef } from "./classmap.mjs";
+
+// Only a whole-line import is inlined, so a stray @import in a comment or
+// string is never mistaken for one.
+const IMPORT = /^\s*@import\s+"([^"]+)"\s*;\s*$/;
+// The skin writes selectors by stable key, e.g. [q="Anchor.Key"].
+const REF = /\[q="([^"]*)"\]/g;
+
+// Pure: reads sources, returns the result. The caller decides what to write.
+export function compile(entryPath, maps) {
+  const errors = [];
+  const done = new Set();
+  const parts = [];
+  const shown = (p) => relative(process.cwd(), p).replaceAll("\\", "/");
+
+  function visit(file, stack) {
+    if (stack.includes(file)) {
+      errors.push(`${shown(file)}: import cycle (${[...stack, file].map(shown).join(" -> ")})`);
+      return;
+    }
+    if (done.has(file)) return;
+    done.add(file);
+    let text;
+    try {
+      text = readFileSync(file, "utf8");
+    } catch (e) {
+      errors.push(`${shown(file)}: cannot read (${e.code ?? e.message})`);
+      return;
+    }
+    const lines = text.split(/\r?\n/);
+    const out = [];
+    lines.forEach((line, i) => {
+      const imp = IMPORT.exec(line);
+      if (imp) {
+        // Flush what came before so inlined output keeps source order.
+        if (out.length) parts.push(out.splice(0).join("\n"));
+        visit(resolve(dirname(file), imp[1]), [...stack, file]);
+        return;
+      }
+      out.push(
+        line.replace(REF, (_, ref) => {
+          const r = resolveRef(maps, ref);
+          if (r.error) {
+            errors.push(`${shown(file)}:${i + 1}: ${r.error}`);
+            return `[q="${ref}"]`;
+          }
+          return "." + r.hash;
+        }),
+      );
+    });
+    if (out.length) parts.push(out.join("\n"));
+  }
+
+  visit(resolve(entryPath), []);
+  const css = parts.join("\n");
+  const importantCount = (css.match(/!important/g) ?? []).length;
+  return { css, errors, importantCount };
+}
