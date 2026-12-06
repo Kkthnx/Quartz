@@ -160,3 +160,530 @@ select {
     animation: none !important;
   }
 }
+
+/* Dialogs. Every popup window, which is the Steam settings window, the game
+   properties window and each modal dialog, shares one set of controls. The
+   html element of all of them carries ModalDialogPopup, so that class is the
+   scope. The settings and properties shell is in settings.css.
+
+   A dialog is its own operating system window and fills it, so the window
+   surface is the layer step and the window edge, radius and shadow belong to
+   Windows. The raised step, the overlay radius, the control edge and the one
+   shadow are for the panels that float inside a popup, which is the dropdown
+   list at the end of this file. */
+
+/* Window surface. Steam fills the window with a black body, an 80% black
+   overlay and a blue-grey gradient on the dialog. All three become the
+   layer step, so no seam shows while a window resizes. */
+.ModalDialogPopup .ModalDialogBody {
+  background: var(--q-bg-layer);
+}
+
+.ModalDialogPopup .ModalOverlayContent {
+  background: var(--q-bg-layer);
+}
+
+.ModalDialogPopup .DialogContent,
+.ModalDialogPopup .DialogContentTransition {
+  background: var(--q-bg-layer);
+  font-family: var(--q-font-text);
+}
+
+/* Text. Titles use the display stack at 20px, body text is 14px and
+   secondary, labels are primary. Steam sets 22px bold titles and 16px light
+   body text. The doubled class outweighs its desktop and paged dialog
+   variants. */
+.ModalDialogPopup .DialogHeader.DialogHeader.DialogHeader {
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--q-text-primary);
+}
+
+.ModalDialogPopup .DialogBodyText.DialogBodyText {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--q-text-secondary);
+}
+
+.ModalDialogPopup .DialogBodyText a,
+.ModalDialogPopup .DialogBodyText p a {
+  color: var(--q-accent-text);
+}
+
+/* Buttons. Steam paints a button at up to five classes of weight, with a
+   blue gradient for Primary and a lifted shadow on hover. One painter at six
+   classes reads three custom properties, and the states below only change
+   those properties. Secondary is the card style with the control edge and
+   Primary is the accent fill. */
+.ModalDialogPopup .DialogButton {
+  --q-btn-fg: var(--q-text-primary);
+  --q-btn-bg: var(--q-surface-card);
+  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+.ModalDialogPopup .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
+  color: var(--q-btn-fg);
+  background: var(--q-btn-bg);
+  box-shadow: var(--q-btn-edge);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  text-shadow: none;
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+/* Steam lifts a hovered button with a shadow drawn on a pseudo element. */
+.ModalDialogPopup .DialogButton.DialogButton::before {
+  box-shadow: none;
+}
+
+.ModalDialogPopup .DialogButton:hover {
+  --q-btn-bg: var(--q-surface-hover);
+}
+
+.ModalDialogPopup .DialogButton:active {
+  --q-btn-bg: var(--q-surface-pressed);
+}
+
+.ModalDialogPopup .DialogButton.Primary {
+  --q-btn-fg: var(--q-on-accent);
+  --q-btn-bg: var(--q-accent-fill);
+  --q-btn-edge: none;
+}
+
+.ModalDialogPopup .DialogButton.Primary:hover {
+  --q-btn-bg: var(--q-accent-fill-hover);
+}
+
+.ModalDialogPopup .DialogButton.Primary:active {
+  --q-btn-bg: var(--q-accent-fill-pressed);
+}
+
+.ModalDialogPopup .DialogButton:is(:disabled, .Disabled) {
+  --q-btn-fg: var(--q-text-disabled);
+  --q-btn-bg: var(--q-surface-card);
+  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
+}
+
+/* Text fields. Steam sets a translucent fill, a dark inner shadow on focus
+   and removes the outline, so a focused field shows no ring at all. The
+   field takes the card fill with the control edge, and focus adds a 2px
+   accent edge along the bottom. The edge is a box shadow, which the base
+   focus rule clears on focus-visible, so the painter outweighs that rule. */
+.ModalDialogPopup .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  padding-inline-start: 10px;
+  transition: background-color 100ms ease-out;
+}
+
+.ModalDialogPopup .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:hover {
+  background: var(--q-surface-hover);
+}
+
+.ModalDialogPopup .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus,
+.ModalDialogPopup .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus-visible {
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
+}
+
+.ModalDialogPopup .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled,
+.ModalDialogPopup .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
+  color: var(--q-text-disabled);
+}
+
+.ModalDialogPopup .DialogInputPlaceholder::placeholder {
+  color: var(--q-text-tertiary);
+  font-style: normal;
+}
+
+/* Dropdown button. The same card fill and edge. Steam draws its arrow in
+   blue and lifts the button with a shadow on hover. Focus keeps the base
+   ring and adds the accent bottom edge. */
+.ModalDialogPopup .DialogDropDown.DialogDropDown.DialogDropDown {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+.ModalDialogPopup .DialogDropDown.DialogDropDown.DialogDropDown:hover {
+  background: var(--q-surface-hover);
+}
+
+.ModalDialogPopup .DialogDropDown.DialogDropDown.DialogDropDown:active {
+  background: var(--q-surface-pressed);
+}
+
+.ModalDialogPopup .DialogDropDown.DialogDropDown.DialogDropDown:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
+}
+
+.ModalDialogPopup .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+  fill: var(--q-text-secondary);
+}
+
+/* Checkbox. A 1px strong edge when off and the accent fill with a dark check
+   when on. Steam draws the check with a blue gradient stroke and a blurred
+   copy, so the stroke is replaced and the copy hidden. Its own stroke
+   animation is turned off so only the allowed properties move. */
+.ModalDialogPopup .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+.ModalDialogPopup .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover:not(.Disabled) {
+  background: var(--q-surface-hover);
+}
+
+.ModalDialogPopup .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+  background: var(--q-accent-fill);
+  box-shadow: none;
+}
+
+.ModalDialogPopup .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active:hover:not(.Disabled) {
+  background: var(--q-accent-fill-hover);
+}
+
+.ModalDialogPopup .DialogCheckbox .SVGIcon_DialogCheck path {
+  stroke: var(--q-on-accent);
+  transition: none;
+}
+
+.ModalDialogPopup .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
+  display: none;
+}
+
+/* Dropdown list. Steam opens it as a panel inside the window, over a click
+   catcher, so it is the one floating surface in a popup. It takes the raised
+   step, the overlay radius, the control edge and the shadow. The edge is an
+   inset outline so it adds no size. Items use the menu row metrics. Steam
+   moves focus to the item under the pointer, so focus carries the hover fill
+   and the item that holds the current value takes the accent marker. */
+.ModalDialogPopup .DialogDropDownMenu.DialogDropDownMenu {
+  color: var(--q-text-primary);
+  background: var(--q-surface-raised);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: var(--q-shadow-overlay);
+  outline: 1px solid var(--q-stroke-control);
+  outline-offset: -1px;
+  padding: 4px;
+  font-family: var(--q-font-text);
+  font-size: 14px;
+}
+
+.ModalDialogPopup .DialogDropDownMenu .DialogDropDownMenu_Item {
+  position: relative;
+  padding: calc(6px * var(--q-density)) 12px;
+  border-radius: var(--q-radius-control);
+  line-height: 20px;
+  color: var(--q-text-primary);
+  transition: background-color 100ms ease-out;
+}
+
+.ModalDialogPopup .DialogDropDownMenu .DialogDropDownMenu_Item:is(:hover, :focus) {
+  background: var(--q-surface-hover);
+}
+
+.ModalDialogPopup .DialogDropDownMenu .DialogDropDownMenu_Item:active {
+  background: var(--q-surface-pressed);
+}
+
+/* The current value carries the same 3px accent marker as a checked menu row.
+   It is out of flow, so every item keeps its size. */
+.ModalDialogPopup .DialogDropDownMenu .DialogDropDownMenu_Item[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: var(--q-accent-fill);
+}
+
+/* Add non-Steam game list. The header takes the card step, the list the base
+   step and a hovered row the hover fill. Steam uses blue greys for all
+   three. */
+.ModalDialogPopup ._3m0MnUo45wjLOfNLpZ-3KH._3m0MnUo45wjLOfNLpZ-3KH {
+  background: var(--q-surface-card);
+  color: var(--q-text-secondary);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ModalDialogPopup ._1e6tjguQEHdYIehM9aRmO5._1e6tjguQEHdYIehM9aRmO5 {
+  background: var(--q-bg-base);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+.ModalDialogPopup ._1cXzMrhKqoTeIK_bPpNLIC._1cXzMrhKqoTeIK_bPpNLIC:hover {
+  background: var(--q-surface-hover);
+}
+
+.ModalDialogPopup ._1LM_TWL_05e13S1LS9wHao {
+  color: var(--q-text-tertiary);
+}
+
+/* Steam settings and game properties. Both windows use one paged dialog, a
+   page list on the left and a page on the right, so they share these rules.
+   The scope is the window class Millennium puts on the html element, one for
+   settings and one for properties. Controls inside the pages come from
+   dialogs.css.
+
+   Hierarchy. The window and the page list sit on the layer step, the page on
+   the base step, and the rows on the card step, so each level reads as one
+   solid step above the one behind it. */
+
+/* Page list. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._2kwFFHckg8jvnwJfg9-la8 {
+  background: var(--q-bg-layer);
+  box-shadow: inset -1px 0 0 var(--q-stroke-control);
+}
+
+/* The title is the game name in properties, so it wraps instead of cutting. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._2rjVTGz8aLvqOdz5v2gq5C {
+  font-family: var(--q-font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  text-transform: none;
+  color: var(--q-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* Items. Steam inverts a hovered item to a light fill. The rows take the
+   hover fill instead, and the selected one adds the 3px accent bar that the
+   library list uses. The bar is a pseudo element so it needs no extra
+   markup. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO {
+  position: relative;
+  margin-inline: 8px;
+  padding-block: calc(10px * var(--q-density));
+  padding-inline: 12px 8px;
+  border-radius: var(--q-radius-control);
+  background: none;
+  color: var(--q-text-secondary);
+  font-family: var(--q-font-text);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO:hover,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7._2DpXjzK3WWsOtUWUrcuOG7 {
+  background: var(--q-surface-hover);
+  color: var(--q-text-primary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO:hover ._1rD8X96FdnksZLvRRlEiCR,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 ._1rD8X96FdnksZLvRRlEiCR {
+  color: var(--q-text-primary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: var(--q-accent-fill);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1Hye7o1wYIfc9TE9QKRW4T {
+  background: var(--q-stroke-control);
+}
+
+/* Page. Steam paints a gradient behind the column and a blue-grey fill on the
+   page itself. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .OX7USkJ5dDP_icD00Gal6 {
+  background: var(--q-bg-base);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .CFTLX2wIKOK3hNV-fS7_V {
+  background: none;
+}
+
+/* Page title, 20px on 28px. The doubled class outweighs Steam's paged
+   dialog title rule. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogHeader.DialogHeader.DialogHeader.DialogHeader {
+  margin-block: 8px 16px;
+}
+
+/* Section headings, 14px at weight 600. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SettingsDialogSubHeader {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--q-text-primary);
+}
+
+/* Rows. Each setting is a card with the overlay-free control radius. Label
+   is primary at 14px and its description is secondary at 12px. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .eKmEXJCm_lgme24Fp_HWt._2CCdODv0vfzOMrEBUzZwfI {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  padding-block: calc(12px * var(--q-density));
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._3jMlJm4PQCA8SfNlUR99Fo {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--q-text-primary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1W1to_azoBRG95oNAFpf9Q {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--q-text-secondary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .Detail,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogBodyText {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--q-text-secondary);
+}
+
+/* Links and highlighted values. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SettingsLink,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1KmR8MOpvgQ9OO2AmwOCca._1KmR8MOpvgQ9OO2AmwOCca._1KmR8MOpvgQ9OO2AmwOCca {
+  color: var(--q-accent-text);
+}
+
+/* Toggle. Off is an empty track with a strong edge and a light knob. On is
+   the accent track with a dark knob. Steam slides a blue layer under a 22px
+   knob, so the layer here only fades and the knob is smaller, which keeps a
+   even 4px gap on both ends. Disabled dims the whole toggle. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo._9Ql-oVe_j8E-vsDdyVdWo {
+  box-shadow: none;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
+  background: var(--q-accent-fill);
+  transform: none;
+  opacity: 0;
+  transition: opacity 100ms ease-out;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
+  box-shadow: none;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
+  opacity: 1;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: 14px;
+  background: var(--q-text-secondary);
+  box-shadow: none;
+  transition: transform 100ms ease-out, background-color 100ms ease-out;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo:hover ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+  background: var(--q-text-primary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+  background: var(--q-on-accent);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ {
+  opacity: 0.5;
+}
+
+/* Segmented choice, such as the library display size. Selection is the
+   accent fill. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1ml4SNc3LIyBDHIf8ekVSw {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl {
+  color: var(--q-text-secondary);
+  background: none;
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl:hover {
+  color: var(--q-text-primary);
+  background: var(--q-surface-hover);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q._3-_jME_xsuvgT3Dvq4bw_q,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q._3-_jME_xsuvgT3Dvq4bw_q:hover {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill);
+}
+
+/* Slider. Steam names these classes in two modules with the same keys, so the
+   plain class names are used. The filled part and the handle take the accent
+   and the unfilled track the strong edge color, which stays readable on the
+   card. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SliderControl .SliderTrack {
+  --left-track-color: var(--q-accent-fill);
+  background-color: var(--q-stroke-strong);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SliderControl .SliderHandle {
+  background: var(--q-text-primary);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+}
+
+/* Game versions list in properties. Steam paints the header and the striped
+   rows in blue greys. The header takes the card step and the rows alternate
+   between the base and card steps. The selected row keeps Steam's start edge
+   bar, recolored to the accent. */
+.MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
+  background: var(--q-surface-card);
+  color: var(--q-text-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.MillenniumWindow_GameProperties .BetaRow.OddRow.OddRow.OddRow {
+  background: var(--q-bg-base);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.EvenRow.EvenRow.EvenRow {
+  background: var(--q-surface-card);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow:hover {
+  background: var(--q-surface-hover);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow.Selected {
+  box-shadow: inset 3px 0 0 var(--q-accent-fill);
+}

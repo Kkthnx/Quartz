@@ -1,0 +1,244 @@
+/* Steam settings and game properties. Both windows use one paged dialog, a
+   page list on the left and a page on the right, so they share these rules.
+   The scope is the window class Millennium puts on the html element, one for
+   settings and one for properties. Controls inside the pages come from
+   dialogs.css.
+
+   Hierarchy. The window and the page list sit on the layer step, the page on
+   the base step, and the rows on the card step, so each level reads as one
+   solid step above the one behind it. */
+
+/* Page list. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListColumn"] {
+  background: var(--q-bg-layer);
+  box-shadow: inset -1px 0 0 var(--q-stroke-control);
+}
+
+/* The title is the game name in properties, so it wraps instead of cutting. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_Title"] {
+  font-family: var(--q-font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  text-transform: none;
+  color: var(--q-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* Items. Steam inverts a hovered item to a light fill. The rows take the
+   hover fill instead, and the selected one adds the 3px accent bar that the
+   library list uses. The bar is a pseudo element so it needs no extra
+   markup. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"] {
+  position: relative;
+  margin-inline: 8px;
+  padding-block: calc(10px * var(--q-density));
+  padding-inline: 12px 8px;
+  border-radius: var(--q-radius-control);
+  background: none;
+  color: var(--q-text-secondary);
+  font-family: var(--q-font-text);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"]:hover,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"][q="ResponsivePageList.Active"] {
+  background: var(--q-surface-hover);
+  color: var(--q-text-primary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"]:hover [q="ResponsivePageList.PageListItem_Icon"],
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"] [q="ResponsivePageList.PageListItem_Icon"] {
+  color: var(--q-text-primary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: var(--q-accent-fill);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="PageListSeparator"] {
+  background: var(--q-stroke-control);
+}
+
+/* Page. Steam paints a gradient behind the column and a blue-grey fill on the
+   page itself. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingDialog_ContentColumn"] {
+  background: var(--q-bg-base);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ResponsivePageList.PagedSettingsDialog_PageContent"] {
+  background: none;
+}
+
+/* Page title, 20px on 28px. The doubled class outweighs Steam's paged
+   dialog title rule. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogHeader.DialogHeader.DialogHeader.DialogHeader {
+  margin-block: 8px 16px;
+}
+
+/* Section headings, 14px at weight 600. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SettingsDialogSubHeader {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--q-text-primary);
+}
+
+/* Rows. Each setting is a card with the overlay-free control radius. Label
+   is primary at 14px and its description is secondary at 12px. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Field"][q="GamepadDialogContent.Background"] {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  padding-block: calc(12px * var(--q-density));
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.FieldLabel"] {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--q-text-primary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="FieldDescription"] {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--q-text-secondary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .Detail,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogBodyText {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--q-text-secondary);
+}
+
+/* Links and highlighted values. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SettingsLink,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="BlueHighlight"][q="BlueHighlight"][q="BlueHighlight"] {
+  color: var(--q-accent-text);
+}
+
+/* Toggle. Off is an empty track with a strong edge and a light knob. On is
+   the accent track with a dark knob. Steam slides a blue layer under a 22px
+   knob, so the layer here only fades and the knob is smaller, which keeps a
+   even 4px gap on both ends. Disabled dims the whole toggle. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Toggle"] {
+  box-shadow: none;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+  background: var(--q-accent-fill);
+  transform: none;
+  opacity: 0;
+  transition: opacity 100ms ease-out;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
+  box-shadow: none;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+  opacity: 1;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: 14px;
+  background: var(--q-text-secondary);
+  box-shadow: none;
+  transition: transform 100ms ease-out, background-color 100ms ease-out;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"]:hover [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+  background: var(--q-text-primary);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+  background: var(--q-on-accent);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Disabled"] {
+  opacity: 0.5;
+}
+
+/* Segmented choice, such as the library display size. Selection is the
+   accent fill. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group"] {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group.Button"][q="Group.Button"] {
+  color: var(--q-text-secondary);
+  background: none;
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group.Button"][q="Group.Button"]:hover {
+  color: var(--q-text-primary);
+  background: var(--q-surface-hover);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group.Button"][q="Group.Active"][q="Group.Active"],
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="Group.Button"][q="Group.Active"][q="Group.Active"]:hover {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill);
+}
+
+/* Slider. Steam names these classes in two modules with the same keys, so the
+   plain class names are used. The filled part and the handle take the accent
+   and the unfilled track the strong edge color, which stays readable on the
+   card. */
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SliderControl .SliderTrack {
+  --left-track-color: var(--q-accent-fill);
+  background-color: var(--q-stroke-strong);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .SliderControl .SliderHandle {
+  background: var(--q-text-primary);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+}
+
+/* Game versions list in properties. Steam paints the header and the striped
+   rows in blue greys. The header takes the card step and the rows alternate
+   between the base and card steps. The selected row keeps Steam's start edge
+   bar, recolored to the accent. */
+.MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
+  background: var(--q-surface-card);
+  color: var(--q-text-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.MillenniumWindow_GameProperties .BetaRow.OddRow.OddRow.OddRow {
+  background: var(--q-bg-base);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.EvenRow.EvenRow.EvenRow {
+  background: var(--q-surface-card);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow:hover {
+  background: var(--q-surface-hover);
+}
+
+.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow.Selected {
+  box-shadow: inset 3px 0 0 var(--q-accent-fill);
+}
