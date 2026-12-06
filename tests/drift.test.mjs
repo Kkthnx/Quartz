@@ -51,3 +51,14 @@ test("every missing name is listed", () => {
   const errors = checkDrift(tree(src), steam);
   assert.deepEqual(errors.map((e) => e.split(" ")[0]).sort(), [".AlsoKept", ".Gone", ".InMedia"]);
 });
+
+test("a MillenniumDesktopSidebar suffix name is exempt, another Millennium name is not", () => {
+  const own = tree({
+    "b.css": [
+      ".MillenniumDesktopSidebar_Title { color: red; }",
+      ".MillenniumSettings .MillenniumDesktopSidebar_Anything { color: red; }",
+      ".MillenniumFoo { color: red; }",
+    ].join("\n"),
+  });
+  assert.deepEqual([...collectBareClasses(own).keys()], ["MillenniumFoo"]);
+});
