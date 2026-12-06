@@ -98,6 +98,17 @@ h2 {
   outline-offset: 2px;
 }
 
+/* Steam resets the outline with div:focus, a:focus, span:focus and with
+   button.DialogButton:focus, which outweigh the rule above, so most Steam
+   controls lost the ring. This restores it once for the whole app. html and
+   :focus raise it to 0,2,2, just past both resets by weight and not by load
+   order, and still under the 0,3,0 surface rules that move a ring inside a
+   clipped box. :focus-visible keeps mouse clicks ringless. */
+html :is(div, a, span, button, img):focus:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
 /* Steam also paints its own box shadow on keyboard focus, which stacks with
    the ring above. Only focus-visible elements lose it, and they keep our
    outline, so no element ends up without a visible focus. */

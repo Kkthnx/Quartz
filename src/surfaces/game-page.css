@@ -88,7 +88,11 @@
 }
 
 /* Stop has no class of its own, only the X icon. It is a standard button
-   so a running game never shows a loud primary color for an exit. */
+   so a running game never shows a loud primary color for an exit. If Steam
+   drops or renames the X icon, Stop falls back to the accent button.
+   Weight: rest is 0,4,0 against the accent rest at 0,3,0, and hover and
+   pressed are 0,5,0 against the accent states at 0,4,0. Each Stop state sets
+   its fill, text and edge, so it never depends on rule order. */
 [q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.PlayButton"]:has(> .SVGIcon_X_Line) {
   color: var(--q-text-primary);
   background: var(--q-surface-card);
@@ -98,10 +102,13 @@
 [q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.PlayButton"]:has(> .SVGIcon_X_Line):hover {
   color: var(--q-text-primary);
   background: var(--q-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
 
 [q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.PlayButton"]:has(> .SVGIcon_X_Line):active {
+  color: var(--q-text-primary);
   background: var(--q-surface-pressed);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
 
 [q="PlayButtonContainer.PlayButton"] .SVGIcon_X_Line line {
@@ -140,23 +147,6 @@
   letter-spacing: normal;
   text-transform: none;
   color: inherit;
-}
-
-/* Steam's global div:focus reset outweighs the base ring, so the ring is
-   restored on the bar's own controls and on the update alert link. */
-[q="PlayButtonContainer"] > [q="PlayButtonContainer.ButtonChild"]:focus-visible,
-[q="AppButtonsContainer"] [q="StickyHeader.MenuButton"]:focus-visible,
-[q="ActionAlert"] [q="Alert.PatchNotesLink"]:focus-visible {
-  outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
-}
-
-/* The same resets, plus button.DialogButton:focus, hide the ring on news
-   posts, guides and the text buttons in the page body. The element list
-   matches the weight of those resets. */
-[q="AppDetailsOverviewPanel"] :is(div, a, span, button, img):focus-visible {
-  outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
 }
 
 /* News posts clip to their rounded card, so their ring sits inside. */
