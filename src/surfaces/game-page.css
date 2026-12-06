@@ -433,7 +433,9 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
 
 /* Scroll to top. Steam floats a blue gradient tab with uppercase text at the
    foot of the page and brightens it on hover with a filter. It becomes a
-   raised tab with the control stroke and sentence case text. */
+   raised tab with the control stroke and sentence case text. It floats over
+   the page, so it keeps the overlay shadow. The hover rule repeats the key
+   three times to outweigh Steam's hover filter rule. */
 [q="ScrollToTopButton"][q="ScrollToTopButton"] > div {
   font-size: 12px;
   letter-spacing: normal;
@@ -451,7 +453,7 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   background: var(--q-surface-hover);
 }
 
-[q="ScrollToTopButton"][q="ScrollToTopButton"]:hover {
+[q="ScrollToTopButton"][q="ScrollToTopButton"][q="ScrollToTopButton"]:hover {
   filter: none;
 }
 

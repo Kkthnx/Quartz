@@ -288,9 +288,10 @@
 
 /* Game versions list in properties. Steam paints the header and the striped
    rows in blue greys and edges the table in near black. The header takes the
-   card step and the rows alternate between the base and card steps. The selected row's 3px start edge bar is the
-   left border Steam gives its radio cell, recolored to the accent. It is the
-   only bar, so no second one is drawn. */
+   card step and the rows alternate between the base and card steps. The
+   selected row's 3px start edge bar is the left border Steam gives its radio
+   cell, recolored to the accent. It is the only bar, so no second one is
+   drawn. */
 .MillenniumWindow_GameProperties [q="BetaHeaderRow"][q="BetaHeaderRow"][q="BetaHeaderRow"] {
   background: var(--q-surface-card);
   color: var(--q-text-secondary);

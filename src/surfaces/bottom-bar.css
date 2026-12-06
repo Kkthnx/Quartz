@@ -112,7 +112,8 @@
 
 /* High contrast mode drops the box shadow edge and the hover fill. A system
    color border takes the edge and the box is one pixel shorter so the bar keeps
-   its 50px height. It and the hovered or pressed button gets an outline. */
+   its 50px height. It and the hovered or pressed button gets an outline. The
+   update strip gets an outline too, two pixels wide when it is an error. */
 @media (forced-colors: active) {
   [q="BottomBarContainer.BottomBar"] {
     border-top: 1px solid ButtonText;
@@ -127,6 +128,11 @@
   [q="BottomBarContainer"] [q="Alert"][q="Alert"] {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
+  }
+
+  [q="BottomBarContainer"] [q="Alert"][q="Alert"][q="Alert.Error"] {
+    outline-width: 2px;
+    outline-offset: -2px;
   }
 
   [q="Alert"] [q="AlertButton"] {

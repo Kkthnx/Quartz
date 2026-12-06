@@ -176,8 +176,8 @@
    the Recordings and Screenshots hover card is slate. Both become a flyout,
    the raised step with the control stroke and the overlay radius. The stroke
    is an inset outline so the box keeps its size. Tooltips have no shadow,
-   only menus, dialogs and toasts do. The doubled key outweighs Steam's own
-   high contrast rule. */
+   only menus, dialogs, toasts and the floating Scroll to top tab on game
+   pages do. The doubled key outweighs Steam's own high contrast rule. */
 [q="TextToolTip"][q="TextToolTip"],
 [q="ListItemTooltipBase"][q="ListItemTooltipBase"] {
   color: var(--q-text-primary);

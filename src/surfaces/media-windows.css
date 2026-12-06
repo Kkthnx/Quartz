@@ -196,8 +196,9 @@
 
 /* High contrast mode keeps borders and outlines in system colors but drops
    box shadows and fills. Toolbar buttons get a ButtonText edge, the toggle
-   that is on and the chosen tab and row use the selection pair, and the
-   header band gets a rule under it. Focused buttons keep the focus ring. */
+   that is on and the chosen tab and row use the selection pair, every cell
+   in the chosen row inherits that text color, and the header band gets a
+   rule under it. Focused buttons keep the focus ring. */
 @media (forced-colors: active) {
   .ClipManager [q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox"]:not(:focus-visible) {
     outline: 1px solid ButtonText;
@@ -215,6 +216,10 @@
     forced-color-adjust: none;
     color: HighlightText;
     background: Highlight;
+  }
+
+  [q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="SelectedRow"][q="SelectedRow"] * {
+    color: inherit;
   }
 
   [q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerListHeaderCtr"][q="ServerListHeaderCtr"] {
