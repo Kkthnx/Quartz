@@ -1,0 +1,201 @@
+/* Shared form controls. Buttons, text fields, dropdown buttons and checkboxes
+   look the same in every popup window and in the Library Filters panel in the
+   main window, so one set of rules serves both. Both entries import this file. */
+/* Buttons. Steam paints a button at up to five classes of weight, with a
+   blue gradient for Primary and a lifted shadow on hover. One painter at six
+   classes reads three custom properties, and the states below only change
+   those properties. Secondary is the card style with the control edge and
+   Primary is the accent fill. */
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton {
+  --q-btn-fg: var(--q-text-primary);
+  --q-btn-bg: var(--q-surface-card);
+  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
+  color: var(--q-btn-fg);
+  background: var(--q-btn-bg);
+  box-shadow: var(--q-btn-edge);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  text-shadow: none;
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+/* Steam lifts a hovered button with a shadow drawn on a pseudo element. */
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.DialogButton::before {
+  box-shadow: none;
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton:hover {
+  --q-btn-bg: var(--q-surface-hover);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton:active {
+  --q-btn-bg: var(--q-surface-pressed);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.Primary {
+  --q-btn-fg: var(--q-on-accent);
+  --q-btn-bg: var(--q-accent-fill);
+  --q-btn-edge: none;
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.Primary:not(:disabled, .Disabled):hover {
+  --q-btn-bg: var(--q-accent-fill-hover);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.Primary:not(:disabled, .Disabled):active {
+  --q-btn-bg: var(--q-accent-fill-pressed);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton:is(:disabled, .Disabled) {
+  --q-btn-fg: var(--q-text-disabled);
+  --q-btn-bg: var(--q-surface-card);
+  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
+}
+
+/* Text fields. Steam sets a translucent fill, a dark inner shadow on focus
+   and removes the outline, so a focused field shows no ring at all. The
+   field takes the card fill with the control edge, and focus adds a 2px
+   accent edge along the bottom. The edge is a box shadow, which the base
+   focus rule clears on focus-visible, so the painter outweighs that rule. */
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  padding-inline-start: 10px;
+  transition: background-color 100ms ease-out;
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:hover {
+  background: var(--q-surface-hover);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus,
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus-visible {
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled,
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
+  color: var(--q-text-disabled);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="AdvancedSearchContainer.SearchInput"]) .DialogInputPlaceholder::placeholder {
+  color: var(--q-text-tertiary);
+  font-style: normal;
+}
+
+/* Dropdown button. The same card fill and edge. Steam draws its arrow in
+   blue and lifts the button with a shadow on hover. Focus keeps the base
+   ring and adds the accent bottom edge. */
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:hover {
+  background: var(--q-surface-hover);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:active {
+  background: var(--q-surface-pressed);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+  fill: var(--q-text-secondary);
+}
+
+/* Checkbox. A 1px strong edge when off and the accent fill with a dark check
+   when on. Steam draws the check with a blue gradient stroke and a blurred
+   copy, so the stroke is replaced and the copy hidden. Its own stroke
+   animation is turned off so only the allowed properties move. */
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover):not(.Disabled) {
+  background: var(--q-surface-hover);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active):not(.Disabled) {
+  background: var(--q-surface-pressed);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+  background: var(--q-accent-fill);
+  box-shadow: none;
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover).Active:not(.Disabled) {
+  background: var(--q-accent-fill-hover);
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active).Active:not(.Disabled) {
+  background: var(--q-accent-fill-pressed);
+}
+
+/* Disabled. Steam already dims the whole box, so a checked one only has to
+   drop the accent fill, which would read as available. */
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+  background: var(--q-text-disabled);
+  box-shadow: none;
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path {
+  stroke: var(--q-on-accent);
+  transition: none;
+}
+
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
+  display: none;
+}
+
+
+/* High contrast mode drops box shadows and replaces background colors, so the
+   edges of every control are redrawn as outlines in system colors and the
+   checked box and its mark use the selection pair. The outlines skip focused
+   controls so the focus ring stays. */
+@media (forced-colors: active) {
+  :is(.ModalDialogPopup, [q="AdvancedSearchPane"]) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  :is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+    background: Highlight;
+  }
+
+  :is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path {
+    stroke: HighlightText;
+  }
+
+  :is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+    background: GrayText;
+  }
+
+  :is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton:is(:disabled, .Disabled) {
+    color: GrayText;
+  }
+}

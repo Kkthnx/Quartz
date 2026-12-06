@@ -89,3 +89,25 @@ test("ignores [q= and @import written inside comments, and !important in comment
   assert.deepEqual(r.errors, []);
   assert.equal(r.importantCount, 1);
 });
+
+test("strips comments from the output and keeps the rules", () => {
+  const dir = project({
+    "entry.css": '/* one\n   two */\n@import "part.css";\na { color: red } /* tail */\n',
+    "part.css": '/* note */\nb { color: blue }\n',
+  });
+  const r = compile(join(dir, "entry.css"), maps);
+  assert.deepEqual(r.errors, []);
+  assert.ok(!r.css.includes("/*") && !r.css.includes("*/"));
+  assert.match(r.css, /b \{ color: blue \}/);
+  assert.match(r.css, /a \{ color: red \}/);
+  assert.ok(!/\n{3,}/.test(r.css));
+});
+
+test("a [q= or @import in a comment is dropped, one outside still fails", () => {
+  const dir = project({
+    "entry.css": "/* [q='x'] */\n[q='y'] { color: red }\n",
+  });
+  const r = compile(join(dir, "entry.css"), maps);
+  assert.equal(r.errors.length, 1);
+  assert.match(r.errors[0], /still has a \[q= selector/);
+});

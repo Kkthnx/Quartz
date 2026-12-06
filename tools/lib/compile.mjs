@@ -54,10 +54,17 @@ export function compile(entryPath, maps) {
   }
 
   visit(resolve(entryPath), []);
-  const css = parts.join("\n");
+  // Comments explain the sources and are not shipped, so the output stays
+  // small and blank runs left behind are collapsed. The guards below read the
+  // stripped text, so a ref or import written in a comment never trips them.
+  const css = parts
+    .join("\n")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/[ \t]+$/gm, "")
+    .replace(/\n{3,}/g, "\n\n");
   // A leftover ref or import in any quoting form means the compiler did not
-  // understand it, so it must not ship as dead CSS. Comments are ignored.
-  const live = css.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
+  // understand it, so it must not ship as dead CSS.
+  const live = css;
   const entry = shown(resolve(entryPath));
   // Refs already reported above stay in the output, so skip them here.
   const leftovers = errors.length ? [] : live.split("\n");

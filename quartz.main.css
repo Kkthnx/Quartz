@@ -1,6 +1,5 @@
 /* Quartz 0.1.0, built for Steam changelist 11229305. Do not edit, built from src/. */
-/* Graphite. Neutral Windows 11 dark. Surfaces are the WinUI solid background steps.
-   Loads in the base entries, so a plain :root is enough and the option presets win over it. */
+
 :root {
   --q-bg-sunken: #1C1C1C;
   --q-bg-base: #202020;
@@ -18,9 +17,6 @@
   --q-text-disabled: #6E6E6E;
 }
 
-/* Defaults for the variables the user can change in Millennium. Their values
-   arrive in a style element injected last, and :where() keeps these at zero
-   specificity so that element always wins. */
 :where(:root) {
   --q-play-fill: #6CCB5F;
   --q-status-online: #5DB9F5;
@@ -30,8 +26,7 @@
 }
 
 :root {
-  /* Millennium can hand over a dark or #000 shade for a custom accent, so the
-     lightness is floored to keep black labels and 3:1 edges readable. */
+
   --q-accent-fill: oklch(from var(--SystemAccentColorLight2, #4CC2FF) max(l, 0.75) c h);
   --q-accent-fill-hover: oklch(from var(--q-accent-fill) calc(l + 0.05) c h);
   --q-accent-fill-pressed: oklch(from var(--q-accent-fill) calc(l - 0.06) c h);
@@ -41,8 +36,6 @@
   --q-focus-outer: #FFFFFF;
   --q-focus-inner: #000000;
 
-  /* A custom Play color can be dark or red, so the fill under the dark label
-     is floored in lightness. Hover and pressed shift from that floored fill. */
   --q-play-face: oklch(from var(--q-play-fill) max(l, 0.7) c h);
   --q-play-face-hover: oklch(from var(--q-play-face) calc(l + 0.05) c h);
   --q-play-face-pressed: oklch(from var(--q-play-face) calc(l - 0.06) c h);
@@ -55,27 +48,19 @@
   --q-download: #4CC2FF;
   --q-download-paused: #9E9E9E;
 
-  /* Windows paints the close button red with a white glyph in every theme,
-     so these stay the same across presets. */
   --q-close-hover: #C42B1C;
   --q-on-close: #FFFFFF;
 
-  /* The one shadow, for menus, dialogs and toasts. Layers are otherwise told
-     apart by solid steps and a 1px stroke. */
   --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
 
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
 }
 
-/* Type. Text up to 14px uses the text stack, 20px and up uses the display
-   stack. Families are resolved from fonts installed on the PC, nothing is
-   downloaded. Motiva Sans stays in the stack so Steam still renders if the
-   Segoe UI Variable families are missing. */
 :root {
   --q-font-text: "Segoe UI Variable Text", "Segoe UI", "Motiva Sans", sans-serif;
   --q-font-display: "Segoe UI Variable Display", "Segoe UI", "Motiva Sans", sans-serif;
-  /* Vertical padding multiplier. The Compact option lowers it. */
+
   --q-density: 1;
   font-size: 14px;
 }
@@ -98,33 +83,20 @@ h2 {
   color: var(--q-on-accent);
 }
 
-/* Keyboard focus. One ring for every focusable element. It is drawn only for
-   :focus-visible so mouse clicks stay clean. The ring sits outside the box so
-   it is not clipped by tight rows. */
 :focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 2px;
 }
 
-/* Steam resets the outline with div:focus, a:focus, span:focus and with
-   button.DialogButton:focus, which outweigh the rule above, so most Steam
-   controls lost the ring. This restores it once for the whole app. html and
-   :focus raise it to 0,2,2, just past both resets by weight and not by load
-   order, and still under the 0,3,0 surface rules that move a ring inside a
-   clipped box. :focus-visible keeps mouse clicks ringless. */
 html :is(div, a, span, button, img):focus:focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 2px;
 }
 
-/* Steam also paints its own box shadow on keyboard focus, which stacks with
-   the ring above. Only focus-visible elements lose it, and they keep our
-   outline, so no element ends up without a visible focus. */
 :focus-visible:is(a, button, input, select, textarea, [role="button"], [tabindex]) {
   box-shadow: none;
 }
 
-/* Scrollbars. Thin, transparent track, stepping up one stroke level on hover. */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -144,7 +116,6 @@ html :is(div, a, span, button, img):focus:focus-visible {
   background-color: var(--q-stroke-strong);
 }
 
-/* Motion. Only paint properties that never trigger layout, at one duration. */
 a,
 button,
 [role="button"],
@@ -155,7 +126,6 @@ select {
   transition-timing-function: ease-out;
 }
 
-/* Honor the system setting everywhere, including Steam's own animations. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -165,20 +135,11 @@ select {
   }
 }
 
-/* Title bar. Steam's layout, drag regions and sizes stay as they are. Only
-   color, corners and the window button width change. */
-
-/* The bar holds both the title row and the nav row, so one sunken fill covers
-   the whole chrome. A bottom hairline replaces Steam's bevel shadows and
-   separates the chrome from the page without moving anything. */
 ._3Z7VQ1IMk4E3HsHvrkLNgo {
   background: var(--q-bg-sunken);
   box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
 }
 
-/* Root menus (Steam, View, Friends, Games, Help). Steam stretches them to the
-   full bar, so a 28px height keeps the hover fill off the nav row below. The
-   bar centers them, so the labels stay where they were. */
 ._2UyOBeiSdBayaFdRa39N2O {
   height: 28px;
   color: var(--q-text-secondary);
@@ -195,14 +156,10 @@ select {
   color: var(--q-text-disabled);
 }
 
-/* Window buttons. Windows 11 uses flat 46px cells, so the container grows to
-   fit three of them. The cells keep Steam's no-drag region, which is what
-   keeps them clickable inside the draggable title area. */
 ._39oUCO1OuizVPwcnnv88no .qP17eBPXkfezFfexZ4hC3 {
   flex-basis: 138px;
 }
 
-/* The button carries the glyph color, so each state only sets color. */
 .windowControlButton.title-area-icon {
   width: 46px;
   height: 32px;
@@ -221,24 +178,16 @@ select {
   background: var(--q-surface-pressed);
 }
 
-/* Close keeps the Windows red in every preset, pressed included. */
 .windowControlButton.title-area-icon.closeButton:hover,
 .windowControlButton.title-area-icon.closeButton:active {
   background: var(--q-close-hover);
   color: var(--q-on-close);
 }
 
-/* Steam sets stroke on the glyph shapes themselves, as an attribute and in a
-   hover rule two classes deep, so inheritance cannot reach them. The shapes
-   follow the button color instead. The doubled class matches the weight of
-   Steam's hover rule so this one wins by coming later. */
 .windowControlButton.windowControlButton.title-area-icon :is(line, rect, polyline) {
   stroke: currentColor;
 }
 
-/* Title bar buttons (announcements, notifications, Big Picture). Neutral ones
-   sit on the card step. The active announcement is Steam's call to action,
-   so it takes the accent fill with a black label. */
 ._3cykd-VfN_xBxf3Qxriccm ._2Szzh5sKyGgnLUR870zbDE {
   border-radius: var(--q-radius-control);
   transition: color 100ms ease-out, background-color 100ms ease-out;
@@ -272,9 +221,6 @@ select {
   color: var(--q-text-secondary);
 }
 
-/* New notifications mark attention with the accent, the same as an active
-   announcement. Green stays reserved for Play and success. The bell glyph
-   draws in currentColor, so the label color reaches it. */
 .RtSv39ZoBOySnb8XQ5hJf._3L1c8C0o_xXzPy26aoLBFd {
   background-color: var(--q-accent-fill);
   color: var(--q-on-accent);
@@ -300,8 +246,6 @@ select {
   color: var(--q-on-accent);
 }
 
-/* Account pill with the wallet balance inside it. Steam tints the name by
-   online state, so those tints map to the Quartz status roles. */
 ._3yD46y5pd3zOGR7CzKs0mC {
   background-color: var(--q-surface-card);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
@@ -318,8 +262,6 @@ select {
   color: var(--q-status-online);
 }
 
-/* Steam adds awayOrSnooze next to online, so away sits above online by weight.
-   An offline account gets its own color. */
 ._3yD46y5pd3zOGR7CzKs0mC.online.awayOrSnooze {
   color: var(--q-status-away);
 }
@@ -341,14 +283,6 @@ select {
   color: var(--q-text-tertiary);
 }
 
-/* Top nav. Back and forward arrows plus the Store, Library, Community,
-   profile and Console tabs. Positions stay Steam's, only the look changes. */
-
-/* Arrows. Steam pads them unevenly to line up with its uppercase labels.
-   Even padding gives a symmetric hover shape, and the first arrow's lost left
-   padding moves to a margin so both arrows keep their box size and place.
-   The bottom margin stands in for Steam's bottom padding, which lifts the
-   glyphs level with the labels. */
 ._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8 {
   color: var(--q-text-secondary);
   padding: 3px 4px;
@@ -371,9 +305,6 @@ select {
   color: var(--q-text-disabled);
 }
 
-/* Tabs. Sentence case at 14px semibold instead of Steam's 18px capitals.
-   The tab class is unique to the nav, so it needs no outer scope, and each
-   state sits on the tab itself. */
 ._7AlhCx3XGzBeIrQaCneUD {
   font-family: var(--q-font-text);
   font-size: 14px;
@@ -395,7 +326,6 @@ select {
   color: var(--q-text-disabled);
 }
 
-/* Selected comes last so hovering the active tab keeps the accent. */
 ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ {
   color: var(--q-accent-text);
   text-shadow: none;
@@ -408,14 +338,6 @@ select {
   background: var(--q-accent-fill);
 }
 
-/* Library sidebar. Home and collections buttons, the view picker with its
-   filter toggles, the search box, collection headers and the game rows.
-   Row pitch is not styled here. Steam's virtual list sets each row's height
-   and top inline from fixed numbers in its script, so CSS padding cannot make
-   rows shorter without leaving gaps. Density only tightens the header area. */
-
-/* Column. One sunken surface from the home button to the last row, with a
-   subtle edge where it meets the page. */
 ._3x1HklzyDs4TEjACrRO2tB {
   background: var(--q-bg-sunken);
   box-shadow: inset -1px 0 0 var(--q-stroke-subtle);
@@ -427,8 +349,6 @@ select {
   padding-block: calc(4px * var(--q-density)) calc(2px * var(--q-density));
 }
 
-/* Home and collections buttons. Steam already reserves a 1px transparent
-   border, so coloring it adds the control edge without moving anything. */
 ._3pSPluBgf0NeR1kkCLWMhR {
   color: var(--q-text-secondary);
   background-color: var(--q-surface-card);
@@ -450,7 +370,6 @@ select {
   background-color: var(--q-surface-hover);
 }
 
-/* View picker and filter toggles. */
 ._1ZS_xta5HMXzR8JgxDH6n7 {
   padding-block-start: calc(8px * var(--q-density));
 }
@@ -476,11 +395,6 @@ select {
   background-color: var(--q-surface-hover);
 }
 
-/* The filter icons keep their own shapes and lose Steam's gray and blue.
-   Fill goes on the svg only, because the circles and lines carry fill none
-   in the markup. Steam paints the shapes at up to five classes, so the
-   selector repeats the button to match that weight. An active filter reads
-   one text step up. */
 ._1PgAonvorr0o_NMxNKiDFU ._3mzKdQXht__YHo6PX1LmB6._3mzKdQXht__YHo6PX1LmB6._3mzKdQXht__YHo6PX1LmB6._3mzKdQXht__YHo6PX1LmB6._3mzKdQXht__YHo6PX1LmB6 svg {
   fill: var(--q-text-tertiary);
 }
@@ -497,9 +411,6 @@ select {
   stroke: var(--q-text-primary);
 }
 
-/* Steam turns the outline off on these buttons, so the shared focus ring
-   never shows. The column scope gives back the ring at a weight that beats
-   Steam. The home box clips anything outside it, so its ring sits inside. */
 ._3x1HklzyDs4TEjACrRO2tB :is(._3pSPluBgf0NeR1kkCLWMhR, ._3mzKdQXht__YHo6PX1LmB6):focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 2px;
@@ -509,21 +420,15 @@ select {
   outline-offset: -2px;
 }
 
-/* Drag handle between the list and the page. */
 ._276E6ijBpjMA2_iTxNhhjc {
   background-color: var(--q-stroke-subtle);
 }
 
-/* The fades under the header and the search box blend rows into the
-   column color while the list is scrolled. */
 ._1ZS_xta5HMXzR8JgxDH6n7 ._2ryPgV3cJuO9ZNSR1ge1Ja,
 ._20QAC4WMXm8qFE8waUT5oo ._2_ts8Ie0B4UnLKd-WZfTDK {
   background: linear-gradient(var(--q-bg-sunken), transparent);
 }
 
-/* Search box, drawn as a Windows text box. A strong bottom edge at rest and
-   a 2px accent edge while typing. Both are inset shadows so focus never
-   changes the box size. */
 ._20QAC4WMXm8qFE8waUT5oo {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
@@ -541,9 +446,6 @@ select {
   box-shadow: inset 0 -2px 0 var(--q-accent-fill), inset 0 0 0 1px var(--q-stroke-control);
 }
 
-/* The input sits on top of the box. Steam gives it a border and a darker
-   hover fill, which would hide the edges above. Two of its own classes are
-   needed to match the weight of Steam's hover rule. */
 ._12vo5L1hsNGdao6_ssuirS .DialogInput.DialogTextInputBase,
 ._12vo5L1hsNGdao6_ssuirS .DialogInput.DialogTextInputBase:hover {
   font-family: var(--q-font-text);
@@ -555,14 +457,6 @@ select {
   box-shadow: none;
 }
 
-/* Steam sets the placeholder in italics. */
-._12vo5L1hsNGdao6_ssuirS .DialogInputPlaceholder::placeholder {
-  color: var(--q-text-tertiary);
-  font-style: normal;
-}
-
-/* Advanced filter button inside the box. The :is() keeps Steam's open and
-   hover states together at the weight of Steam's own rule. */
 ._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU:is(._31r1_h2SmzwQtP9ZLLyA0I, :not(._1Gjk27xaRIzt2zOSwOSP0N):hover) {
   background-color: var(--q-surface-hover);
 }
@@ -576,8 +470,6 @@ select {
   fill: var(--q-on-accent);
 }
 
-/* Collection headers. Sentence case like the top nav, with the count a
-   weight lighter than the name. */
 ._2sYIghGVXJr6tsQVvcryy8 {
   color: var(--q-text-tertiary);
   background: transparent;
@@ -621,8 +513,6 @@ select {
   stroke: var(--q-text-tertiary);
 }
 
-/* Game rows. Inset from the column edge with rounded corners like a Windows
-   navigation list. Installed and not installed games differ by a text step. */
 ._2-O4ZG0KrnSrzISHBKctFQ {
   position: relative;
   margin-inline: 4px;
@@ -636,7 +526,6 @@ select {
   background-color: var(--q-surface-hover);
 }
 
-/* The hover form matches Steam's context menu hover rule. */
 ._2-O4ZG0KrnSrzISHBKctFQ._3km84Vscc0uS91f0RN_30C,
 ._2-O4ZG0KrnSrzISHBKctFQ._3km84Vscc0uS91f0RN_30C:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) {
   background-color: var(--q-surface-pressed);
@@ -647,16 +536,11 @@ select {
   color: var(--q-text-secondary);
 }
 
-/* Not installed. Steam dims these, and tertiary keeps the step readable
-   where the disabled color would fail contrast. The hover form matches the
-   weight of Steam's own uninstalled hover rule. */
 ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph,
 ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) {
   color: var(--q-text-tertiary);
 }
 
-/* Updating, syncing and cloud problems keep a colored name, in the accent
-   text color instead of Steam's blue. Steam writes the status beside it. */
 ._2-O4ZG0KrnSrzISHBKctFQ:is(._1LVQp3h_vGOZ8TuDUEge0k, ._1yaIZGJb4PvyjF3_SSQxFx, .cMb2tLY-QjdRohM5U6Btp, ._26PT_OTo7-JDunJWeZgjT8) {
   color: var(--q-accent-text);
 }
@@ -665,17 +549,10 @@ select {
   color: var(--q-status-ingame);
 }
 
-/* Status text beside the name, such as Update Queued. It reads as a text step
-   under the name and never takes a hue. The doubled class matches the weight
-   of Steam's status text rule. */
 ._1vO6BoiVslZgs1kqDGdUs8 ._3uk3F1BmAJQR6rl1TPcaif._3uk3F1BmAJQR6rl1TPcaif {
   color: var(--q-text-secondary);
 }
 
-/* Long titles. Each virtual cell only has a minimum width, so it grows to
-   the title and the list clips it with no ellipsis. Pinning the cell to the
-   list width, and letting the bare name spans of installed games shrink,
-   brings the ellipsis back. */
 ._1ijTaXJJA5YWl_fW2IxcaT [role="gridcell"] {
   width: 100%;
 }
@@ -687,9 +564,6 @@ select {
   white-space: nowrap;
 }
 
-/* Selected row. The doubled state class outweighs Steam's per-state
-   selected colors and its selected hover fill. The accent bar is a pseudo
-   element, not a box shadow, because keyboard focus clears box shadows. */
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9._1UBpAXP408Ez_L_mXhW5Q9 {
   color: var(--q-text-primary);
   background-color: var(--q-surface-hover);
@@ -700,8 +574,6 @@ select {
   color: var(--q-text-primary);
 }
 
-/* Steam also fills any hovered child of the selected row, which painted the
-   inner row element blue while the pointer was over it. */
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9._1UBpAXP408Ez_L_mXhW5Q9 :hover {
   background-color: transparent;
 }
@@ -719,9 +591,6 @@ select {
   pointer-events: none;
 }
 
-/* High contrast mode drops box shadows and replaces background colors, which
-   would hide the search focus edge and the selected row marker. System colors
-   survive, so both are redrawn with them. */
 @media (forced-colors: active) {
   ._20QAC4WMXm8qFE8waUT5oo:focus-within {
     outline: 2px solid Highlight;
@@ -733,20 +602,10 @@ select {
   }
 }
 
-/* Library home. The What's New row, the Add shelf row and the shelves below
-   it with their game capsules. Capsule art is left in Steam's own shape and
-   size, so only text, rules and the small controls around the art change. */
-
-/* Background. One flat base surface from the top strip to the last shelf,
-   in place of Steam's blue gradients. The home is the window's main content,
-   so it sits on the base step and the sunken title bar and game list frame
-   it, the way a Windows 11 app puts its page on Mica beside the nav pane. */
 .RGNMWtyj73_-WdhflrmuY ._2CmrnGY-Amtd83ScJkFvx2 {
   background: var(--q-bg-sunken);
 }
 
-/* Steam's inset edges on the strip are blue grey. The library form carries
-   one more class, so the doubled scope matches its weight. */
 .RGNMWtyj73_-WdhflrmuY._3WJCt_OkjPA6npxOtguSt5 ._2CmrnGY-Amtd83ScJkFvx2 {
   box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
 }
@@ -764,8 +623,6 @@ select {
   padding-block-start: calc(8px * var(--q-density));
 }
 
-/* Section titles. What's New and each shelf name share one display style,
-   with counts and dates a text step lower. */
 ._2o5c89vAnrXN8C60QTSMqO ._2hfibYuzyMOQ0sj2egsHh0 {
   font-family: var(--q-font-display);
   font-size: 20px;
@@ -783,8 +640,6 @@ select {
   fill: var(--q-text-primary);
 }
 
-/* Page arrows on What's New and on each shelf. Steam fades them with
-   opacity, which stays. The fill only appears on hover so nothing moves. */
 .bsNegRKT1Hbv4tqHrOk9- :is(._14b-hQsLwSwYcELtknxCUX, ._3IIEUTw03Vm3Mk54jlnUaT),
 ._29NTOneobxPjUfxHUk9N8Y :is(._3uMa3icVa3JTCGQKPeUikO, ._2kWWyBO7w_F76NB8sBw86c) {
   color: var(--q-text-secondary);
@@ -797,7 +652,6 @@ select {
   background-color: var(--q-surface-hover);
 }
 
-/* What's New tiles. The date above, the title and the game chip below. */
 ._2rlKqvybYupc-uk64cdQ8D {
   font-size: 12px;
   font-weight: 400;
@@ -814,15 +668,10 @@ select {
   color: var(--q-text-primary);
 }
 
-/* Steam darkens the art under a blue tint on hover to show the summary.
-   A neutral scrim keeps the summary readable without the brand blue. */
 ._278jFDApipeB4kFsi44_F5:hover ._3Rb_j3lgHaVVIud4Gla7_m {
   background-color: color-mix(in srgb, var(--q-bg-sunken) 80%, transparent);
 }
 
-/* The News label is hidden until hover and shows in the accent text color.
-   Steam's hover rule carries five classes, so the hover form repeats the
-   container to match its weight. */
 ._278jFDApipeB4kFsi44_F5 ._3Rb_j3lgHaVVIud4Gla7_m ._1vIlyxb5BAwKPUkOfO94qZ {
   color: transparent;
 }
@@ -831,15 +680,11 @@ select {
   color: var(--q-accent-text);
 }
 
-/* Time span chip over the art of a live event. An accent fill with the dark
-   label keeps it readable on any art. */
 ._278jFDApipeB4kFsi44_F5 ._3OSZu24hLN7YKjqGi7I2Xp {
   color: var(--q-on-accent);
   background-color: var(--q-accent-fill);
 }
 
-/* Store shelf banner and its link label. The banner sits on a card step in
-   place of Steam's purple, the label is a small accent button. */
 ._1UWjFOu-Qt4ys6s6jINcvd ._1qou9axbxBJJbzzFXgavPP {
   background-color: var(--q-surface-card);
 }
@@ -874,9 +719,6 @@ select {
   color: var(--q-text-primary);
 }
 
-/* Add shelf. Steam shows it at half opacity and brightens the whole row on
-   hover. Here it reads as a text button at full opacity, with the fill on
-   hover and the disabled text color when another empty shelf is open. */
 ._3SkuN_ykQuWGF94fclHdhJ {
   color: var(--q-text-secondary);
   font-weight: 400;
@@ -905,8 +747,6 @@ select {
   stroke: currentColor;
 }
 
-/* Shelf headers. The shelf name is the section title, the count and the
-   sort label sit a text step below it. */
 ._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown {
   font-family: var(--q-font-display);
   font-size: 20px;
@@ -926,8 +766,6 @@ select {
   color: var(--q-text-tertiary);
 }
 
-/* Steam gives the dropdown no outline on focus. The ring comes back on the
-   button that actually takes keyboard focus. */
 :is(._1YdRdM9TZ_3Xolwv9aVEv-, ._1tBzypb5E2AwNuBuVns9Hl) .DialogDropDown:focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 2px;
@@ -941,8 +779,6 @@ select {
   color: var(--q-text-tertiary);
 }
 
-/* Sort picker, drawn as a small Windows combo box. The edge is an inset
-   shadow so the box keeps Steam's size. */
 ._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown {
   font-size: 12px;
   font-weight: 400;
@@ -964,52 +800,36 @@ select {
   background-color: transparent;
 }
 
-/* The rule after each shelf name. Steam grows it on hover, which stays,
-   since the header row is taller than the grown rule. */
 ._23SnllqT_AqZ1C_QHcNQ4Z ._1PhK8scyztOxjJwWUpkiLJ {
   background-color: var(--q-stroke-subtle);
 }
 
-/* Empty shelf hint. */
 .mzPGHdgk9pc3JvhdUg0cl ._2j0P6ED4qgKoZ623as9P_e {
   font-size: 14px;
   font-weight: 400;
   color: var(--q-text-secondary);
 }
 
-/* Recent games. The date above each capsule. */
 ._1esfEVxhqNfh8fzr_kEGKa ._1ANYFgwMyPpwJjIndAdGSr {
   font-weight: 400;
   color: var(--q-text-tertiary);
 }
 
-/* Capsules keep Steam's art, shape, shadow and hover tilt. Keyboard focus
-   gets the shared ring, which Steam only draws in its Big Picture mode. */
 ._2Z9gJ6Pd7eZn-kfODcXJuR .WYgDg9NyCcMIVuMyZ_NBC:focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 2px;
 }
 
-/* The What's New row clips above its tiles and each tile clips its game
-   chip, so these rings sit just inside the edge instead of outside it. */
 ._17uEBe5Ri8TMsnfELvs8-N ._3YO5BpDmZERh_G8kaWbaSJ:focus-visible,
 ._3YO5BpDmZERh_G8kaWbaSJ ._3_xMyCJAh_Dv99KgZ54P3j:focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: -2px;
 }
 
-/* Collection page. The note that only ready to play games are shown. */
 ._3t1pLSlyQNch796PyUolcK ._38IOu1p2yIVM7uP-dMWew6 {
   color: var(--q-accent-text);
 }
 
-/* Bottom bar. Add a Game on the left, the download status in the middle and
-   Friends and Chat on the right. It sits on the base step like the page above
-   it, with a 1px top edge in place of Steam's navy gradient and corner glints.
-   Each button is a quiet text button, filled on hover and one step darker
-   while pressed. The three are plain divs that Steam does not put in the tab
-   order, so keyboard focus only applies if a later client makes them
-   focusable, and then the shared ring shows. */
 ._3vCzSrrXZzZjVJFZNg9SGu {
   background: var(--q-bg-base);
   box-shadow: inset 0 1px 0 var(--q-stroke-subtle);
@@ -1028,7 +848,6 @@ select {
   background-color: var(--q-surface-pressed);
 }
 
-/* Labels and icons. Steam colors them gray blue and flashes white on hover. */
 ._3vCzSrrXZzZjVJFZNg9SGu :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR, .ip-YZhijAMZcuRoXBGiye) :is(._3OhUxFVlQYr9W5ThxstR8k, ._3wJnTtcTLEp0R7eQj_mK8Y) {
   color: var(--q-text-secondary);
   transition: color 100ms ease-out;
@@ -1047,19 +866,198 @@ select {
   color: var(--q-text-secondary);
 }
 
-/* Library Filters panel. It opens over the page from the search box, so it
-   is a floating surface. It takes the raised step, the overlay radius, the
-   control edge and the one shadow. Steam's slate fill and its blue headings
-   go, the controls inside use the same edges and accent fill as the dialogs.
-   Steam paints the panel through three wrapper classes, so the key repeats
-   to match that weight. */
+@media (forced-colors: active) {
+  ._3vCzSrrXZzZjVJFZNg9SGu {
+    border-top: 1px solid ButtonText;
+    flex-basis: 49px;
+  }
+
+  ._3vCzSrrXZzZjVJFZNg9SGu :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR, .ip-YZhijAMZcuRoXBGiye):is(:hover, :active) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton {
+  --q-btn-fg: var(--q-text-primary);
+  --q-btn-bg: var(--q-surface-card);
+  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
+  color: var(--q-btn-fg);
+  background: var(--q-btn-bg);
+  box-shadow: var(--q-btn-edge);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  text-shadow: none;
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.DialogButton::before {
+  box-shadow: none;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton:hover {
+  --q-btn-bg: var(--q-surface-hover);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton:active {
+  --q-btn-bg: var(--q-surface-pressed);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.Primary {
+  --q-btn-fg: var(--q-on-accent);
+  --q-btn-bg: var(--q-accent-fill);
+  --q-btn-edge: none;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.Primary:not(:disabled, .Disabled):hover {
+  --q-btn-bg: var(--q-accent-fill-hover);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.Primary:not(:disabled, .Disabled):active {
+  --q-btn-bg: var(--q-accent-fill-pressed);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton:is(:disabled, .Disabled) {
+  --q-btn-fg: var(--q-text-disabled);
+  --q-btn-bg: var(--q-surface-card);
+  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  padding-inline-start: 10px;
+  transition: background-color 100ms ease-out;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:hover {
+  background: var(--q-surface-hover);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus,
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus-visible {
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled,
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
+  color: var(--q-text-disabled);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, ._12vo5L1hsNGdao6_ssuirS) .DialogInputPlaceholder::placeholder {
+  color: var(--q-text-tertiary);
+  font-style: normal;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:hover {
+  background: var(--q-surface-hover);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:active {
+  background: var(--q-surface-pressed);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+  fill: var(--q-text-secondary);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover):not(.Disabled) {
+  background: var(--q-surface-hover);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active):not(.Disabled) {
+  background: var(--q-surface-pressed);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+  background: var(--q-accent-fill);
+  box-shadow: none;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover).Active:not(.Disabled) {
+  background: var(--q-accent-fill-hover);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active).Active:not(.Disabled) {
+  background: var(--q-accent-fill-pressed);
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+  background: var(--q-text-disabled);
+  box-shadow: none;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
+  stroke: var(--q-on-accent);
+  transition: none;
+}
+
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+    background: Highlight;
+  }
+
+  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
+    stroke: HighlightText;
+  }
+
+  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+    background: GrayText;
+  }
+
+  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton:is(:disabled, .Disabled) {
+    color: GrayText;
+  }
+}
+
 .Woh0kBQCmatzC1daBX9i6.Woh0kBQCmatzC1daBX9i6.Woh0kBQCmatzC1daBX9i6.Woh0kBQCmatzC1daBX9i6 {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: var(--q-shadow-overlay), inset 0 0 0 1px var(--q-stroke-control);
 }
 
-/* Panel title, on the 20px display step. */
 .Woh0kBQCmatzC1daBX9i6 ._2DTdZVPQmiXaVGuTTpV7Ai._2DTdZVPQmiXaVGuTTpV7Ai {
   font-family: var(--q-font-display);
   font-size: 20px;
@@ -1067,7 +1065,6 @@ select {
   color: var(--q-text-primary);
 }
 
-/* Group headings. Sentence case and a text step under the options. */
 .Woh0kBQCmatzC1daBX9i6 ._3iV2vMTw_vwWJ_gmiz1Q1k._3iV2vMTw_vwWJ_gmiz1Q1k {
   font-size: 12px;
   font-weight: 600;
@@ -1081,140 +1078,17 @@ select {
   color: var(--q-text-primary);
 }
 
-/* Checkbox. A 1px strong edge when off, the accent fill with a dark check
-   when on. Steam draws the check with a blue gradient stroke and a blurred
-   copy, so the stroke is replaced and the copy hidden. The container takes
-   focus, so the shared ring sits on it and the hover fill follows it. Steam
-   darkens the box on hover and focus at four classes, so these carry more. */
-.Woh0kBQCmatzC1daBX9i6 .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
-  border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox:not(.Disabled) {
-  background: var(--q-surface-hover);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
-  background: var(--q-accent-fill);
-  box-shadow: none;
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox.Active:not(.Disabled) {
-  background: var(--q-accent-fill-hover);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogCheckbox .SVGIcon_DialogCheck path {
-  stroke: var(--q-on-accent);
-  transition: none;
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
-  display: none;
-}
-
-/* Dropdowns and text fields, the card fill with the control edge. Focus
-   adds the 2px accent edge along the bottom. */
-.Woh0kBQCmatzC1daBX9i6 .DialogDropDown.DialogDropDown.DialogDropDown,
-.Woh0kBQCmatzC1daBX9i6 .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
-  color: var(--q-text-primary);
-  background: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  border-radius: var(--q-radius-control);
-  font-family: var(--q-font-text);
+.Woh0kBQCmatzC1daBX9i6 :is(.DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase) {
   font-size: 12px;
-  font-weight: 400;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-.Woh0kBQCmatzC1daBX9i6 .DialogDropDown.DialogDropDown.DialogDropDown:hover,
-.Woh0kBQCmatzC1daBX9i6 .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:hover {
-  background: var(--q-surface-hover);
+@media (forced-colors: active) {
+  .Woh0kBQCmatzC1daBX9i6.Woh0kBQCmatzC1daBX9i6.Woh0kBQCmatzC1daBX9i6.Woh0kBQCmatzC1daBX9i6 {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
 }
 
-.Woh0kBQCmatzC1daBX9i6 .DialogDropDown.DialogDropDown.DialogDropDown:active {
-  background: var(--q-surface-pressed);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogDropDown.DialogDropDown.DialogDropDown:focus-visible,
-.Woh0kBQCmatzC1daBX9i6 .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus,
-.Woh0kBQCmatzC1daBX9i6 .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus-visible {
-  background: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
-  fill: var(--q-text-secondary);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogInputPlaceholder::placeholder {
-  color: var(--q-text-tertiary);
-  font-style: normal;
-}
-
-/* Buttons. View accessibility options is the card style with the control
-   edge. Save as Dynamic Collection is the accent fill, and the card style
-   with disabled text while no filter is set. One painter at six classes reads
-   three custom properties and the states only change those. */
-.Woh0kBQCmatzC1daBX9i6 .DialogButton {
-  --q-btn-fg: var(--q-text-primary);
-  --q-btn-bg: var(--q-surface-card);
-  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
-  color: var(--q-btn-fg);
-  background: var(--q-btn-bg);
-  box-shadow: var(--q-btn-edge);
-  border-radius: var(--q-radius-control);
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  font-weight: 400;
-  text-shadow: none;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogButton.DialogButton::before {
-  box-shadow: none;
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogButton:hover {
-  --q-btn-bg: var(--q-surface-hover);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogButton:active {
-  --q-btn-bg: var(--q-surface-pressed);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogButton.Primary {
-  --q-btn-fg: var(--q-on-accent);
-  --q-btn-bg: var(--q-accent-fill);
-  --q-btn-edge: none;
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogButton.Primary:not(:disabled, .Disabled):hover {
-  --q-btn-bg: var(--q-accent-fill-hover);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogButton.Primary:not(:disabled, .Disabled):active {
-  --q-btn-bg: var(--q-accent-fill-pressed);
-}
-
-.Woh0kBQCmatzC1daBX9i6 .DialogButton:is(:disabled, .Disabled) {
-  --q-btn-fg: var(--q-text-disabled);
-  --q-btn-bg: var(--q-surface-card);
-  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
-}
-
-/* Library game page. The hero art and logo stay as Steam draws them. Below
-   the hero the page is one flat base surface, the play bar is a command bar
-   on the layer step, and the sections are cards. */
-
-/* Background. Steam paints a blue radial glow behind the page and a blurred,
-   mirrored copy of the hero under the play bar. The base step replaces both,
-   matching the library home. */
 ._3FmxxjyWNHU1PrBGnBe6tm._2l416KfEtI4CL0mCUEmOBw {
   background: var(--q-bg-base);
 }
@@ -1227,17 +1101,11 @@ select {
   display: none;
 }
 
-/* Steam sets Motiva Sans on every section by name, so the sections would
-   ignore the Font option without this. */
 ._2r4TK4BAuU-J4FuF_O7v_5 {
   font-family: var(--q-font-text);
   margin-bottom: calc(26px * var(--q-density));
 }
 
-/* Play bar. Both the bar under the hero and the copy that sticks to the top
-   on scroll. LowPerfMode adds a scope to Steam's rule, so the container
-   scope here matches its weight. The bar is opaque, so Steam's blur behind
-   the sticky copy has nothing left to show. */
 ._3Yf8b2v5oOD8Wqsxu04ar ._3DeO92O5aVkcdwEBCJDjWm._3fLo166MlaNqP8r8tTyRz {
   background: var(--q-bg-layer);
   box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
@@ -1247,16 +1115,10 @@ select {
   padding-block: calc(10px * var(--q-density)) calc(7px * var(--q-density));
 }
 
-/* The stroke on the bar marks the edge, so the drop shadow under the sticky
-   copy goes. Only menus, dialogs and toasts keep a shadow. */
 ._2_86QNCjVvJTL3Qe6Xztx_._2sKVnd_AUg44QSdoAp8Lne {
   opacity: 0;
 }
 
-/* Action button. Steam swaps one element between Play, Install, Update,
-   Stop and the rest, and only marks the launch actions with Green. Every
-   other action is the accent primary button. The selector arrow beside it
-   shares the fill. */
 ._1FnJ6dPuknQFQ2RTpKTI16:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX {
   color: var(--q-on-accent);
   background: var(--q-accent-fill);
@@ -1273,8 +1135,6 @@ select {
   background: var(--q-accent-fill-pressed);
 }
 
-/* Steam sets the icon color on the svg at up to four classes of weight.
-   Coloring the shapes inside wins without matching that weight. */
 ._1FnJ6dPuknQFQ2RTpKTI16 ._2AzIX5kl9k6JnxLfR5H4kX svg :is(path, polygon) {
   fill: var(--q-on-accent);
 }
@@ -1297,12 +1157,6 @@ select {
   fill: var(--q-on-play);
 }
 
-/* Stop has no class of its own, only the X icon. It is a standard button
-   so a running game never shows a loud primary color for an exit. If Steam
-   drops or renames the X icon, Stop falls back to the accent button.
-   Weight: rest is 0,4,0 against the accent rest at 0,3,0, and hover and
-   pressed are 0,5,0 against the accent states at 0,4,0. Each Stop state sets
-   its fill, text and edge, so it never depends on rule order. */
 ._1FnJ6dPuknQFQ2RTpKTI16:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._3ydigb6zZAjJ0JCDgHwSYA:has(> .SVGIcon_X_Line) {
   color: var(--q-text-primary);
   background: var(--q-surface-card);
@@ -1325,7 +1179,6 @@ select {
   stroke: var(--q-text-primary);
 }
 
-/* Nothing to do, like a game that is not available. */
 ._1Pb6PMh_3L5p5NzuUz0Pp9 > ._2AzIX5kl9k6JnxLfR5H4kX {
   color: var(--q-text-disabled);
   background: var(--q-surface-card);
@@ -1336,8 +1189,6 @@ select {
   fill: var(--q-text-disabled);
 }
 
-/* Split button. The action and the arrow keep Steam's 3px gap and round
-   only their outer corners. */
 ._1hhB2Wf7iExA15zh_lDQ_y > ._3ydigb6zZAjJ0JCDgHwSYA {
   border-start-end-radius: 0;
   border-end-end-radius: 0;
@@ -1348,8 +1199,6 @@ select {
   border-end-start-radius: 0;
 }
 
-/* Steam's label is a light uppercase. Windows buttons use sentence case at
-   semibold, so the label follows the button text color. */
 ._3ydigb6zZAjJ0JCDgHwSYA ._33cnXIqTRgRr49_FNXIHj6 {
   font-family: var(--q-font-display);
   font-size: 20px;
@@ -1359,13 +1208,10 @@ select {
   color: inherit;
 }
 
-/* News posts clip to their rounded card, so their ring sits inside. */
 ._1_cYNJSvS6IXs9vLTEYjy5 :is(._1HZy7BvOZuPT8feUwadL4W, .LibriMVXcLl1HB60ZUp78, ._1wJJQwnV-ssGrL0xveFujy):focus-visible {
   outline-offset: -2px;
 }
 
-/* Stats strip. Labels drop Steam's uppercase tracking and sit a step below
-   the values. */
 ._9EHg918wH6CQCQlD5PWOO ._34lrt5-Fc3usZU6trA1P0- {
   font-size: 12px;
   letter-spacing: normal;
@@ -1382,9 +1228,6 @@ select {
   color: var(--q-text-secondary);
 }
 
-/* Progress under the download status and the achievement count. Downloads
-   keep their own color, achievements are progress the user made, so they
-   take the accent. */
 ._25YVDTaClw6Y2COPsU0UaV {
   background-color: var(--q-stroke-control);
 }
@@ -1401,7 +1244,6 @@ select {
   background-color: var(--q-accent-fill);
 }
 
-/* Settings, info and favorite. Standard buttons with the control edge. */
 ._3qDWQGB0rtwM3qpXTb11Q- {
   color: var(--q-text-secondary);
   background-color: var(--q-surface-card);
@@ -1432,14 +1274,11 @@ select {
   stroke: currentColor;
 }
 
-/* A favorite is a selection, so it takes the accent. */
 ._3qDWQGB0rtwM3qpXTb11Q-._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl svg path {
   stroke: var(--q-accent-fill);
   fill: var(--q-accent-fill);
 }
 
-/* Links row under the play bar. Steam marks its gradient important
-   on this one container, so the card fill has to match it. */
 ._3-V8vjmrwuJM6Ws3tsjFJj > ._31ptFGGMZrSQc5BCX1e5lm {
   background: var(--q-surface-card) !important;
   border: 1px solid var(--q-stroke-subtle);
@@ -1452,8 +1291,6 @@ select {
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-/* The focusable wrapper is an inline box around a block, so its own ring
-   has no area to draw around. The ring moves to the link inside. */
 ._1_cYNJSvS6IXs9vLTEYjy5 .DY4_wSF8h9T5o46hO5I9V:focus-visible {
   outline: none;
 }
@@ -1475,9 +1312,6 @@ select {
   color: var(--q-text-primary);
 }
 
-/* Section headings. Steam's are uppercase with wide tracking in a muted
-   blue grey. These are the WinUI body strong style. h2 would otherwise
-   take the display family, which is for 20px and up. */
 ._2r4TK4BAuU-J4FuF_O7v_5 ._1Q2q_tQ9_Eq8YdEHNAHS3F,
 ._1OMmVJHDgNwOt0Wqn0hrf9 .P_gQ8X-yCsgXeXpP68KS0 {
   font-family: var(--q-font-text);
@@ -1488,9 +1322,6 @@ select {
   color: var(--q-text-primary);
 }
 
-/* Side column cards: friends, achievements, notes, DLC, cards, screenshots
-   and the review. Steam's frame is a border image, which would replace the
-   stroke, so it is cleared. */
 ._31ptFGGMZrSQc5BCX1e5lm._3KfxIwlXEvum7FCD_AM2_t {
   background: var(--q-surface-card);
   border: 1px solid var(--q-stroke-subtle);
@@ -1498,8 +1329,6 @@ select {
   border-radius: var(--q-radius-overlay);
 }
 
-/* The summary band at the top of a card, like the achievement count. It is
-   the card's first child, so its top corners follow the card. */
 ._3KfxIwlXEvum7FCD_AM2_t > ._38t1mljBjmJfqjpVzMT1CG {
   color: var(--q-text-secondary);
   background: var(--q-bg-layer);
@@ -1511,7 +1340,6 @@ select {
   color: var(--q-text-secondary);
 }
 
-/* Text buttons at the foot of each card. */
 button.DialogButton._3Cdin80d-hVsakHUZboheb {
   font-family: var(--q-font-text);
   color: var(--q-text-secondary);
@@ -1523,8 +1351,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background-color: var(--q-surface-hover);
 }
 
-/* Activity. The post box is a Windows text box and the day headings drop
-   the uppercase tracking. */
 ._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X {
   font-family: var(--q-font-text);
   color: var(--q-text-primary);
@@ -1556,8 +1382,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-text-secondary);
 }
 
-/* Activity entries are cards too. News and update posts lose the frame
-   image and the blue featured edge. */
 .UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
   background: var(--q-surface-card);
   border: 1px solid var(--q-stroke-subtle);
@@ -1599,8 +1423,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-surface-hover);
 }
 
-/* The featured label becomes a quiet band. The accent is kept for actions
-   and selection. */
 .UVeN0kaD3zv1feMj_mMw5 ._1WdC0YUP8FT0dYWZ-QIVZL {
   font-size: 12px;
   font-weight: 600;
@@ -1611,20 +1433,11 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
 }
 
-/* Downloads page. A graph strip on top, then the queue in cards. Active
-   and queued items share one row layout, so the rules below style rows and
-   only the progress bar and the status text change with the download state. */
-
-/* Background. Steam paints a radial blue gradient behind the page and a blue
-   gradient across the graph strip. Both become flat steps, the strip on the
-   layer step and the page on the base step. */
 ._1bq4x9pa4-9RLY-dXWUZTp {
   background: var(--q-bg-base);
   font-family: var(--q-font-text);
 }
 
-/* Steam fills the active section at three classes of weight, and the right
-   column of its empty form at four, so these two match. */
 ._373v1eWNyaPKhgnea9FZSt ._3Mbhnlk1Go2j8yCdjthzc7.IbePLaw-vSvhG1GTenYFg {
   background-color: var(--q-bg-layer);
   box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
@@ -1634,9 +1447,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background-color: var(--q-bg-layer);
 }
 
-/* The empty state draws a blue wash across the strip. With a game
-   downloading, the art keeps its shape and only the blue multiply layer over
-   it goes. Both match the weight of Steam's rules. */
 ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z {
   background: none;
 }
@@ -1645,13 +1455,10 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: none;
 }
 
-/* The fade that sits over a game's hero art ends on the strip color, so the
-   art blends into the layer step. */
 ._3mZ2rKd2RECK4q4ufmsDYX .RfMM3QjbVZCURuo5YTHWD {
   background: linear-gradient(to right, var(--q-bg-layer) 0%, var(--q-bg-layer) 35%, transparent 100%);
 }
 
-/* Graph stats. The disk legend shares its color with the disk bar. */
 ._1iulCOMUxV6sBbqoKo_yXw {
   font-size: 12px;
   font-weight: 400;
@@ -1670,8 +1477,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background-color: var(--q-success);
 }
 
-/* Queue cards. Up Next and Scheduled each sit on a card with the overlay
-   radius and a subtle edge. */
 ._1ugNiylO2vKXhirsGocAxa ._3Mbhnlk1Go2j8yCdjthzc7 {
   background: var(--q-surface-card);
   border: 1px solid var(--q-stroke-subtle);
@@ -1681,7 +1486,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   overflow: hidden;
 }
 
-/* Section headings. */
 .qq2xItSXjpCsNrcxyPJtO {
   font-family: var(--q-font-text);
 }
@@ -1715,7 +1519,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-text-secondary);
 }
 
-/* Rows. */
 ._1VNuYHM6BPBOJspC6zPf5r {
   transition: background-color 100ms ease-out;
 }
@@ -1739,7 +1542,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-text-tertiary);
 }
 
-/* The patch notes link is the one link in a row, so it takes the accent. */
 ._3kXEpnxa2qb5znYMSbKT0p,
 ._3kXEpnxa2qb5znYMSbKT0p ._1nCT-M7nZcoNzedbVzbXha {
   font-family: var(--q-font-text);
@@ -1749,9 +1551,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-accent-text);
 }
 
-/* Status text. Steam sets it bold, uppercase and 12px grey, and colors the
-   error and the in-progress label on top. Scheduled times, queue position
-   and the paused label are all secondary text. */
 ._1SyggnJY6qbRSmbZpkK3-H {
   font-family: var(--q-font-text);
   font-size: 12px;
@@ -1768,11 +1567,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-text-primary);
 }
 
-/* Progress bars. The track is the control edge step, the fill is the
-   download color. A bar that isn't moving (a paused download or a queued
-   one with progress already made) takes the paused color. The disk bar
-   keeps Steam's meaning as the second bar and reads as success. Steam sets
-   the fill at up to three classes, so the bar scope here matches that. */
 ._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR._1vMU1vG5ZtLihr3mfXUymR {
   background-color: var(--q-stroke-control);
   border-radius: var(--q-radius-control);
@@ -1796,18 +1590,10 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background-color: var(--q-download-paused);
 }
 
-/* Row hover raises Steam's own bar track to a grey, so the track keeps its
-   color while the row is hovered. */
 ._1VNuYHM6BPBOJspC6zPf5r:hover ._1vMU1vG5ZtLihr3mfXUymR._1vMU1vG5ZtLihr3mfXUymR {
   background-color: var(--q-stroke-control);
 }
 
-/* Row buttons. Steam colors a row button at up to seven classes of weight.
-   Measured on the page, the most it needs beaten is 0,7,0, which is the
-   remove button on hover inside an active row. 0,6,0 covers every other
-   state. So one rule at 0,7,0 paints every state from three custom
-   properties, and the states below only change those properties, at low
-   weight, with no fight with Steam. */
 ._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:enabled {
   color: var(--q-row-button-fg);
   background: var(--q-row-button-bg);
@@ -1816,7 +1602,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-/* Secondary is the card style with the control edge. */
 ._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi {
   --q-row-button-fg: var(--q-text-primary);
   --q-row-button-bg: var(--q-surface-card);
@@ -1831,12 +1616,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   --q-row-button-bg: var(--q-surface-pressed);
 }
 
-/* Accent is only for the one primary action. In the active section that is
-   Resume, which is the button on a row whose bar is stopped. In the queue
-   lists it is Update now, the button on a row with no queue state, only a
-   scheduled time. Pause, Move to top and Retry stay secondary. Steam gives
-   these buttons no class of their own, and the label is translated, so the
-   row state stands in for the label. */
 ._1VNuYHM6BPBOJspC6zPf5r:is(.IbePLaw-vSvhG1GTenYFg:has(._2XedpgsgZ3gMAUuPRtnfld), :not(.IbePLaw-vSvhG1GTenYFg):not(:has(._2ns4wnmgr4XBzARpwn2NZ1))) ._3oavRVhIS9tC3vBsFT4Ggi:not(._2xR-V97DWI7svSjgiCb3N-) {
   --q-row-button-fg: var(--q-on-accent);
   --q-row-button-bg: var(--q-accent-fill);
@@ -1859,7 +1638,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-text-tertiary);
 }
 
-/* Remove all, in the section heading. A secondary text button. */
 ._1GdR5LbENV7LOGROJBxohI {
   font-family: var(--q-font-text);
   font-size: 12px;
@@ -1879,7 +1657,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-surface-pressed);
 }
 
-/* Throttle line and the local network transfer bar under the graph. */
 ._2LWo2qq9d-zuglW2VlM_Xu {
   font-family: var(--q-font-text);
   color: var(--q-text-tertiary);
@@ -1892,35 +1669,15 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
 }
 
-/* A focused row would draw its ring outside the card, where the card's
-   rounded clip cuts it, so the ring moves inside the row. */
 ._1ugNiylO2vKXhirsGocAxa ._21P7c4MWmsU2QSZeL-uyZo:focus:focus-visible {
   outline-offset: -2px;
 }
 
-/* Menus. The root menus (Steam, View, Friends, Games, Help), the supernav
-   dropdowns, the tray and friend menus and the library right-click menu all
-   share one popup markup. The first four open in their own windows, so the
-   window itself is the menu. The library menu opens inside the main window,
-   so this file loads in both entries.
-
-   Observed with a menu window open and raw key events sent (arrows, Home,
-   End, Tab, Escape). Focus stayed on the popup, no item took it and no item
-   gained a state class. Hover and the active class on an open submenu
-   parent carry the highlight. */
-
-/* Window mode. The menu windows are sized to the popup, so nothing around it
-   may paint. Steam adds no shadow here and the window edge would cut one off. */
 ._14wqdluDeDnnEcg3OSLEmd,
 ._14wqdluDeDnnEcg3OSLEmd body {
   background: transparent;
 }
 
-/* Surface. Steam paints a radial gradient on the popup and a flat blue on the
-   inner list, so the background shorthand clears the gradient. The stroke is
-   an inset outline so it adds no size to a window that Steam measured. The
-   popup is tabindex 0 and holds focus, so the base ring would box the whole
-   menu. The focus-visible rule keeps the stroke instead. */
 .PP7LM0Ow1K5qkR8WElLpt._2yAm5LY_eu-Vg_52l0HFlM {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
@@ -1943,16 +1700,11 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   padding: 4px;
 }
 
-/* The root and supernav lists reuse the inner element as a list with
-   padding: 0 !important. Only an important rule can give the items room
-   from the edge, so these two keep their inset the same way. */
 .PP7LM0Ow1K5qkR8WElLpt ._3pofGqV0buiKAfMPEs3_82,
 .PP7LM0Ow1K5qkR8WElLpt .Eq8Px4ixn5sAFSR6_9wWQ {
   padding: 4px !important;
 }
 
-/* Items. Steam sets padding and size on three different classes by window,
-   and a border above an item that follows a separator. */
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI {
   box-sizing: border-box;
   margin: 0;
@@ -1972,7 +1724,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   border-top: 0;
 }
 
-/* The open submenu parent carries the active class. */
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI:hover,
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK {
   background: var(--q-surface-hover);
@@ -1984,8 +1735,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-surface-pressed);
 }
 
-/* Disabled items keep no hover fill. The root menus mark them with the
-   hashed class and the other menus with a plain disabled class. */
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.disabled,
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.d8GPmAyQdRQwoHiPbc8Js,
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.disabled:hover,
@@ -1995,10 +1744,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   cursor: default;
 }
 
-/* Checked items. Steam colors the text blue and has a 4px bar that its own
-   selector never reveals. Accent text plus a 3px accent marker at the start
-   edge shows the state without color alone. The marker is positioned out of
-   flow, so checked and unchecked rows keep the same size. */
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked {
   position: relative;
   color: var(--q-accent-text);
@@ -2016,7 +1761,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-accent-fill);
 }
 
-/* Section headers are labels, not targets. */
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI._2Bb4JC5n6anf32WgmTfeMP,
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI._2Bb4JC5n6anf32WgmTfeMP:hover {
   background: none;
@@ -2026,15 +1770,10 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   text-transform: none;
 }
 
-/* Submenu arrow. Steam sets the fill on the svg at three classes. */
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI._2RlEO6dx1vo3OB7EFJnzDi svg {
   fill: var(--q-text-secondary);
 }
 
-/* Separators. Steam draws them as a border on the next item, a hairline hr
-   or a bare div, and the restart plugin adds one with inline styles. They
-   all become one 1px line. The stroke step is the control one because the
-   subtle step is within one level of the menu surface and would not show. */
 .PP7LM0Ow1K5qkR8WElLpt .WUOrULWKkGLl3ZUQdDXg8,
 .PP7LM0Ow1K5qkR8WElLpt .IjIBR_wDDi2N77Oz4KAT4,
 .PP7LM0Ow1K5qkR8WElLpt ._21GPYlKBCLsHQpTsHw_RL_ {
@@ -2047,15 +1786,12 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-stroke-control);
 }
 
-/* The restart plugin's separator carries an inline height, margin and
-   background, which only an important rule can replace. */
 .PP7LM0Ow1K5qkR8WElLpt [data-restart-steam-root-item="separator"] {
   height: 1px !important;
   margin: 4px 0 !important;
   background: var(--q-stroke-control) !important;
 }
 
-/* Submenus that open inside a list instead of as their own popup. */
 .Baq37ml_4RsqEDikF0aIo ._2fZ_eG4hoUgJoNBzVAW8wq {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
@@ -2064,10 +1800,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   outline-offset: -1px;
 }
 
-/* The library menu's first row is the game's primary action. Play uses the
-   play fill and the actions that start a download use the accent. Pause,
-   Stop and Cancel read as ordinary rows. Steam gives every one of them a
-   gradient and capital letters. */
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl {
   background: none;
   text-transform: none;
@@ -2113,8 +1845,6 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-on-play);
 }
 
-/* High contrast mode replaces background colors, so the checked marker is
-   redrawn with a system color. */
 @media (forced-colors: active) {
   .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked::before {
     background: Highlight;

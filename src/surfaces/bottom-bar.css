@@ -41,3 +41,18 @@
 [q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover [q="BottomBarContainer.Icon"] {
   color: var(--q-text-secondary);
 }
+
+/* High contrast mode drops the box shadow edge and the hover fill. A system
+   color border takes the edge and the box is one pixel shorter so the bar keeps
+   its 50px height. It and the hovered or pressed button gets an outline. */
+@media (forced-colors: active) {
+  [q="BottomBarContainer.BottomBar"] {
+    border-top: 1px solid ButtonText;
+    flex-basis: 49px;
+  }
+
+  [q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):is(:hover, :active) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

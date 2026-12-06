@@ -145,12 +145,6 @@
   box-shadow: none;
 }
 
-/* Steam sets the placeholder in italics. */
-[q="AdvancedSearchContainer.SearchInput"] .DialogInputPlaceholder::placeholder {
-  color: var(--q-text-tertiary);
-  font-style: normal;
-}
-
 /* Advanced filter button inside the box. The :is() keeps Steam's open and
    hover states together at the weight of Steam's own rule. */
 [q="AdvancedSearchContainer.Container"] [q="AdvancedSearchContainer"]:is([q="AdvancedSearchContainer.Extended"], :not([q="AdvancedSearchContainer.Disabled"]):hover) {

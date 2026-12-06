@@ -32,129 +32,17 @@
   color: var(--q-text-primary);
 }
 
-/* Checkbox. A 1px strong edge when off, the accent fill with a dark check
-   when on. Steam draws the check with a blue gradient stroke and a blurred
-   copy, so the stroke is replaced and the copy hidden. The container takes
-   focus, so the shared ring sits on it and the hover fill follows it. Steam
-   darkens the box on hover and focus at four classes, so these carry more. */
-[q="AdvancedSearchPane"] .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
-  border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
-}
-
-[q="AdvancedSearchPane"] .DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox:not(.Disabled) {
-  background: var(--q-surface-hover);
-}
-
-[q="AdvancedSearchPane"] .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
-  background: var(--q-accent-fill);
-  box-shadow: none;
-}
-
-[q="AdvancedSearchPane"] .DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox.Active:not(.Disabled) {
-  background: var(--q-accent-fill-hover);
-}
-
-[q="AdvancedSearchPane"] .DialogCheckbox .SVGIcon_DialogCheck path {
-  stroke: var(--q-on-accent);
-  transition: none;
-}
-
-[q="AdvancedSearchPane"] .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
-  display: none;
-}
-
-/* Dropdowns and text fields, the card fill with the control edge. Focus
-   adds the 2px accent edge along the bottom. */
-[q="AdvancedSearchPane"] .DialogDropDown.DialogDropDown.DialogDropDown,
-[q="AdvancedSearchPane"] .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
-  color: var(--q-text-primary);
-  background: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  border-radius: var(--q-radius-control);
-  font-family: var(--q-font-text);
+/* The controls themselves come from controls.css. In this panel the fields
+   sit on the 12px step of the labels around them. The same weight as the
+   shared painter, and loaded after it. */
+[q="AdvancedSearchPane"] :is(.DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase) {
   font-size: 12px;
-  font-weight: 400;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-[q="AdvancedSearchPane"] .DialogDropDown.DialogDropDown.DialogDropDown:hover,
-[q="AdvancedSearchPane"] .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:hover {
-  background: var(--q-surface-hover);
-}
-
-[q="AdvancedSearchPane"] .DialogDropDown.DialogDropDown.DialogDropDown:active {
-  background: var(--q-surface-pressed);
-}
-
-[q="AdvancedSearchPane"] .DialogDropDown.DialogDropDown.DialogDropDown:focus-visible,
-[q="AdvancedSearchPane"] .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus,
-[q="AdvancedSearchPane"] .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus-visible {
-  background: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
-}
-
-[q="AdvancedSearchPane"] .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
-  fill: var(--q-text-secondary);
-}
-
-[q="AdvancedSearchPane"] .DialogInputPlaceholder::placeholder {
-  color: var(--q-text-tertiary);
-  font-style: normal;
-}
-
-/* Buttons. View accessibility options is the card style with the control
-   edge. Save as Dynamic Collection is the accent fill, and the card style
-   with disabled text while no filter is set. One painter at six classes reads
-   three custom properties and the states only change those. */
-[q="AdvancedSearchPane"] .DialogButton {
-  --q-btn-fg: var(--q-text-primary);
-  --q-btn-bg: var(--q-surface-card);
-  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
-}
-
-[q="AdvancedSearchPane"] .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
-  color: var(--q-btn-fg);
-  background: var(--q-btn-bg);
-  box-shadow: var(--q-btn-edge);
-  border-radius: var(--q-radius-control);
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  font-weight: 400;
-  text-shadow: none;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
-}
-
-[q="AdvancedSearchPane"] .DialogButton.DialogButton::before {
-  box-shadow: none;
-}
-
-[q="AdvancedSearchPane"] .DialogButton:hover {
-  --q-btn-bg: var(--q-surface-hover);
-}
-
-[q="AdvancedSearchPane"] .DialogButton:active {
-  --q-btn-bg: var(--q-surface-pressed);
-}
-
-[q="AdvancedSearchPane"] .DialogButton.Primary {
-  --q-btn-fg: var(--q-on-accent);
-  --q-btn-bg: var(--q-accent-fill);
-  --q-btn-edge: none;
-}
-
-[q="AdvancedSearchPane"] .DialogButton.Primary:not(:disabled, .Disabled):hover {
-  --q-btn-bg: var(--q-accent-fill-hover);
-}
-
-[q="AdvancedSearchPane"] .DialogButton.Primary:not(:disabled, .Disabled):active {
-  --q-btn-bg: var(--q-accent-fill-pressed);
-}
-
-[q="AdvancedSearchPane"] .DialogButton:is(:disabled, .Disabled) {
-  --q-btn-fg: var(--q-text-disabled);
-  --q-btn-bg: var(--q-surface-card);
-  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
+/* High contrast mode drops the panel's box shadow edge. */
+@media (forced-colors: active) {
+  [q="AdvancedSearchPane"][q="AdvancedSearchPane"][q="AdvancedSearchPane"][q="AdvancedSearchPane"] {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
 }

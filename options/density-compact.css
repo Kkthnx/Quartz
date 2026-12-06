@@ -1,6 +1,5 @@
 /* Quartz 0.1.0, built for Steam changelist 11229305. Do not edit, built from src/. */
-/* Compact density. Surfaces multiply their vertical padding by --q-density.
-   Doubled :root beats the base value because option CSS loads first. */
+
 :root:root {
   --q-density: 0.75;
 }
