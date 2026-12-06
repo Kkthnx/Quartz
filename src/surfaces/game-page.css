@@ -71,16 +71,16 @@
 
 [q="PlayButtonContainer.Green"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"] {
   color: var(--q-on-play);
-  background: var(--q-play-fill);
+  background: var(--q-play-face);
 }
 
 [q="PlayButtonContainer.Green"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"]:hover {
   color: var(--q-on-play);
-  background: var(--q-play-fill-hover);
+  background: var(--q-play-face-hover);
 }
 
 [q="PlayButtonContainer.Green"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"]:active {
-  background: var(--q-play-fill);
+  background: var(--q-play-face-pressed);
 }
 
 [q="PlayButtonContainer.Green"] [q="PlayButtonContainer.ButtonChild"] svg :is(path, polygon) {

@@ -30,3 +30,13 @@ for (const accent of ACCENTS) {
     assert.ok(contrast(fill, "#202020") >= 3, `${fill} on #202020 = ${contrast(fill, "#202020")}`);
   });
 }
+
+for (const play of ["#6CCB5F", "#FF8C00", "#2E7D32", "#B00020"]) {
+  test(`Play pick ${play} keeps the dark label at 4.5:1 in every state`, () => {
+    const face = clampAccent(play, 0.7);
+    const { l, c, h } = toOklch(face);
+    for (const [name, hex] of [["face", face], ["hover", fromOklch({ l: l + 0.05, c, h })], ["pressed", fromOklch({ l: l - 0.06, c, h })]]) {
+      assert.ok(contrast("#0B1F08", hex) >= 4.5, `${name} ${hex} = ${contrast("#0B1F08", hex)}`);
+    }
+  });
+}

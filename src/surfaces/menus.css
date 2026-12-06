@@ -199,13 +199,17 @@
 }
 
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"][q="OverlayAppDetails.ContextMenuAction"]:is(.Play, .Launch, .Stream, .Connect, .PlayMusic) {
-  background: var(--q-play-fill);
+  background: var(--q-play-face);
   color: var(--q-on-play);
 }
 
-[q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"][q="OverlayAppDetails.ContextMenuAction"]:is(.Play, .Launch, .Stream, .Connect, .PlayMusic):hover,
+[q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"][q="OverlayAppDetails.ContextMenuAction"]:is(.Play, .Launch, .Stream, .Connect, .PlayMusic):hover {
+  background: var(--q-play-face-hover);
+  color: var(--q-on-play);
+}
+
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"][q="OverlayAppDetails.ContextMenuAction"]:is(.Play, .Launch, .Stream, .Connect, .PlayMusic):active {
-  background: var(--q-play-fill-hover);
+  background: var(--q-play-face-pressed);
   color: var(--q-on-play);
 }
 

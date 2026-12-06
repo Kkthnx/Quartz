@@ -22,7 +22,7 @@ export const RULES = [
   ["critical", ["surface-card"], TEXT, "error text"],
   ["success", ["surface-card"], TEXT, "success text"],
   ["on-accent", ["accent-fill", "accent-fill-hover", "accent-fill-pressed"], TEXT, "primary button label"],
-  ["on-play", ["play-fill", "play-fill-hover"], TEXT, "Play button label"],
+  ["on-play", ["play-fill"], TEXT, "Play button label"],
   ["accent-fill", ["bg-base", "bg-layer", "surface-card"], UI, "toggle on, selected pill"],
   ["play-fill", ["bg-layer"], UI, "Play button edge"],
   ["download", ["bg-layer", "surface-card"], UI, "progress bar"],
@@ -35,6 +35,9 @@ export const RULES = [
 
 // System accents plus the dark and black shades Millennium can hand over.
 export const ACCENTS = ["#0078D4", "#FFB900", "#E81123", "#0063B1", "#744DA9", "#00B7C3", "#107C10", "#C30052", "#000000", "#001A68", "#5A0000", "#FFFFFF"];
+// The default Play green plus picks that stress the lightness floor.
+export const PLAYS = ["#6CCB5F", "#FF8C00", "#2E7D32", "#B00020", "#000000", "#FFFFFF"];
+const PLAY_FLOOR = 0.7;
 const ACCENT_BGS = ["bg-base", "bg-layer", "surface-card"];
 
 // Same lightness steps the CSS applies to --q-accent-fill.
@@ -68,6 +71,15 @@ export function main(palettePath) {
       for (const bg of ACCENT_BGS) check(failures, label, bg, fill, colors[bg], UI, "accent fill edge");
       for (const [name, hex] of [["fill", fill], ["hover", shade(fill, 0.05)], ["pressed", shade(fill, -0.06)]]) {
         check(failures, "on-accent", `${accent} ${name}`, colors["on-accent"], hex, TEXT, "primary button label");
+      }
+    }
+    console.log(`\n-- ${pal.label}, custom Play colors after the lightness floor --`);
+    for (const play of PLAYS) {
+      const face = clampAccent(play, PLAY_FLOOR);
+      const label = `${play}>${face}`;
+      for (const bg of ACCENT_BGS) check(failures, label, bg, face, colors[bg], UI, "Play fill edge");
+      for (const [name, hex] of [["face", face], ["hover", shade(face, 0.05)], ["pressed", shade(face, -0.06)]]) {
+        check(failures, "on-play", `${play} ${name}`, colors["on-play"], hex, TEXT, "Play button label");
       }
     }
   }

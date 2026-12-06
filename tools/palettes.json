@@ -62,7 +62,6 @@
     "focus-outer": "#FFFFFF",
     "focus-inner": "#000000",
     "play-fill": "#6CCB5F",
-    "play-fill-hover": "#7FD673",
     "on-play": "#0B1F08",
     "status-online": "#5DB9F5",
     "status-ingame": "#9BD45A",

@@ -41,7 +41,11 @@
   --q-focus-outer: #FFFFFF;
   --q-focus-inner: #000000;
 
-  --q-play-fill-hover: #7FD673;
+  /* A custom Play color can be dark or red, so the fill under the dark label
+     is floored in lightness. Hover and pressed shift from that floored fill. */
+  --q-play-face: oklch(from var(--q-play-fill) max(l, 0.7) c h);
+  --q-play-face-hover: oklch(from var(--q-play-face) calc(l + 0.05) c h);
+  --q-play-face-pressed: oklch(from var(--q-play-face) calc(l - 0.06) c h);
   --q-on-play: #0B1F08;
 
   --q-success: #6CCB5F;
@@ -312,6 +316,16 @@ select {
 
 ._3yD46y5pd3zOGR7CzKs0mC.online {
   color: var(--q-status-online);
+}
+
+/* Steam adds awayOrSnooze next to online, so away sits above online by weight.
+   An offline account gets its own color. */
+._3yD46y5pd3zOGR7CzKs0mC.online.awayOrSnooze {
+  color: var(--q-status-away);
+}
+
+._3yD46y5pd3zOGR7CzKs0mC.offline {
+  color: var(--q-status-offline);
 }
 
 ._3yD46y5pd3zOGR7CzKs0mC.ingame {
@@ -993,16 +1007,16 @@ select {
 
 ._3cI5TXsFX3bvpR-7EBOtxq:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX {
   color: var(--q-on-play);
-  background: var(--q-play-fill);
+  background: var(--q-play-face);
 }
 
 ._3cI5TXsFX3bvpR-7EBOtxq:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
   color: var(--q-on-play);
-  background: var(--q-play-fill-hover);
+  background: var(--q-play-face-hover);
 }
 
 ._3cI5TXsFX3bvpR-7EBOtxq:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:active {
-  background: var(--q-play-fill);
+  background: var(--q-play-face-pressed);
 }
 
 ._3cI5TXsFX3bvpR-7EBOtxq ._2AzIX5kl9k6JnxLfR5H4kX svg :is(path, polygon) {
@@ -1811,13 +1825,17 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 }
 
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Play, .Launch, .Stream, .Connect, .PlayMusic) {
-  background: var(--q-play-fill);
+  background: var(--q-play-face);
   color: var(--q-on-play);
 }
 
-.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Play, .Launch, .Stream, .Connect, .PlayMusic):hover,
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Play, .Launch, .Stream, .Connect, .PlayMusic):hover {
+  background: var(--q-play-face-hover);
+  color: var(--q-on-play);
+}
+
 .PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Play, .Launch, .Stream, .Connect, .PlayMusic):active {
-  background: var(--q-play-fill-hover);
+  background: var(--q-play-face-pressed);
   color: var(--q-on-play);
 }
 

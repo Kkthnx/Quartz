@@ -21,7 +21,11 @@
   --q-focus-outer: #FFFFFF;
   --q-focus-inner: #000000;
 
-  --q-play-fill-hover: #7FD673;
+  /* A custom Play color can be dark or red, so the fill under the dark label
+     is floored in lightness. Hover and pressed shift from that floored fill. */
+  --q-play-face: oklch(from var(--q-play-fill) max(l, 0.7) c h);
+  --q-play-face-hover: oklch(from var(--q-play-face) calc(l + 0.05) c h);
+  --q-play-face-pressed: oklch(from var(--q-play-face) calc(l - 0.06) c h);
   --q-on-play: #0B1F08;
 
   --q-success: #6CCB5F;
