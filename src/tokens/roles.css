@@ -46,4 +46,21 @@
 
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
+
+  /* Windows' subtle fills for flat buttons. White at low alpha, so the same
+     values read on every preset's base. */
+  --q-fill-subtle-hover: rgba(255, 255, 255, 0.0605);
+  --q-fill-subtle-pressed: rgba(255, 255, 255, 0.0419);
+
+  /* The nav pane is a compact rail until the window is wide enough to keep
+     the game page usable beside the expanded pane. */
+  --q-nav-pane-expanded: 300px;
+  --q-nav-pane-compact: 48px;
+  --q-nav-pane: var(--q-nav-pane-compact);
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --q-nav-pane: var(--q-nav-pane-expanded);
+  }
 }

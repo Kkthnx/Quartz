@@ -1,17 +1,40 @@
-/* Title bar. Steam's layout, drag regions and sizes stay as they are. Only
-   color, corners and the window button width change. */
+/* Title bar. One 32px row placed by shell.css. The bar takes the frame's base
+   fill, so this file only styles the items in it. */
 
-/* The bar holds both the title row and the nav row, so one sunken fill covers
-   the whole chrome. A bottom hairline replaces Steam's bevel shadows and
-   separates the chrome from the page without moving anything. */
-[q="DragArea.TopBar"] {
-  background: var(--q-bg-sunken);
-  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+/* Back and forward sit over the bar's left padding, 40 by 32 each, like a
+   Windows app's back button. They live in the nav, not the bar, so they need
+   their own no-drag region and a layer above the bar. */
+[q="SuperNav"] [q="SuperNavMenu.Arrow"] {
+  grid-area: 1 / 1;
+  justify-self: start;
+  z-index: 1;
+  padding: 8px 12px;
+  margin: 0;
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+  -webkit-app-region: no-drag;
+  transition: color 83ms linear, background-color 83ms linear;
+}
+
+[q="SuperNav"] [q="SuperNavMenu.Arrow"] + [q="SuperNavMenu.Arrow"] {
+  margin-left: 40px;
+}
+
+[q="SuperNav"] [q="SuperNavMenu.Arrow"][q="SuperNavMenu.Enabled"]:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-fill-subtle-hover);
+}
+
+[q="SuperNav"] [q="SuperNavMenu.Arrow"][q="SuperNavMenu.Enabled"]:active {
+  background-color: var(--q-fill-subtle-pressed);
+}
+
+[q="SuperNav"] [q="SuperNavMenu.Arrow"][q="SuperNavMenu.Disabled"] {
+  color: var(--q-text-disabled);
 }
 
 /* Root menus (Steam, View, Friends, Games, Help). Steam stretches them to the
-   full bar, so a 28px height keeps the hover fill off the nav row below. The
-   bar centers them, so the labels stay where they were. */
+   full bar, so a 28px height keeps the hover fill inside the 32px row. */
 [q="RootMenuButton"] {
   height: 28px;
   color: var(--q-text-secondary);
@@ -70,17 +93,18 @@
 }
 
 /* Title bar buttons (announcements, notifications, Big Picture). Neutral ones
-   sit on the card step. The active announcement is Steam's call to action,
-   so it takes the accent fill with a black label. */
+   are flat like Windows title bar buttons and only fill under the pointer.
+   The active announcement is Steam's call to action, so it takes the accent
+   fill with a black label. */
 [q="BranchBar.TitleBarControls"] [q="BranchBar.Button"] {
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color 83ms linear, background-color 83ms linear;
 }
 
 [q="BranchBar.AnnouncementsButton"],
 [q="BranchBar.NotificationsButton"][q="BranchBar.NoNew"],
 [q="BranchBar.NotificationsButton"][q="BranchBar.WasNew"] {
-  background-color: var(--q-surface-card);
+  background-color: transparent;
   color: var(--q-text-secondary);
 }
 
@@ -88,9 +112,16 @@
 [q="BranchBar.NotificationsButton"][q="BranchBar.NoNew"]:not([q="BranchBar.Disabled"]):hover,
 [q="BranchBar.NotificationsButton"][q="BranchBar.WasNew"]:not([q="BranchBar.Disabled"]):hover,
 [q="BranchBar.GamepadUIToggle"]:hover {
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
   color: var(--q-text-primary);
   border-radius: var(--q-radius-control);
+}
+
+[q="BranchBar.AnnouncementsButton"]:active,
+[q="BranchBar.NotificationsButton"][q="BranchBar.NoNew"]:not([q="BranchBar.Disabled"]):active,
+[q="BranchBar.NotificationsButton"][q="BranchBar.WasNew"]:not([q="BranchBar.Disabled"]):active,
+[q="BranchBar.GamepadUIToggle"]:active {
+  background-color: var(--q-fill-subtle-pressed);
 }
 
 [q="BranchBar.AnnouncementsButton"]:hover [q="BranchBar.Icon"],
@@ -133,43 +164,43 @@
   color: var(--q-on-accent);
 }
 
-/* Account pill with the wallet balance inside it. Steam tints the name by
-   online state, so those tints map to the Quartz status roles. */
-[q="BranchBar.AccountMenu"] {
-  background-color: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+/* Account pill with the wallet balance inside it. Flat like the buttons
+   beside it, with the name in primary text in every online state. Steam's
+   state tints sit two classes deep, so the doubled key outweighs them. The
+   status bar beside the avatar still shows the state. */
+[q="BranchBar.AccountMenu"][q="BranchBar.AccountMenu"] {
+  background-color: transparent;
   border-radius: var(--q-radius-control);
-  color: var(--q-text-secondary);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  color: var(--q-text-primary);
+  transition: color 83ms linear, background-color 83ms linear;
 }
 
-[q="BranchBar.AccountMenu"]:hover {
-  background-color: var(--q-surface-hover);
+[q="BranchBar.AccountMenu"][q="BranchBar.AccountMenu"]:hover {
+  background-color: var(--q-fill-subtle-hover);
 }
 
-[q="BranchBar.AccountMenu"].online {
-  color: var(--q-status-online);
+[q="BranchBar.AccountMenu"][q="BranchBar.AccountMenu"]:active {
+  background-color: var(--q-fill-subtle-pressed);
 }
 
-/* Steam adds awayOrSnooze next to online, so away sits above online by weight.
-   An offline account gets its own color. */
-[q="BranchBar.AccountMenu"].online.awayOrSnooze {
-  color: var(--q-status-away);
-}
-
-[q="BranchBar.AccountMenu"].offline {
-  color: var(--q-status-offline);
-}
-
-[q="BranchBar.AccountMenu"].ingame {
-  color: var(--q-status-ingame);
-  background-color: var(--q-surface-card);
-}
-
-[q="BranchBar.AccountMenu"].ingame:hover {
-  background-color: var(--q-surface-hover);
+[q="BranchBar.AccountMenu"] [q="avatarHolder.avatar"] {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
 }
 
 [q="BranchBar.AccountMenu"] [q="BranchBar.WalletBalance"] {
   color: var(--q-text-tertiary);
+}
+
+/* Forced colors drop the subtle fills, so the flat buttons draw an edge on
+   hover instead. */
+@media (forced-colors: active) {
+  [q="SuperNav"] [q="SuperNavMenu.Arrow"][q="SuperNavMenu.Enabled"]:hover,
+  [q="BranchBar.TitleBarControls"] [q="BranchBar.Button"]:hover,
+  [q="BranchBar.AccountMenu"]:hover {
+    outline: 1px solid Highlight;
+  }
 }

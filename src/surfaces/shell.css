@@ -1,0 +1,46 @@
+/* Window layout. The frame becomes a Windows app grid with the nav pane in
+   column 1 and the content in column 2. Row 1 is the title bar across both,
+   the nav rows follow, then the content row and the bottom bar row.
+   Five nav rows cover Console, and an empty one collapses to nothing. */
+[q="OuterFrame"] {
+  display: grid;
+  grid-template-columns: var(--q-nav-pane) minmax(0, 1fr);
+  grid-template-rows: 32px repeat(5, auto) minmax(0, 1fr) auto;
+  background: var(--q-bg-base);
+}
+
+/* Unwrap the chrome so the title bar, the arrows and each nav tab sit on the
+   frame grid without moving any element. The nav bar's own drag region goes
+   with its box, so only the title bar drags. */
+[q="DragArea.TopBar"],
+[q="SuperNavBar"],
+[q="SuperNav"] {
+  display: contents;
+}
+
+/* The left padding keeps the bar's menus clear of the two 40px arrows that
+   sit over it. */
+[q="DragArea.TitleBar"] {
+  grid-area: 1 / 1 / 2 / -1;
+  width: auto;
+  padding-left: 84px;
+}
+
+[q="SuperNavMenu"] {
+  grid-column: 1;
+}
+
+/* The content layer. A lighter step with a hairline and a rounded corner
+   where it meets the title bar and the pane. Steam already clips it. */
+[q="ContentFrame"] {
+  grid-area: 2 / 2 / -2 / -1;
+  min-height: 0;
+  background: var(--q-bg-layer);
+  border-top: 1px solid var(--q-stroke-subtle);
+  border-left: 1px solid var(--q-stroke-subtle);
+  border-top-left-radius: var(--q-radius-overlay);
+}
+
+[q="BottomBarContainer"] {
+  grid-area: -2 / 2 / -1 / -1;
+}

@@ -5,6 +5,7 @@
 @import "../base/scrollbar.css";
 @import "../base/motion.css";
 @import "../surfaces/titlebar.css";
+@import "../surfaces/shell.css";
 @import "../surfaces/nav.css";
 @import "../surfaces/library-list.css";
 @import "../surfaces/library-home.css";

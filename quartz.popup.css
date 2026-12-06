@@ -55,6 +55,19 @@
 
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
+
+  --q-fill-subtle-hover: rgba(255, 255, 255, 0.0605);
+  --q-fill-subtle-pressed: rgba(255, 255, 255, 0.0419);
+
+  --q-nav-pane-expanded: 300px;
+  --q-nav-pane-compact: 48px;
+  --q-nav-pane: var(--q-nav-pane-compact);
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --q-nav-pane: var(--q-nav-pane-expanded);
+  }
 }
 
 :root {

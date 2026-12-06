@@ -2,20 +2,15 @@
    it with their game capsules. Capsule art is left in Steam's own shape and
    size, so only text, rules and the small controls around the art change. */
 
-/* Background. One flat base surface from the top strip to the last shelf,
-   in place of Steam's blue gradients. The home is the window's main content,
-   so it sits on the base step and the sunken title bar and game list frame
-   it, the way a Windows 11 app puts its page on Mica beside the nav pane. */
+/* The empty strip Steam keeps above library pages, where browser pages show
+   the URL bar. The title bar already separates the content layer, so the
+   strip goes. */
 [q="LocalContentContainer"] [q="URLBarReplacement"] {
-  background: var(--q-bg-sunken);
+  display: none;
 }
 
-/* Steam's inset edges on the strip are blue grey. The library form carries
-   one more class, so the doubled scope matches its weight. */
-[q="LocalContentContainer"][q="LocalContentContainer.Library"] [q="URLBarReplacement"] {
-  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
-}
-
+/* Background. One flat base surface down to the last shelf, in place of
+   Steam's blue gradients. */
 [q="LibraryHome.Container"] {
   background: var(--q-bg-base);
 }

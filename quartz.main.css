@@ -55,6 +55,19 @@
 
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
+
+  --q-fill-subtle-hover: rgba(255, 255, 255, 0.0605);
+  --q-fill-subtle-pressed: rgba(255, 255, 255, 0.0419);
+
+  --q-nav-pane-expanded: 300px;
+  --q-nav-pane-compact: 48px;
+  --q-nav-pane: var(--q-nav-pane-compact);
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --q-nav-pane: var(--q-nav-pane-expanded);
+  }
 }
 
 :root {
@@ -135,9 +148,33 @@ select {
   }
 }
 
-._3Z7VQ1IMk4E3HsHvrkLNgo {
-  background: var(--q-bg-sunken);
-  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8 {
+  grid-area: 1 / 1;
+  justify-self: start;
+  z-index: 1;
+  padding: 8px 12px;
+  margin: 0;
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+  -webkit-app-region: no-drag;
+  transition: color 83ms linear, background-color 83ms linear;
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8 + ._25lBLzuVeYAUG279up4xP8 {
+  margin-left: 40px;
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8._1LYTHQzcI1u6tcxbbcc5V3:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-fill-subtle-hover);
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8._1LYTHQzcI1u6tcxbbcc5V3:active {
+  background-color: var(--q-fill-subtle-pressed);
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8._2cO0HdvLEGAdhosLekWsmo {
+  color: var(--q-text-disabled);
 }
 
 ._2UyOBeiSdBayaFdRa39N2O {
@@ -190,13 +227,13 @@ select {
 
 ._3cykd-VfN_xBxf3Qxriccm ._2Szzh5sKyGgnLUR870zbDE {
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color 83ms linear, background-color 83ms linear;
 }
 
 ._5wILZhsLODVwGfcJ0hKmJ,
 .RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt,
 .RtSv39ZoBOySnb8XQ5hJf._9YK5IY219Pm_F53DAxyYp {
-  background-color: var(--q-surface-card);
+  background-color: transparent;
   color: var(--q-text-secondary);
 }
 
@@ -204,9 +241,16 @@ select {
 .RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt:not(._1QQWjaXmb1eTHZpeIhQA_5):hover,
 .RtSv39ZoBOySnb8XQ5hJf._9YK5IY219Pm_F53DAxyYp:not(._1QQWjaXmb1eTHZpeIhQA_5):hover,
 ._3LKQ3S_yqrebeNLF6aeiog:hover {
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
   color: var(--q-text-primary);
   border-radius: var(--q-radius-control);
+}
+
+._5wILZhsLODVwGfcJ0hKmJ:active,
+.RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt:not(._1QQWjaXmb1eTHZpeIhQA_5):active,
+.RtSv39ZoBOySnb8XQ5hJf._9YK5IY219Pm_F53DAxyYp:not(._1QQWjaXmb1eTHZpeIhQA_5):active,
+._3LKQ3S_yqrebeNLF6aeiog:active {
+  background-color: var(--q-fill-subtle-pressed);
 }
 
 ._5wILZhsLODVwGfcJ0hKmJ:hover ._34bQcTHo5QKzuujoEyU1tm,
@@ -246,63 +290,75 @@ select {
   color: var(--q-on-accent);
 }
 
-._3yD46y5pd3zOGR7CzKs0mC {
-  background-color: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+._3yD46y5pd3zOGR7CzKs0mC._3yD46y5pd3zOGR7CzKs0mC {
+  background-color: transparent;
   border-radius: var(--q-radius-control);
-  color: var(--q-text-secondary);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  color: var(--q-text-primary);
+  transition: color 83ms linear, background-color 83ms linear;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC:hover {
-  background-color: var(--q-surface-hover);
+._3yD46y5pd3zOGR7CzKs0mC._3yD46y5pd3zOGR7CzKs0mC:hover {
+  background-color: var(--q-fill-subtle-hover);
 }
 
-._3yD46y5pd3zOGR7CzKs0mC.online {
-  color: var(--q-status-online);
+._3yD46y5pd3zOGR7CzKs0mC._3yD46y5pd3zOGR7CzKs0mC:active {
+  background-color: var(--q-fill-subtle-pressed);
 }
 
-._3yD46y5pd3zOGR7CzKs0mC.online.awayOrSnooze {
-  color: var(--q-status-away);
-}
-
-._3yD46y5pd3zOGR7CzKs0mC.offline {
-  color: var(--q-status-offline);
-}
-
-._3yD46y5pd3zOGR7CzKs0mC.ingame {
-  color: var(--q-status-ingame);
-  background-color: var(--q-surface-card);
-}
-
-._3yD46y5pd3zOGR7CzKs0mC.ingame:hover {
-  background-color: var(--q-surface-hover);
+._3yD46y5pd3zOGR7CzKs0mC ._3h-QRJGxnVOIExtHD1R0f2 {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
 }
 
 ._3yD46y5pd3zOGR7CzKs0mC ._2jphjrSifC6orDT4g_7Wd {
   color: var(--q-text-tertiary);
 }
 
-._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8 {
-  color: var(--q-text-secondary);
-  padding: 3px 4px;
-  margin-bottom: 6px;
-  border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+@media (forced-colors: active) {
+  ._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8._1LYTHQzcI1u6tcxbbcc5V3:hover,
+  ._3cykd-VfN_xBxf3Qxriccm ._2Szzh5sKyGgnLUR870zbDE:hover,
+  ._3yD46y5pd3zOGR7CzKs0mC:hover {
+    outline: 1px solid Highlight;
+  }
 }
 
-._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8:first-child {
-  padding-left: 4px;
-  margin-left: 8px;
+._3mz8wQ6Q44B8P7pzPP4Iyw {
+  display: grid;
+  grid-template-columns: var(--q-nav-pane) minmax(0, 1fr);
+  grid-template-rows: 32px repeat(5, auto) minmax(0, 1fr) auto;
+  background: var(--q-bg-base);
 }
 
-._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8._1LYTHQzcI1u6tcxbbcc5V3:hover {
-  color: var(--q-text-primary);
-  background-color: var(--q-surface-hover);
+._3Z7VQ1IMk4E3HsHvrkLNgo,
+._3Z3ohQ8-1NKnCZkbS6fvy,
+._2D64jIEK7wpUR_NlObDW76 {
+  display: contents;
 }
 
-._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8._2cO0HdvLEGAdhosLekWsmo {
-  color: var(--q-text-disabled);
+._39oUCO1OuizVPwcnnv88no {
+  grid-area: 1 / 1 / 2 / -1;
+  width: auto;
+  padding-left: 84px;
+}
+
+._7AlhCx3XGzBeIrQaCneUD {
+  grid-column: 1;
+}
+
+._1rDh5rXSFZJOqCa4UpnI4z {
+  grid-area: 2 / 2 / -2 / -1;
+  min-height: 0;
+  background: var(--q-bg-layer);
+  border-top: 1px solid var(--q-stroke-subtle);
+  border-left: 1px solid var(--q-stroke-subtle);
+  border-top-left-radius: var(--q-radius-overlay);
+}
+
+._1_yS5UP7el0aN4vntx3dx {
+  grid-area: -2 / 2 / -1 / -1;
 }
 
 ._7AlhCx3XGzBeIrQaCneUD {
@@ -631,11 +687,7 @@ select {
 }
 
 .RGNMWtyj73_-WdhflrmuY ._2CmrnGY-Amtd83ScJkFvx2 {
-  background: var(--q-bg-sunken);
-}
-
-.RGNMWtyj73_-WdhflrmuY._3WJCt_OkjPA6npxOtguSt5 ._2CmrnGY-Amtd83ScJkFvx2 {
-  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+  display: none;
 }
 
 ._2gSXCB6PbOlMxslr8hm6dm {
