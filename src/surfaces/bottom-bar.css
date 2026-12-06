@@ -23,8 +23,9 @@
   background-color: var(--q-surface-pressed);
 }
 
-/* Labels and icons. Steam colors them gray blue and flashes white on hover. */
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]) :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"]) {
+/* Labels and icons. Steam colors them gray blue and flashes white on hover.
+   Status is the word on the download detail line. */
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]) :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"], [q="BottomBarContainer.Status"]) {
   color: var(--q-text-secondary);
   transition: color 100ms ease-out;
 }
@@ -34,12 +35,33 @@
   transition: color 100ms ease-out;
 }
 
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"]) {
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"], [q="BottomBarContainer.Status"]) {
   color: var(--q-text-primary);
 }
 
 [q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover [q="BottomBarContainer.Icon"] {
   color: var(--q-text-secondary);
+}
+
+/* Download progress. While something downloads the middle button grows a
+   detail line and a 3px bar. Steam sets the status line blue, then white on
+   hover, and sets the bar colors through two custom properties on the shared
+   bar. The line takes secondary text like the rest of the bar and the bar
+   takes the download color on the control edge track. Steam sets the bar
+   properties at two classes, so the key is repeated. */
+[q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.ProgressBar"][q="BottomBarContainer.ProgressBar"] {
+  --color-progress-bar-foreground: var(--q-download);
+  --color-progress-bar-background: var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+}
+
+[q="BottomBarContainer.DownloadStatusContent"] [q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.StatusLine"] {
+  color: var(--q-text-secondary);
+  transition: color 100ms ease-out;
+}
+
+[q="BottomBarContainer.DownloadStatusContent"]:hover [q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.StatusLine"] {
+  color: var(--q-text-primary);
 }
 
 /* High contrast mode drops the box shadow edge and the hover fill. A system
@@ -54,5 +76,11 @@
   [q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):is(:hover, :active) {
     outline: 1px solid Highlight;
     outline-offset: -1px;
+  }
+
+  [q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.ProgressBar"][q="BottomBarContainer.ProgressBar"] {
+    forced-color-adjust: none;
+    --color-progress-bar-foreground: Highlight;
+    --color-progress-bar-background: GrayText;
   }
 }

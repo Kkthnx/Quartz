@@ -232,13 +232,13 @@ select {
   color: var(--q-text-tertiary);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton {
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton {
   --q-btn-fg: var(--q-text-primary);
   --q-btn-bg: var(--q-surface-card);
   --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
   color: var(--q-btn-fg);
   background: var(--q-btn-bg);
   box-shadow: var(--q-btn-edge);
@@ -250,33 +250,33 @@ select {
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.DialogButton::before {
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.DialogButton::before {
   box-shadow: none;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton:hover {
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:hover {
   --q-btn-bg: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton:active {
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:active {
   --q-btn-bg: var(--q-surface-pressed);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.Primary {
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.Primary {
   --q-btn-fg: var(--q-on-accent);
   --q-btn-bg: var(--q-accent-fill);
   --q-btn-edge: none;
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.Primary:not(:disabled, .Disabled):hover {
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.Primary:not(:disabled, .Disabled):hover {
   --q-btn-bg: var(--q-accent-fill-hover);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton.Primary:not(:disabled, .Disabled):active {
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton.Primary:not(:disabled, .Disabled):active {
   --q-btn-bg: var(--q-accent-fill-pressed);
 }
 
-:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton:is(:disabled, .Disabled) {
+:is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:is(:disabled, .Disabled) {
   --q-btn-fg: var(--q-text-disabled);
   --q-btn-bg: var(--q-surface-card);
   --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
@@ -384,7 +384,7 @@ select {
 }
 
 @media (forced-colors: active) {
-  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
+  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
@@ -401,7 +401,7 @@ select {
     background: GrayText;
   }
 
-  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6) .DialogButton:is(:disabled, .Disabled) {
+  :is(.ModalDialogPopup, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO, .lzk4zNVWG2zPV5Mk_o5GL) .DialogButton:is(:disabled, .Disabled) {
     color: GrayText;
   }
 }

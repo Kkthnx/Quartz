@@ -6,13 +6,13 @@
    classes reads three custom properties, and the states below only change
    those properties. Secondary is the card style with the control edge and
    Primary is the accent fill. */
-:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton {
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton {
   --q-btn-fg: var(--q-text-primary);
   --q-btn-bg: var(--q-surface-card);
   --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
 }
 
-:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
   color: var(--q-btn-fg);
   background: var(--q-btn-bg);
   box-shadow: var(--q-btn-edge);
@@ -25,33 +25,33 @@
 }
 
 /* Steam lifts a hovered button with a shadow drawn on a pseudo element. */
-:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.DialogButton::before {
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.DialogButton::before {
   box-shadow: none;
 }
 
-:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton:hover {
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton:hover {
   --q-btn-bg: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton:active {
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton:active {
   --q-btn-bg: var(--q-surface-pressed);
 }
 
-:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.Primary {
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.Primary {
   --q-btn-fg: var(--q-on-accent);
   --q-btn-bg: var(--q-accent-fill);
   --q-btn-edge: none;
 }
 
-:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.Primary:not(:disabled, .Disabled):hover {
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.Primary:not(:disabled, .Disabled):hover {
   --q-btn-bg: var(--q-accent-fill-hover);
 }
 
-:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton.Primary:not(:disabled, .Disabled):active {
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.Primary:not(:disabled, .Disabled):active {
   --q-btn-bg: var(--q-accent-fill-pressed);
 }
 
-:is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton:is(:disabled, .Disabled) {
+:is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton:is(:disabled, .Disabled) {
   --q-btn-fg: var(--q-text-disabled);
   --q-btn-bg: var(--q-surface-card);
   --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
@@ -178,7 +178,7 @@
    checked box and its mark use the selection pair. The outlines skip focused
    controls so the focus ring stays. */
 @media (forced-colors: active) {
-  :is(.ModalDialogPopup, [q="AdvancedSearchPane"]) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
+  :is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
@@ -195,7 +195,7 @@
     background: GrayText;
   }
 
-  :is(.ModalDialogPopup, [q="AdvancedSearchPane"]) .DialogButton:is(:disabled, .Disabled) {
+  :is(.ModalDialogPopup, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton:is(:disabled, .Disabled) {
     color: GrayText;
   }
 }

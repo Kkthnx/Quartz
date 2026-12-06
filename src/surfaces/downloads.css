@@ -38,8 +38,8 @@
   background: linear-gradient(to right, var(--q-bg-layer) 0%, var(--q-bg-layer) 35%, transparent 100%);
 }
 
-/* Graph stats. The disk legend shares its color with the disk bar. */
-[q="GraphAndStats.LegendText"] {
+/* Graph stats. The disk legend swatch shares its color with the disk line. */
+[q="GraphAndStats.LegendText"][q="GraphAndStats.LegendText"][q="GraphAndStats.LegendText"] {
   font-size: 12px;
   font-weight: 400;
   text-transform: none;
@@ -54,7 +54,29 @@
 }
 
 [q="GraphAndStats.LegendBox"][q="GraphAndStats.Disk"] {
-  background-color: var(--q-success);
+  background-color: var(--q-text-secondary);
+}
+
+/* Graph. Steam draws the bars at half-opacity Steam blue, white on hover, and
+   the disk line in Steam green. The bars take the download color at 60%, the
+   hovered bar the full color, and the disk line takes secondary text, a
+   neutral second series that stays apart from the bars. Steam sets the bars at two classes and the
+   line at two, so these repeat a key to win. */
+[q="GraphAndStats.DownloadGraph"] [q="GraphAndStats.GraphBar"][q="GraphAndStats.GraphBarDownload"][q="GraphAndStats.GraphBarDownload"] {
+  color: color-mix(in srgb, var(--q-download) 60%, transparent);
+}
+
+[q="GraphAndStats.DownloadGraph"] [q="GraphAndStats.GraphBarWrapper"]:hover [q="GraphAndStats.GraphBar"][q="GraphAndStats.GraphBarDownload"] {
+  color: var(--q-download);
+}
+
+[q="GraphAndStats.DownloadGraph"] [q="GraphAndStats.GraphLine"][q="GraphAndStats.GraphLine"] {
+  stroke: var(--q-text-secondary);
+}
+
+/* The two stat icons in the legend carry the download color too. */
+[q="GraphAndStats.LegendBox"][q="GraphAndStats.Network"] svg {
+  color: var(--q-download);
 }
 
 /* Queue cards. Up Next and Scheduled each sit on a card with the overlay
@@ -88,8 +110,8 @@
   color: var(--q-text-tertiary);
 }
 
-[q="DownloadsPage.Rule"] {
-  background: var(--q-stroke-subtle);
+[q="DownloadsPage.SectionTitle"] [q="DownloadsPage.Rule"][q="DownloadsPage.Rule"] {
+  background: var(--q-stroke-control);
 }
 
 [q="DownloadsPage.AutoUpdateHours"] {
@@ -124,6 +146,17 @@
   font-weight: 400;
   text-transform: none;
   color: var(--q-text-tertiary);
+}
+
+/* Steam colors the downloaded amount near white and the line around it grey
+   blue, one class heavier than the rule above, so both are matched here. The
+   amount reads as secondary text and the words around it as tertiary. */
+[q="DetailsAndType"] [q="DownloadsPage.ProgressDetails"][q="DownloadsPage.ProgressDetails"] {
+  color: var(--q-text-tertiary);
+}
+
+[q="DetailsAndType"] [q="DownloadsPage.ProgressDetails"] [q="DownloadsPage.Value"][q="DownloadsPage.InProgress"] {
+  color: var(--q-text-secondary);
 }
 
 /* The patch notes link is the one link in a row, so it takes the accent. */
@@ -195,7 +228,7 @@
    state. So one rule at 0,7,0 paints every state from three custom
    properties, and the states below only change those properties, at low
    weight, with no fight with Steam. */
-[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"].DialogButton:enabled {
+[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"].DialogButton:is(:enabled, :disabled) {
   color: var(--q-row-button-fg);
   background: var(--q-row-button-bg);
   box-shadow: var(--q-row-button-edge);
@@ -238,6 +271,15 @@
   --q-row-button-bg: var(--q-accent-fill-pressed);
 }
 
+/* A disabled row button is flat. Steam only styles the enabled ones, so a
+   disabled one used to fall back to its generic look. It matches the painter
+   at one more key than the accent states above, so it holds in every row. */
+[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:disabled {
+  --q-row-button-fg: var(--q-text-disabled);
+  --q-row-button-bg: var(--q-surface-card);
+  --q-row-button-edge: inset 0 0 0 1px var(--q-stroke-subtle);
+}
+
 [q="SectionItem"] [q="DownloadsPage.Button"] svg {
   color: inherit;
 }
@@ -246,24 +288,14 @@
   color: var(--q-text-tertiary);
 }
 
-/* Remove all, in the section heading. A secondary text button. */
-[q="DownloadsPage.RemoveAllButton"] {
-  font-family: var(--q-font-text);
-  font-size: 12px;
-  text-transform: none;
-  color: var(--q-text-primary);
-  background: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
-}
-
-[q="DownloadsPage.RemoveAllButton"]:hover {
-  background: var(--q-surface-hover);
-}
-
-[q="DownloadsPage.RemoveAllButton"]:active {
-  background: var(--q-surface-pressed);
+/* Clear All, in the section heading, is a standard button. The shared button
+   painter in controls.css colors it. Steam gives it a 40px tall box with
+   wide padding for a dialog, so only the size is set here, at the weight of
+   Steam's rule. */
+[q="DownloadsPage.RemoveAllButton"][q="DownloadsPage.RemoveAllButton"][q="DownloadsPage.RemoveAllButton"].DialogButton:enabled {
+  padding: calc(6px * var(--q-density)) 16px;
+  min-width: 0;
+  margin-block: 0;
 }
 
 /* Throttle line and the local network transfer bar under the graph. */
@@ -283,4 +315,53 @@
    rounded clip cuts it, so the ring moves inside the row. */
 [q="ItemLists"] [q="DownloadsPage.SectionItemWrapper"]:focus:focus-visible {
   outline-offset: -2px;
+}
+
+/* High contrast mode forces backgrounds and drops box shadows, which would
+   leave the graph and the progress bars unreadable. The graph, the bar fills
+   and the tracks opt out of the forced palette and take system colors, and
+   the row buttons get an outline in place of the inset edge. */
+@media (forced-colors: active) {
+  [q="GraphAndStats.DownloadGraph"] [q="GraphAndStats.GraphBar"][q="GraphAndStats.GraphBarDownload"][q="GraphAndStats.GraphBarDownload"] {
+    forced-color-adjust: none;
+    color: Highlight;
+  }
+
+  [q="GraphAndStats.DownloadGraph"] [q="GraphAndStats.GraphLine"][q="GraphAndStats.GraphLine"] {
+    forced-color-adjust: none;
+    stroke: LinkText;
+  }
+
+  [q="GraphAndStats.LegendBox"][q="GraphAndStats.Disk"] {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+
+  [q="DownloadsPage.SectionItemStatus"] [q="DownloadsPage.ProgressBar"][q="DownloadsPage.ProgressBar"] {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  [q="DownloadsPage.SectionItemStatus"] [q="DownloadsPage.ProgressBar"] > div,
+  [q="DownloadsPage.ProgressBars"] [q="DownloadsPage.ProgressBar"][q="DownloadsPage.Network"] > div,
+  [q="DownloadsPage.ProgressBars"] [q="DownloadsPage.ProgressBar"][q="DownloadsPage.Disk"] > div {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+
+  [q="DownloadsPage.SectionItemStatus"] [q="DownloadsPage.ProgressBar"][q="DownloadsPage.NotActive"] > div {
+    background-color: GrayText;
+  }
+
+  [q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"].DialogButton:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  [q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:disabled {
+    color: GrayText;
+    outline-color: GrayText;
+  }
 }
