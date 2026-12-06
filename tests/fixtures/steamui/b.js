@@ -1,0 +1,1 @@
+(self.webpackChunk=self.webpackChunk||[]).push([[2],{201:e=>{e.exports={Container:"_340f4eUQ6g1wEP6XkvOi2m",AppDetailsRoot:"_3fp5y6tdU77MdrCQZt_aS9"}},202:e=>{e.exports={MenuPopup:"_3pofGqV0buiKAfMPEs3_82",MenuItem:"_2jXHP0742MyApMUVUM8IFn",duration:"800ms"}}}]);
