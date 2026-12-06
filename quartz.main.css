@@ -884,3 +884,416 @@ select {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: -2px;
 }
+
+/* Library game page. The hero art and logo stay as Steam draws them. Below
+   the hero the page is one flat base surface, the play bar is a command bar
+   on the layer step, and the sections are cards. */
+
+/* Background. Steam paints a blue radial glow behind the page and a blurred,
+   mirrored copy of the hero under the play bar. The base step replaces both,
+   matching the library home. */
+._3FmxxjyWNHU1PrBGnBe6tm._2l416KfEtI4CL0mCUEmOBw {
+  background: var(--q-bg-base);
+}
+
+._27RcNu8aXKBpYkHcNNrt-X._2OOzYVWIHaKXm6_7sscT9i {
+  background-color: var(--q-bg-base);
+}
+
+._2OOzYVWIHaKXm6_7sscT9i .Jbe--NUNw7sxbxGsMSjVa {
+  display: none;
+}
+
+/* Steam sets Motiva Sans on every section by name, so the sections would
+   ignore the Font option without this. */
+._2r4TK4BAuU-J4FuF_O7v_5 {
+  font-family: var(--q-font-text);
+  margin-bottom: calc(26px * var(--q-density));
+}
+
+/* Play bar. Both the bar under the hero and the copy that sticks to the top
+   on scroll. LowPerfMode adds a scope to Steam's rule, so the container
+   scope here matches its weight. The bar is opaque, so Steam's blur behind
+   the sticky copy has nothing left to show. */
+._3Yf8b2v5oOD8Wqsxu04ar ._3DeO92O5aVkcdwEBCJDjWm._3fLo166MlaNqP8r8tTyRz {
+  background: var(--q-bg-layer);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}
+
+._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5 {
+  padding-block: calc(10px * var(--q-density)) calc(7px * var(--q-density));
+}
+
+/* The stroke on the bar marks the edge, so the drop shadow under the sticky
+   copy goes. Only menus, dialogs and toasts keep a shadow. */
+._2_86QNCjVvJTL3Qe6Xztx_._2sKVnd_AUg44QSdoAp8Lne {
+  opacity: 0;
+}
+
+/* Action button. Steam swaps one element between Play, Install, Update,
+   Stop and the rest, and only marks the launch actions with Green. Every
+   other action is the accent primary button. The selector arrow beside it
+   shares the fill. */
+._1FnJ6dPuknQFQ2RTpKTI16:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._1FnJ6dPuknQFQ2RTpKTI16:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill-hover);
+}
+
+._1FnJ6dPuknQFQ2RTpKTI16:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:active {
+  background: var(--q-accent-fill-pressed);
+}
+
+/* Steam sets the icon color on the svg at up to four classes of weight.
+   Coloring the shapes inside wins without matching that weight. */
+._1FnJ6dPuknQFQ2RTpKTI16 ._2AzIX5kl9k6JnxLfR5H4kX svg :is(path, polygon) {
+  fill: var(--q-on-accent);
+}
+
+._3cI5TXsFX3bvpR-7EBOtxq:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX {
+  color: var(--q-on-play);
+  background: var(--q-play-fill);
+}
+
+._3cI5TXsFX3bvpR-7EBOtxq:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
+  color: var(--q-on-play);
+  background: var(--q-play-fill-hover);
+}
+
+._3cI5TXsFX3bvpR-7EBOtxq:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:active {
+  background: var(--q-play-fill);
+}
+
+._3cI5TXsFX3bvpR-7EBOtxq ._2AzIX5kl9k6JnxLfR5H4kX svg :is(path, polygon) {
+  fill: var(--q-on-play);
+}
+
+/* Stop has no class of its own, only the X icon. It is a standard button
+   so a running game never shows a loud primary color for an exit. */
+._1FnJ6dPuknQFQ2RTpKTI16:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._3ydigb6zZAjJ0JCDgHwSYA:has(> .SVGIcon_X_Line) {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+._1FnJ6dPuknQFQ2RTpKTI16:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._3ydigb6zZAjJ0JCDgHwSYA:has(> .SVGIcon_X_Line):hover {
+  color: var(--q-text-primary);
+  background: var(--q-surface-hover);
+}
+
+._1FnJ6dPuknQFQ2RTpKTI16:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._3ydigb6zZAjJ0JCDgHwSYA:has(> .SVGIcon_X_Line):active {
+  background: var(--q-surface-pressed);
+}
+
+._3ydigb6zZAjJ0JCDgHwSYA .SVGIcon_X_Line line {
+  stroke: var(--q-text-primary);
+}
+
+/* Nothing to do, like a game that is not available. */
+._1Pb6PMh_3L5p5NzuUz0Pp9 > ._2AzIX5kl9k6JnxLfR5H4kX {
+  color: var(--q-text-disabled);
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+._1Pb6PMh_3L5p5NzuUz0Pp9 ._2AzIX5kl9k6JnxLfR5H4kX svg :is(path, polygon) {
+  fill: var(--q-text-disabled);
+}
+
+/* Split button. The action and the arrow keep Steam's 3px gap and round
+   only their outer corners. */
+._1hhB2Wf7iExA15zh_lDQ_y > ._3ydigb6zZAjJ0JCDgHwSYA {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+._1hhB2Wf7iExA15zh_lDQ_y > ._2q-gZ3XJzlvSGHSF-GvSmi {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* Steam's label is a light uppercase. Windows buttons use sentence case at
+   semibold, so the label follows the button text color. */
+._3ydigb6zZAjJ0JCDgHwSYA ._33cnXIqTRgRr49_FNXIHj6 {
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+
+/* Steam's global div:focus reset outweighs the base ring, so the ring is
+   restored on the bar's own controls and on the update alert link. */
+._1FnJ6dPuknQFQ2RTpKTI16 > ._2AzIX5kl9k6JnxLfR5H4kX:focus-visible,
+.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:focus-visible,
+._1sMxtPKaL0DcIZgJCQRduV ._3om6pVKUdxdBkypYpSroHM:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+/* The same resets, plus button.DialogButton:focus, hide the ring on news
+   posts, guides and the text buttons in the page body. The element list
+   matches the weight of those resets. */
+._1_cYNJSvS6IXs9vLTEYjy5 :is(div, a, span, button, img):focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+/* News posts clip to their rounded card, so their ring sits inside. */
+._1_cYNJSvS6IXs9vLTEYjy5 :is(._1HZy7BvOZuPT8feUwadL4W, .LibriMVXcLl1HB60ZUp78, ._1wJJQwnV-ssGrL0xveFujy):focus-visible {
+  outline-offset: -2px;
+}
+
+/* Stats strip. Labels drop Steam's uppercase tracking and sit a step below
+   the values. */
+._9EHg918wH6CQCQlD5PWOO ._34lrt5-Fc3usZU6trA1P0- {
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-tertiary);
+}
+
+._3m_zjRTQBqcfzCjXLXUHcR ._2TYVGoD27ZMfjRirKQNLfk {
+  font-size: 14px;
+  color: var(--q-text-secondary);
+}
+
+._1dg8hJMsAYISbeQUxcCJcv ._2TYVGoD27ZMfjRirKQNLfk {
+  color: var(--q-text-secondary);
+}
+
+/* Progress under the download status and the achievement count. Downloads
+   keep their own color, achievements are progress the user made, so they
+   take the accent. */
+._25YVDTaClw6Y2COPsU0UaV {
+  background-color: var(--q-stroke-control);
+}
+
+._25YVDTaClw6Y2COPsU0UaV ._1FnTqlsi2_-TJf1d5apoS6 {
+  background-color: var(--q-download);
+}
+
+._25YVDTaClw6Y2COPsU0UaV._16orP4-o053UqiV86mSNVj ._1FnTqlsi2_-TJf1d5apoS6 {
+  background-color: var(--q-download-paused);
+}
+
+.UAhWiMg9Q2VPsQQBj_ikT ._1FnTqlsi2_-TJf1d5apoS6 {
+  background-color: var(--q-accent-fill);
+}
+
+/* Settings, info and favorite. Standard buttons with the control edge. */
+._3qDWQGB0rtwM3qpXTb11Q- {
+  color: var(--q-text-secondary);
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._3qDWQGB0rtwM3qpXTb11Q-:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+._3qDWQGB0rtwM3qpXTb11Q-.fyJia4DC2A-H5pIR9DD87 {
+  background-color: var(--q-surface-pressed);
+}
+
+._3qDWQGB0rtwM3qpXTb11Q- svg {
+  fill: currentColor;
+  color: currentColor;
+}
+
+._3qDWQGB0rtwM3qpXTb11Q- .zvLq1GUCH3yLuqv_TXBJ1 {
+  color: inherit;
+}
+
+._3qDWQGB0rtwM3qpXTb11Q-._21hXW2oDD7zvNsoOaW7Yob svg path {
+  stroke: currentColor;
+}
+
+/* A favorite is a selection, so it takes the accent. */
+._3qDWQGB0rtwM3qpXTb11Q-._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl svg path {
+  stroke: var(--q-accent-fill);
+  fill: var(--q-accent-fill);
+}
+
+/* Links row under the play bar. Steam marks its gradient important
+   on this one container, so the card fill has to match it. */
+._3-V8vjmrwuJM6Ws3tsjFJj > ._31ptFGGMZrSQc5BCX1e5lm {
+  background: var(--q-surface-card) !important;
+  border: 1px solid var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+}
+
+._1b6LYWVijW-9E4YV0keDWZ:not(.MlIXKunKl2551UUqz4gtF) {
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+/* The focusable wrapper is an inline box around a block, so its own ring
+   has no area to draw around. The ring moves to the link inside. */
+._1_cYNJSvS6IXs9vLTEYjy5 .DY4_wSF8h9T5o46hO5I9V:focus-visible {
+  outline: none;
+}
+
+.DY4_wSF8h9T5o46hO5I9V:focus-visible > ._1b6LYWVijW-9E4YV0keDWZ {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+._1b6LYWVijW-9E4YV0keDWZ:not(.MlIXKunKl2551UUqz4gtF):hover {
+  background-color: var(--q-surface-hover);
+}
+
+._1b6LYWVijW-9E4YV0keDWZ:not(.MlIXKunKl2551UUqz4gtF) ._2sNDjgK9EWiPLdNGkjun-w {
+  color: var(--q-text-secondary);
+}
+
+._1b6LYWVijW-9E4YV0keDWZ:not(.MlIXKunKl2551UUqz4gtF):hover ._2sNDjgK9EWiPLdNGkjun-w {
+  color: var(--q-text-primary);
+}
+
+/* Section headings. Steam's are uppercase with wide tracking in a muted
+   blue grey. These are the WinUI body strong style. h2 would otherwise
+   take the display family, which is for 20px and up. */
+._2r4TK4BAuU-J4FuF_O7v_5 ._1Q2q_tQ9_Eq8YdEHNAHS3F,
+._1OMmVJHDgNwOt0Wqn0hrf9 .P_gQ8X-yCsgXeXpP68KS0 {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-primary);
+}
+
+/* Side column cards: friends, achievements, notes, DLC, cards, screenshots
+   and the review. Steam's frame is a border image, which would replace the
+   stroke, so it is cleared. */
+._31ptFGGMZrSQc5BCX1e5lm._3KfxIwlXEvum7FCD_AM2_t {
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+}
+
+/* The summary band at the top of a card, like the achievement count. It is
+   the card's first child, so its top corners follow the card. */
+._3KfxIwlXEvum7FCD_AM2_t > ._38t1mljBjmJfqjpVzMT1CG {
+  color: var(--q-text-secondary);
+  background: var(--q-bg-layer);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+  border-radius: calc(var(--q-radius-overlay) - 1px) calc(var(--q-radius-overlay) - 1px) 0 0;
+}
+
+.nTb1NqsRSnwl0UTOYn_JA {
+  color: var(--q-text-secondary);
+}
+
+/* Text buttons at the foot of each card. */
+button.DialogButton._3Cdin80d-hVsakHUZboheb {
+  font-family: var(--q-font-text);
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+}
+
+button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyYxGQ3kdwwabPmxNnMe, .Q7tULXy1gQNG1eU--hN27, .SLpyhiN-Dagi3V8ZKukaK):hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+/* Activity. The post box is a Windows text box and the day headings drop
+   the uppercase tracking. */
+._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X {
+  font-family: var(--q-font-text);
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+}
+
+._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X::placeholder {
+  font-style: normal;
+  color: var(--q-text-tertiary);
+}
+
+._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X:focus {
+  background: var(--q-bg-sunken);
+  box-shadow: inset 0 -2px 0 var(--q-accent-fill);
+}
+
+._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+.S2Fu9HxHCA5MaCLGrN2ib ._19LfMT7PFWg2xHOqNjR99q {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-secondary);
+}
+
+/* Activity entries are cards too. News and update posts lose the frame
+   image and the blue featured edge. */
+.UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+  box-shadow: none;
+}
+
+._1AYE16384J_ecLpN0sEYc5 {
+  border-color: var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+  overflow: hidden;
+}
+
+._1HZy7BvOZuPT8feUwadL4W,
+.LibriMVXcLl1HB60ZUp78 {
+  background: var(--q-surface-card);
+  transition: background-color 100ms ease-out;
+}
+
+._1HZy7BvOZuPT8feUwadL4W:hover,
+.LibriMVXcLl1HB60ZUp78:hover {
+  background: var(--q-surface-hover);
+}
+
+.UVeN0kaD3zv1feMj_mMw5._3xi-HLpFVHaakihoqhQ_6C {
+  border-color: var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+  box-shadow: none;
+}
+
+.UVeN0kaD3zv1feMj_mMw5._3xi-HLpFVHaakihoqhQ_6C:is(.By7D93oEZkZtBeg23NDoR, ._3QRf-tp5VddAF00vWY5Gn8) {
+  background: var(--q-surface-card);
+}
+
+.UVeN0kaD3zv1feMj_mMw5._3xi-HLpFVHaakihoqhQ_6C._3QRf-tp5VddAF00vWY5Gn8:hover {
+  background: var(--q-surface-hover);
+}
+
+/* The featured label becomes a quiet band. The accent is kept for actions
+   and selection. */
+.UVeN0kaD3zv1feMj_mMw5 ._1WdC0YUP8FT0dYWZ-QIVZL {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-secondary);
+  background: var(--q-bg-layer);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}

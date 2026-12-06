@@ -1,0 +1,412 @@
+/* Library game page. The hero art and logo stay as Steam draws them. Below
+   the hero the page is one flat base surface, the play bar is a command bar
+   on the layer step, and the sections are cards. */
+
+/* Background. Steam paints a blue radial glow behind the page and a blurred,
+   mirrored copy of the hero under the play bar. The base step replaces both,
+   matching the library home. */
+[q="PreventScrolling.Glassy"][q="PreventScrolling.ScrollContainer"] {
+  background: var(--q-bg-base);
+}
+
+[q="Backdrop.Container"][q="Backdrop.Glassy"] {
+  background-color: var(--q-bg-base);
+}
+
+[q="Backdrop.Glassy"] [q="BackdropGlass"] {
+  display: none;
+}
+
+/* Steam sets Motiva Sans on every section by name, so the sections would
+   ignore the Font option without this. */
+[q="AppDetailsSection"] {
+  font-family: var(--q-font-text);
+  margin-bottom: calc(26px * var(--q-density));
+}
+
+/* Play bar. Both the bar under the hero and the copy that sticks to the top
+   on scroll. LowPerfMode adds a scope to Steam's rule, so the container
+   scope here matches its weight. The bar is opaque, so Steam's blur behind
+   the sticky copy has nothing left to show. */
+[q="StickyHeader.Container"] [q="StickyHeader.Glassy"][q="StickyHeader.PlayBar"] {
+  background: var(--q-bg-layer);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}
+
+[q="StickyHeader.PlayBar"] [q="StickyHeader.InnerContainer"] {
+  padding-block: calc(10px * var(--q-density)) calc(7px * var(--q-density));
+}
+
+/* The stroke on the bar marks the edge, so the drop shadow under the sticky
+   copy goes. Only menus, dialogs and toasts keep a shadow. */
+[q="StickyHeaderShadow"][q="StickyHeaderShadow.Visible"] {
+  opacity: 0;
+}
+
+/* Action button. Steam swaps one element between Play, Install, Update,
+   Stop and the rest, and only marks the launch actions with Green. Every
+   other action is the accent primary button. The selector arrow beside it
+   shares the fill. */
+[q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"] {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"]:hover {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill-hover);
+}
+
+[q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"]:active {
+  background: var(--q-accent-fill-pressed);
+}
+
+/* Steam sets the icon color on the svg at up to four classes of weight.
+   Coloring the shapes inside wins without matching that weight. */
+[q="PlayButtonContainer"] [q="PlayButtonContainer.ButtonChild"] svg :is(path, polygon) {
+  fill: var(--q-on-accent);
+}
+
+[q="PlayButtonContainer.Green"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"] {
+  color: var(--q-on-play);
+  background: var(--q-play-fill);
+}
+
+[q="PlayButtonContainer.Green"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"]:hover {
+  color: var(--q-on-play);
+  background: var(--q-play-fill-hover);
+}
+
+[q="PlayButtonContainer.Green"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"]:active {
+  background: var(--q-play-fill);
+}
+
+[q="PlayButtonContainer.Green"] [q="PlayButtonContainer.ButtonChild"] svg :is(path, polygon) {
+  fill: var(--q-on-play);
+}
+
+/* Stop has no class of its own, only the X icon. It is a standard button
+   so a running game never shows a loud primary color for an exit. */
+[q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.PlayButton"]:has(> .SVGIcon_X_Line) {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+[q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.PlayButton"]:has(> .SVGIcon_X_Line):hover {
+  color: var(--q-text-primary);
+  background: var(--q-surface-hover);
+}
+
+[q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.PlayButton"]:has(> .SVGIcon_X_Line):active {
+  background: var(--q-surface-pressed);
+}
+
+[q="PlayButtonContainer.PlayButton"] .SVGIcon_X_Line line {
+  stroke: var(--q-text-primary);
+}
+
+/* Nothing to do, like a game that is not available. */
+[q="PlayButtonContainer.Disabled"] > [q="PlayButtonContainer.ButtonChild"] {
+  color: var(--q-text-disabled);
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+[q="PlayButtonContainer.Disabled"] [q="PlayButtonContainer.ButtonChild"] svg :is(path, polygon) {
+  fill: var(--q-text-disabled);
+}
+
+/* Split button. The action and the arrow keep Steam's 3px gap and round
+   only their outer corners. */
+[q="PlayButtonContainer.ShowingStreaming"] > [q="PlayButtonContainer.PlayButton"] {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+[q="PlayButtonContainer.ShowingStreaming"] > [q="PlayButtonContainer.StreamingSelector"] {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* Steam's label is a light uppercase. Windows buttons use sentence case at
+   semibold, so the label follows the button text color. */
+[q="PlayButtonContainer.PlayButton"] [q="PlayButtonContainer.ButtonText"] {
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+
+/* Steam's global div:focus reset outweighs the base ring, so the ring is
+   restored on the bar's own controls and on the update alert link. */
+[q="PlayButtonContainer"] > [q="PlayButtonContainer.ButtonChild"]:focus-visible,
+[q="AppButtonsContainer"] [q="StickyHeader.MenuButton"]:focus-visible,
+[q="ActionAlert"] [q="Alert.PatchNotesLink"]:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+/* The same resets, plus button.DialogButton:focus, hide the ring on news
+   posts, guides and the text buttons in the page body. The element list
+   matches the weight of those resets. */
+[q="AppDetailsOverviewPanel"] :is(div, a, span, button, img):focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+/* News posts clip to their rounded card, so their ring sits inside. */
+[q="AppDetailsOverviewPanel"] :is([q="PartnerEventMediumImage_Container"], [q="PartnerEventLargeImage_Container"], [q="PartnerEventTextOnly_Container"]):focus-visible {
+  outline-offset: -2px;
+}
+
+/* Stats strip. Labels drop Steam's uppercase tracking and sit a step below
+   the values. */
+[q="StickyHeader.Row"] [q="StickyHeader.PlayBarLabel"] {
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-tertiary);
+}
+
+[q="StickyHeader.GameStatRight"] [q="StickyHeader.PlayBarDetailLabel"] {
+  font-size: 14px;
+  color: var(--q-text-secondary);
+}
+
+[q="StickyHeader.DetailsSection"] [q="StickyHeader.PlayBarDetailLabel"] {
+  color: var(--q-text-secondary);
+}
+
+/* Progress under the download status and the achievement count. Downloads
+   keep their own color, achievements are progress the user made, so they
+   take the accent. */
+[q="StickyHeader.DetailsProgressContainer"] {
+  background-color: var(--q-stroke-control);
+}
+
+[q="StickyHeader.DetailsProgressContainer"] [q="StickyHeader.DetailsProgressBar"] {
+  background-color: var(--q-download);
+}
+
+[q="StickyHeader.DetailsProgressContainer"][q="StickyHeader.DownloadPaused"] [q="StickyHeader.DetailsProgressBar"] {
+  background-color: var(--q-download-paused);
+}
+
+[q="StickyHeader.MiniAchievements"] [q="StickyHeader.DetailsProgressBar"] {
+  background-color: var(--q-accent-fill);
+}
+
+/* Settings, info and favorite. Standard buttons with the control edge. */
+[q="StickyHeader.MenuButton"] {
+  color: var(--q-text-secondary);
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="StickyHeader.MenuButton"]:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+[q="StickyHeader.MenuButton"][q="StickyHeader.MenuActive"] {
+  background-color: var(--q-surface-pressed);
+}
+
+[q="StickyHeader.MenuButton"] svg {
+  fill: currentColor;
+  color: currentColor;
+}
+
+[q="StickyHeader.MenuButton"] [q="StickyHeader.DotDotDot"] {
+  color: inherit;
+}
+
+[q="StickyHeader.MenuButton"][q="StickyHeader.FavoriteButton"] svg path {
+  stroke: currentColor;
+}
+
+/* A favorite is a selection, so it takes the accent. */
+[q="StickyHeader.MenuButton"][q="StickyHeader.FavoriteButton"][q="StickyHeader.Favorited"] svg path {
+  stroke: var(--q-accent-fill);
+  fill: var(--q-accent-fill);
+}
+
+/* Links row under the play bar. Steam marks its gradient important
+   on this one container, so the card fill has to match it. */
+[q="LinksSection"] > [q="AppDetailsSectionContainer"] {
+  background: var(--q-surface-card) !important;
+  border: 1px solid var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+}
+
+[q="LinksSection.Link"]:not([q="LinksSection.Disabled"]) {
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+/* The focusable wrapper is an inline box around a block, so its own ring
+   has no area to draw around. The ring moves to the link inside. */
+[q="AppDetailsOverviewPanel"] [q="Anchor"]:focus-visible {
+  outline: none;
+}
+
+[q="Anchor"]:focus-visible > [q="LinksSection.Link"] {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+[q="LinksSection.Link"]:not([q="LinksSection.Disabled"]):hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="LinksSection.Link"]:not([q="LinksSection.Disabled"]) [q="LinksSection.Text"] {
+  color: var(--q-text-secondary);
+}
+
+[q="LinksSection.Link"]:not([q="LinksSection.Disabled"]):hover [q="LinksSection.Text"] {
+  color: var(--q-text-primary);
+}
+
+/* Section headings. Steam's are uppercase with wide tracking in a muted
+   blue grey. These are the WinUI body strong style. h2 would otherwise
+   take the display family, which is for 20px and up. */
+[q="AppDetailsSection"] [q="SectionHeader"],
+[q="GamePlaySummaryContainer"] [q="GamePlaySummaryHeader"] {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-primary);
+}
+
+/* Side column cards: friends, achievements, notes, DLC, cards, screenshots
+   and the review. Steam's frame is a border image, which would replace the
+   stroke, so it is cleared. */
+[q="AppDetailsSectionContainer"][q="RightColumnSection"] {
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+}
+
+/* The summary band at the top of a card, like the achievement count. It is
+   the card's first child, so its top corners follow the card. */
+[q="RightColumnSection"] > [q="AppDetailsSection.Highlight"] {
+  color: var(--q-text-secondary);
+  background: var(--q-bg-layer);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+  border-radius: calc(var(--q-radius-overlay) - 1px) calc(var(--q-radius-overlay) - 1px) 0 0;
+}
+
+[q="SubsectionHeader"] {
+  color: var(--q-text-secondary);
+}
+
+/* Text buttons at the foot of each card. */
+button.DialogButton[q="AppDetailsButton"] {
+  font-family: var(--q-font-text);
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+}
+
+button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="AppDetailsButton.BottomRight"], [q="AppDetailsButton.Left"], [q="AppDetailsButton.MoreVisible"]):hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+/* Activity. The post box is a Windows text box and the day headings drop
+   the uppercase tracking. */
+[q="PostTextEntryArea.PostTextEntry"] [q="PostTextEntryArea"] {
+  font-family: var(--q-font-text);
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+}
+
+[q="PostTextEntryArea.PostTextEntry"] [q="PostTextEntryArea"]::placeholder {
+  font-style: normal;
+  color: var(--q-text-tertiary);
+}
+
+[q="PostTextEntryArea.PostTextEntry"] [q="PostTextEntryArea"]:focus {
+  background: var(--q-bg-sunken);
+  box-shadow: inset 0 -2px 0 var(--q-accent-fill);
+}
+
+[q="PostTextEntryArea.PostTextEntry"] [q="PostTextEntryArea"]:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+[q="AppActivityDay"] [q="AppActivityDate"] {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-secondary);
+}
+
+/* Activity entries are cards too. News and update posts lose the frame
+   image and the blue featured edge. */
+[q="AppActivityDay.Event"] [q="AppActivityDay.EventBody"] {
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+  box-shadow: none;
+}
+
+[q="PartnerEventMediumImage_Container.PartnerEvent"] {
+  border-color: var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+  overflow: hidden;
+}
+
+[q="PartnerEventMediumImage_Container"],
+[q="PartnerEventLargeImage_Container"] {
+  background: var(--q-surface-card);
+  transition: background-color 100ms ease-out;
+}
+
+[q="PartnerEventMediumImage_Container"]:hover,
+[q="PartnerEventLargeImage_Container"]:hover {
+  background: var(--q-surface-hover);
+}
+
+[q="AppActivityDay.Event"][q="PartnerEventFeatured"] {
+  border-color: var(--q-stroke-subtle);
+  border-image: none;
+  border-radius: var(--q-radius-overlay);
+  box-shadow: none;
+}
+
+[q="AppActivityDay.Event"][q="PartnerEventFeatured"]:is([q="PartnerEventMediumImage"], [q="PartnerEventTextOnly"]) {
+  background: var(--q-surface-card);
+}
+
+[q="AppActivityDay.Event"][q="PartnerEventFeatured"][q="PartnerEventTextOnly"]:hover {
+  background: var(--q-surface-hover);
+}
+
+/* The featured label becomes a quiet band. The accent is kept for actions
+   and selection. */
+[q="AppActivityDay.Event"] [q="PartnerEventFeaturedHeader"] {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-secondary);
+  background: var(--q-bg-layer);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}

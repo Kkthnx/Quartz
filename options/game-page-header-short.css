@@ -1,2 +1,10 @@
 /* Quartz 0.1.0, built for Steam changelist 11229305. Do not edit, built from src/. */
-/* Filled by a later task. */
+/* Short game page header. Steam sizes the hero from --header-height and caps
+   it at 320px. The art is cropped by object-fit and the logo box is sized in
+   percent of the header, so the logo shrinks with it and stays whole. The
+   play bar follows in normal flow, so it stays attached. Option CSS loads
+   before the main CSS, so the doubled root keeps this ahead of Steam. */
+:root:root .NZMJ6g2iVnFsOOp-lDmIP {
+  --header-height: 13vw;
+  max-height: 176px;
+}
