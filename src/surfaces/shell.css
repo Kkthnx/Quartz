@@ -18,9 +18,9 @@
 /* Unwrap the chrome so the title bar, the arrows and each nav tab sit on the
    frame grid without moving any element. The nav bar's own drag region goes
    with its box, so only the title bar drags. */
-[q="DragArea.TopBar"],
-[q="SuperNavBar"],
-[q="SuperNav"] {
+[q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="DragArea.TopBar"],
+[q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="DragArea.TopBar"] > [q="SuperNavBar"],
+[q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) [q="SuperNavBar"] [q="SuperNav"] {
   display: contents;
 }
 

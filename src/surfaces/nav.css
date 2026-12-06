@@ -1,39 +1,163 @@
-/* Nav tabs. Store, Library, Community, profile and Console, placed down the
-   pane by shell.css. The arrows moved to the title bar in titlebar.css. */
+/* Navigation pane. Store, Library, Community, Profile and Console become the
+   rows of a Windows navigation pane in column 1 of the grid in shell.css.
+   The pane is 300px with icon and label from 1400px up and a 48px icon rail
+   below that. The arrows moved to the title bar in titlebar.css.
 
-/* Tabs. Sentence case at 14px semibold instead of Steam's 18px capitals.
-   The tab class is unique to the nav, so it needs no outer scope, and each
-   state sits on the tab itself. */
-[q="SuperNavMenu"] {
+   Steam opens an item's hover flyout at the left and bottom of the item's
+   wrapper, read each time it shows. The wrapper therefore shrinks to a 0 by 0
+   box at the pane's right edge, level with the row top, and the button draws
+   the row back over the pane. The flyout opens beside the pane with its top
+   on the row's top and covers no other row. The button is still inside the
+   wrapper, so hover and click work as before.
+
+   Steam's selected rule weighs four classes, so the item and the button keys
+   are doubled to win without !important. */
+
+/* The wrapper holds a 36px row with 2px above and below. */
+[q="SuperNavMenu"][q="SuperNavMenu"] {
+  justify-self: end;
+  align-self: start;
+  position: relative;
+  width: 0;
+  height: 0;
+  margin: 2px 0 38px;
+  padding: 0;
   font-family: var(--q-font-text);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
+  line-height: 20px;
   text-transform: none;
+  -webkit-app-region: no-drag;
 }
 
-[q="SuperNavMenu"] [q="SuperNavMenu.MenuButton"] {
-  color: var(--q-text-secondary);
-  transition: color 100ms ease-out;
-}
-
-[q="SuperNavMenu"]:hover:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"] {
+/* The row. 4px from each pane edge, a 40px icon box, then the label on one
+   line. The label stays primary text in every state but disabled. */
+[q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+  position: absolute;
+  top: 0;
+  left: calc(4px - var(--q-nav-pane));
+  box-sizing: border-box;
+  width: calc(var(--q-nav-pane) - 8px);
+  min-height: 36px;
+  padding: 8px 12px 8px 40px;
+  border-radius: var(--q-radius-control);
   color: var(--q-text-primary);
-  transition: color 100ms ease-out;
-}
-
-[q="SuperNavMenu"][q="SuperNavMenu.Disabled"] [q="SuperNavMenu.MenuButton"] {
-  color: var(--q-text-disabled);
-}
-
-/* Selected comes last so hovering the active tab keeps the accent. */
-[q="SuperNavMenu"][q="SuperNavMenu.Selected"]:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"] {
-  color: var(--q-accent-text);
+  font-weight: 400;
   text-shadow: none;
-  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 83ms linear;
 }
 
-[q="SuperNavMenu"][q="SuperNavMenu.Selected"]:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"]::after {
-  height: 2px;
-  border-radius: 1px;
+[q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 100%;
+  background-position: center;
+  background-size: 16px 16px;
+  background-repeat: no-repeat;
+}
+
+/* Hover holds while the item's flyout is open, so the row stays lit while
+   the mouse is in the flyout. */
+[q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):is(:hover, [q="MenuWrapper.MenuOpen"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
+[q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Selected"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+  background-color: var(--q-fill-subtle-hover);
+}
+
+[q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):active > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+  background-color: var(--q-fill-subtle-pressed);
+}
+
+[q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Disabled"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+  color: var(--q-text-disabled);
+  cursor: default;
+}
+
+[q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Disabled"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
+  opacity: 0.4;
+}
+
+/* Steam's underline becomes the selection pill, 3 by 16 at the row's left
+   edge. Each row owns its pill, so it jumps between rows. */
+[q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Selected"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
   background: var(--q-accent-fill);
+  animation: none;
+}
+
+/* Icons. No item has a class of its own. Store, Library and Community go by
+   position. Profile is the only item whose button holds a span, and Console
+   follows it. Positions 4 and 5 back them up before the persona loads, when
+   the span is missing. The Profile and Console rules come last and Console's
+   weighs more, so a hidden Community still leaves both their own icons. */
+[q="SuperNavMenu"][q="SuperNavMenu"]:nth-child(1 of [q="SuperNavMenu"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
+  background-image: svg("store");
+}
+
+[q="SuperNavMenu"][q="SuperNavMenu"]:nth-child(2 of [q="SuperNavMenu"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
+  background-image: svg("library");
+}
+
+[q="SuperNavMenu"][q="SuperNavMenu"]:nth-child(3 of [q="SuperNavMenu"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
+  background-image: svg("community");
+}
+
+[q="SuperNavMenu"][q="SuperNavMenu"]:is(:nth-child(4 of [q="SuperNavMenu"]), :has(> [q="SuperNavMenu.MenuButton"] > span)) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
+  background-image: svg("profile");
+}
+
+[q="SuperNavMenu"][q="SuperNavMenu"]:is(:nth-child(5 of [q="SuperNavMenu"]), [q="SuperNavMenu"]:has(> [q="SuperNavMenu.MenuButton"] > span) ~ [q="SuperNavMenu"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
+  background-image: svg("console");
+}
+
+/* Profile. The account name is hidden visually and stays in the markup for
+   assistive tech. A fixed label stands in, since the pane never shows the
+   name and the title bar keeps the avatar. */
+[q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"] > span {
+  font-size: 0;
+  line-height: 0;
+}
+
+[q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"] > span::after {
+  content: "Profile";
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* The rail shows icons only. The labels keep their text for assistive tech. */
+@media not all and (min-width: 1400px) {
+  [q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+    padding-right: 0;
+    font-size: 0;
+  }
+
+  [q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"] > span::after {
+    font-size: 0;
+  }
+}
+
+/* High contrast drops the fills. The pill takes the system highlight and
+   hover draws an edge. */
+@media (forced-colors: active) {
+  [q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Selected"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::after {
+    background: Highlight;
+  }
+
+  [q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):is(:hover, [q="MenuWrapper.MenuOpen"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
 }
