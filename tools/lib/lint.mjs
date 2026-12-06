@@ -6,10 +6,10 @@ const HEX_OK = /^tokens\/(presets\/[^/]+|roles)\.css$/;
 const HEX = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b/i;
 
 const RULES = [
-  { re: /\[class[*^$]=/, msg: "attribute class selector, resolve the class by key instead" },
-  { re: /backdrop-filter/, msg: "backdrop-filter is not allowed" },
-  { re: /url\(/, msg: "url() is not allowed" },
-  { re: /@font-face/, msg: "@font-face is not allowed" },
+  { re: /\[\s*class\s*[*^$]=/i, msg: "attribute class selector, resolve the class by key instead" },
+  { re: /backdrop-filter/i, msg: "backdrop-filter is not allowed" },
+  { re: /url\(/i, msg: "url() is not allowed" },
+  { re: /@font-face/i, msg: "@font-face is not allowed" },
 ];
 
 function walk(dir) {

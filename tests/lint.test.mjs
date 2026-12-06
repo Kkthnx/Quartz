@@ -29,11 +29,13 @@ test("a violating fixture reports every rule with file:line", () => {
       "d { backdrop-filter: blur(4px); }",
       "e { background: url(a.png); }",
       '@font-face { font-family: "X"; }',
+      "f { BACKDROP-FILTER: blur(1px); background: URL(a.png); }",
+      '[class *= x] { }',
     ].join("\n"),
   });
   try {
     const found = lintTree(dir);
-    assert.equal(found.length, 9);
+    assert.equal(found.length, 12);
     assert.ok(found.every((f) => /^base\/bad\.css:\d+: /.test(f)));
     assert.match(found[0], /^base\/bad\.css:1: /);
     assert.match(found[8], /^base\/bad\.css:9: /);
