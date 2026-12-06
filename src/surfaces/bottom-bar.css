@@ -1,0 +1,43 @@
+/* Bottom bar. Add a Game on the left, the download status in the middle and
+   Friends and Chat on the right. It sits on the base step like the page above
+   it, with a 1px top edge in place of Steam's navy gradient and corner glints.
+   Each button is a quiet text button, filled on hover and one step darker
+   while pressed. The three are plain divs that Steam does not put in the tab
+   order, so keyboard focus only applies if a later client makes them
+   focusable, and then the shared ring shows. */
+[q="BottomBarContainer.BottomBar"] {
+  background: var(--q-bg-base);
+  box-shadow: inset 0 1px 0 var(--q-stroke-subtle);
+}
+
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]) {
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):active {
+  background-color: var(--q-surface-pressed);
+}
+
+/* Labels and icons. Steam colors them gray blue and flashes white on hover. */
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]) :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"]) {
+  color: var(--q-text-secondary);
+  transition: color 100ms ease-out;
+}
+
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]) [q="BottomBarContainer.Icon"] {
+  color: var(--q-text-tertiary);
+  transition: color 100ms ease-out;
+}
+
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"]) {
+  color: var(--q-text-primary);
+}
+
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover [q="BottomBarContainer.Icon"] {
+  color: var(--q-text-secondary);
+}

@@ -8,6 +8,8 @@
 @import "../surfaces/nav.css";
 @import "../surfaces/library-list.css";
 @import "../surfaces/library-home.css";
+@import "../surfaces/bottom-bar.css";
+@import "../surfaces/library-filters.css";
 @import "../surfaces/game-page.css";
 @import "../surfaces/downloads.css";
 @import "../surfaces/menus.css";

@@ -66,6 +66,27 @@
   background-color: var(--q-surface-hover);
 }
 
+/* The filter icons keep their own shapes and lose Steam's gray and blue.
+   Fill goes on the svg only, because the circles and lines carry fill none
+   in the markup. Steam paints the shapes at up to five classes, so the
+   selector repeats the button to match that weight. An active filter reads
+   one text step up. */
+[q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"] svg {
+  fill: var(--q-text-tertiary);
+}
+
+[q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"] :is(circle, path, polyline) {
+  stroke: var(--q-text-tertiary);
+}
+
+[q="ViewFiltersBar.Filters"] [q="ViewFiltersBar.Active"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"] svg {
+  fill: var(--q-text-primary);
+}
+
+[q="ViewFiltersBar.Filters"] [q="ViewFiltersBar.Active"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"] :is(circle, path, polyline) {
+  stroke: var(--q-text-primary);
+}
+
 /* Steam turns the outline off on these buttons, so the shared focus ring
    never shows. The column scope gives back the ring at a weight that beats
    Steam. The home box clips anything outside it, so its ring sits inside. */
@@ -76,6 +97,11 @@
 
 [q="HomeBox"] [q="CollectionBar.Bar"]:focus-visible {
   outline-offset: -2px;
+}
+
+/* Drag handle between the list and the page. */
+[q="AppDetailsOverlayTransitionGroup.LibraryWindowDivider"] {
+  background-color: var(--q-stroke-subtle);
 }
 
 /* The fades under the header and the search box blend rows into the
@@ -117,6 +143,12 @@
   background-color: transparent;
   border-color: transparent;
   box-shadow: none;
+}
+
+/* Steam sets the placeholder in italics. */
+[q="AdvancedSearchContainer.SearchInput"] .DialogInputPlaceholder::placeholder {
+  color: var(--q-text-tertiary);
+  font-style: normal;
 }
 
 /* Advanced filter button inside the box. The :is() keeps Steam's open and
@@ -223,9 +255,11 @@
   color: var(--q-status-ingame);
 }
 
-/* The doubled class matches the weight of Steam's status text rule. */
+/* Status text beside the name, such as Update Queued. It reads as a text step
+   under the name and never takes a hue. The doubled class matches the weight
+   of Steam's status text rule. */
 [q="GameListEntryContainer"] [q="DownloadProgress"][q="DownloadProgress"] {
-  color: var(--q-accent-text);
+  color: var(--q-text-secondary);
 }
 
 /* Long titles. Each virtual cell only has a minimum width, so it grows to

@@ -85,8 +85,38 @@
   background-color: color-mix(in srgb, var(--q-bg-sunken) 80%, transparent);
 }
 
-[q="PartnerEventRowCapsule.HoversEnabled"]:hover [q="EventSummaryType"] {
+/* The News label is hidden until hover and shows in the accent text color.
+   Steam's hover rule carries five classes, so the hover form repeats the
+   container to match its weight. */
+[q="PartnerEventRowCapsule.HoversEnabled"] [q="EventSummaryContainer"] [q="EventSummaryType"] {
+  color: transparent;
+}
+
+[q="PartnerEventRowCapsule_Container"][q="PartnerEventRowCapsule.HoversEnabled"]:hover [q="EventSummaryContainer"] [q="EventSummaryType"] {
   color: var(--q-accent-text);
+}
+
+/* Time span chip over the art of a live event. An accent fill with the dark
+   label keeps it readable on any art. */
+[q="PartnerEventRowCapsule.HoversEnabled"] [q="EventTimeSpan"] {
+  color: var(--q-on-accent);
+  background-color: var(--q-accent-fill);
+}
+
+/* Store shelf banner and its link label. The banner sits on a card step in
+   place of Steam's purple, the label is a small accent button. */
+[q="CollectionShelfBannerCtn"] [q="CollectionShelfBanner"] {
+  background-color: var(--q-surface-card);
+}
+
+[q="CollectionShelfBannerCtn"] [q="LinkToLandingPage"] {
+  color: var(--q-on-accent);
+  background-color: var(--q-accent-fill);
+  border-radius: var(--q-radius-control);
+}
+
+[q="CollectionShelfBannerCtn"]:hover [q="LinkToLandingPage"] {
+  background-color: var(--q-accent-fill-hover);
 }
 
 [q="NewUpdates.GameIconAndName"] {
@@ -231,4 +261,9 @@
 [q="PartnerEventRowCapsule"] [q="NewUpdates.GameIconAndName"]:focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: -2px;
+}
+
+/* Collection page. The note that only ready to play games are shown. */
+[q="CollectionOptionsRightJustified"] [q="ShowingReadyToPlay"] {
+  color: var(--q-accent-text);
 }
