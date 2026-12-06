@@ -1,0 +1,36 @@
+/* Defaults for the variables the user can change in Millennium. Their values
+   arrive in a style element injected last, and :where() keeps these at zero
+   specificity so that element always wins. */
+:where(:root) {
+  --q-play-fill: #6CCB5F;
+  --q-status-online: #5DB9F5;
+  --q-status-ingame: #9BD45A;
+  --q-status-away: #7E9BB0;
+  --q-status-offline: #9C9C9C;
+}
+
+:root {
+  /* Millennium can hand over a dark or #000 shade for a custom accent, so the
+     lightness is floored to keep black labels and 3:1 edges readable. */
+  --q-accent-fill: oklch(from var(--SystemAccentColorLight2, #4CC2FF) max(l, 0.75) c h);
+  --q-accent-fill-hover: oklch(from var(--q-accent-fill) calc(l + 0.05) c h);
+  --q-accent-fill-pressed: oklch(from var(--q-accent-fill) calc(l - 0.06) c h);
+  --q-accent-text: oklch(from var(--SystemAccentColorLight3, #99EBFF) max(l, 0.82) c h);
+  --q-on-accent: #000000;
+
+  --q-focus-outer: #FFFFFF;
+  --q-focus-inner: #000000;
+
+  --q-play-fill-hover: #7FD673;
+  --q-on-play: #0B1F08;
+
+  --q-success: #6CCB5F;
+  --q-caution: #FCE100;
+  --q-critical: #FF99A4;
+
+  --q-download: #4CC2FF;
+  --q-download-paused: #9E9E9E;
+
+  --q-radius-control: 4px;
+  --q-radius-overlay: 8px;
+}

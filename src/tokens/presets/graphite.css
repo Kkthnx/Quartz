@@ -1,0 +1,18 @@
+/* Graphite. Neutral Windows 11 dark. Surfaces are the WinUI solid background steps.
+   Loads in the base entries, so a plain :root is enough and the option presets win over it. */
+:root {
+  --q-bg-sunken: #1C1C1C;
+  --q-bg-base: #202020;
+  --q-bg-layer: #282828;
+  --q-surface-card: #2C2C2C;
+  --q-surface-raised: #2F2F2F;
+  --q-surface-hover: #363636;
+  --q-surface-pressed: #2A2A2A;
+  --q-stroke-subtle: #2E2E2E;
+  --q-stroke-control: #3D3D3D;
+  --q-stroke-strong: #9A9A9A;
+  --q-text-primary: #FFFFFF;
+  --q-text-secondary: #CFCFCF;
+  --q-text-tertiary: #9E9E9E;
+  --q-text-disabled: #6E6E6E;
+}

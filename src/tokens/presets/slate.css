@@ -1,0 +1,18 @@
+/* Slate. Cool blue grey on Steam's own hue so store pages and game art sit naturally.
+   Option CSS loads before the entry CSS, so :root:root is what lets this beat Graphite. */
+:root:root {
+  --q-bg-sunken: #121519;
+  --q-bg-base: #161A20;
+  --q-bg-layer: #1C2128;
+  --q-surface-card: #212730;
+  --q-surface-raised: #252C36;
+  --q-surface-hover: #2C3440;
+  --q-surface-pressed: #1F252D;
+  --q-stroke-subtle: #29303A;
+  --q-stroke-control: #38414D;
+  --q-stroke-strong: #8B95A1;
+  --q-text-primary: #F3F5F7;
+  --q-text-secondary: #BEC4CB;
+  --q-text-tertiary: #949DA7;
+  --q-text-disabled: #5E6772;
+}
