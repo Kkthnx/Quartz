@@ -151,6 +151,16 @@
   color: var(--q-status-online);
 }
 
+/* Steam adds awayOrSnooze next to online, so away sits above online by weight.
+   An offline account gets its own color. */
+[q="BranchBar.AccountMenu"].online.awayOrSnooze {
+  color: var(--q-status-away);
+}
+
+[q="BranchBar.AccountMenu"].offline {
+  color: var(--q-status-offline);
+}
+
 [q="BranchBar.AccountMenu"].ingame {
   color: var(--q-status-ingame);
   background-color: var(--q-surface-card);
