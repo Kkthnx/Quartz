@@ -164,15 +164,16 @@
   color: var(--q-on-accent);
 }
 
-/* Account pill with the wallet balance inside it. Flat like the buttons
-   beside it, with the name in primary text in every online state. Steam's
-   state tints sit two classes deep, so the doubled key outweighs them. The
-   status bar beside the avatar still shows the state. */
+/* Account pill. Flat like the buttons beside it and showing only the round
+   avatar with a presence dot. The name stays in the markup for assistive
+   tech but is hidden visually. Steam's hover fill sits two classes deep, so
+   the doubled key outweighs it. */
 [q="BranchBar.AccountMenu"][q="BranchBar.AccountMenu"] {
+  position: relative;
+  padding: 0 4px;
   background-color: transparent;
   border-radius: var(--q-radius-control);
-  color: var(--q-text-primary);
-  transition: color 83ms linear, background-color 83ms linear;
+  transition: background-color 83ms linear;
 }
 
 [q="BranchBar.AccountMenu"][q="BranchBar.AccountMenu"]:hover {
@@ -183,12 +184,68 @@
   background-color: var(--q-fill-subtle-pressed);
 }
 
+/* The name has no class of its own, so it is whatever is not the avatar,
+   the chevron or the wallet balance. */
+[q="BranchBar.AccountMenu"] > :not([q="avatarHolder.avatarHolder"], [q="BranchBar.Chevron"], [q="BranchBar.WalletBalance"]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[q="BranchBar.AccountMenu"] > [q="BranchBar.Chevron"] {
+  display: none;
+}
+
+/* Steam shrinks the 28px holder with a transform, which would also shrink
+   the dot, so the holder takes the real 24px size instead. */
+[q="BranchBar.AccountMenu"] [q="avatarHolder.avatarHolder"] {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  transform: none;
+}
+
 [q="BranchBar.AccountMenu"] [q="avatarHolder.avatar"] {
   width: 100%;
   height: 100%;
   border: 0;
   border-radius: 50%;
   box-shadow: none;
+}
+
+/* Presence dot. Steam's 2px status bar becomes an 8px dot at the bottom
+   right, cut out of the avatar by a ring in the title bar color. Each state
+   has its own shape so it never rests on color alone. Filled for online and
+   in game, a crescent for away and snooze, a hollow ring for offline, which
+   is also how Steam marks invisible. Do not disturb sets no class here, so
+   it shows as the state underneath. */
+[q="BranchBar.AccountMenu"] [q="avatarHolder.avatarStatus"][q="avatarHolder.avatarStatus"] {
+  top: auto;
+  bottom: -2px;
+  inset-inline-end: -2px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--q-bg-base);
+  border-radius: 50%;
+  background: var(--q-status-online);
+  -webkit-mask: none;
+  opacity: 1;
+}
+
+[q="BranchBar.AccountMenu"].ingame [q="avatarHolder.avatarStatus"][q="avatarHolder.avatarStatus"] {
+  background: var(--q-status-ingame);
+}
+
+[q="BranchBar.AccountMenu"].offline [q="avatarHolder.avatarStatus"][q="avatarHolder.avatarStatus"] {
+  background: var(--q-bg-base);
+  box-shadow: inset 0 0 0 2px var(--q-status-offline);
+}
+
+[q="BranchBar.AccountMenu"].awayOrSnooze [q="avatarHolder.avatarStatus"][q="avatarHolder.avatarStatus"] {
+  background: radial-gradient(circle at 1px 1px, var(--q-bg-base) 4px, var(--q-status-away) 4.5px);
 }
 
 [q="BranchBar.AccountMenu"] [q="BranchBar.WalletBalance"] {
@@ -202,5 +259,12 @@
   [q="BranchBar.TitleBarControls"] [q="BranchBar.Button"]:hover,
   [q="BranchBar.AccountMenu"]:hover {
     outline: 1px solid Highlight;
+  }
+
+  /* The dot keeps its shape and colors, and gains a system color edge. */
+  [q="BranchBar.AccountMenu"] [q="avatarHolder.avatarStatus"][q="avatarHolder.avatarStatus"] {
+    forced-color-adjust: none;
+    border-color: Canvas;
+    outline: 1px solid CanvasText;
   }
 }
