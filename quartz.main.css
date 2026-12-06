@@ -378,3 +378,274 @@ select {
   border-radius: 1px;
   background: var(--q-accent-fill);
 }
+
+/* Library sidebar. Home and collections buttons, the view picker with its
+   filter toggles, the search box, collection headers and the game rows.
+   Row pitch is not styled here. Steam's virtual list sets each row's height
+   and top inline from fixed numbers in its script, so CSS padding cannot make
+   rows shorter without leaving gaps. Density only tightens the header area. */
+
+/* Column. One sunken surface from the home button to the last row, with a
+   subtle edge where it meets the page. */
+._3x1HklzyDs4TEjACrRO2tB {
+  background: var(--q-bg-sunken);
+  box-shadow: inset -1px 0 0 var(--q-stroke-subtle);
+}
+
+._2TKEazUUS3TlniZfpc8OOe {
+  background: transparent;
+  box-shadow: none;
+  padding-block: calc(4px * var(--q-density)) calc(2px * var(--q-density));
+}
+
+/* Home and collections buttons. Steam already reserves a 1px transparent
+   border, so coloring it adds the control edge without moving anything. */
+._3pSPluBgf0NeR1kkCLWMhR {
+  color: var(--q-text-secondary);
+  background-color: var(--q-surface-card);
+  border-color: var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._3pSPluBgf0NeR1kkCLWMhR:hover {
+  background-color: var(--q-surface-hover);
+}
+
+._3pSPluBgf0NeR1kkCLWMhR:hover ._3O48LaKWcabKx07xdrt1TH {
+  color: var(--q-text-primary);
+}
+
+._3pSPluBgf0NeR1kkCLWMhR.eNLOx4LVceeMwRvTVWh3 {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+/* View picker and filter toggles. */
+._1ZS_xta5HMXzR8JgxDH6n7 {
+  padding-block-start: calc(8px * var(--q-density));
+}
+
+._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC {
+  color: var(--q-text-secondary);
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  padding-block: calc(3px * var(--q-density));
+}
+
+._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+._1PgAonvorr0o_NMxNKiDFU ._3mzKdQXht__YHo6PX1LmB6 {
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+._1PgAonvorr0o_NMxNKiDFU ._3mzKdQXht__YHo6PX1LmB6:hover {
+  background-color: var(--q-surface-hover);
+}
+
+/* Steam turns the outline off on these buttons, so the shared focus ring
+   never shows. The column scope gives back the ring at a weight that beats
+   Steam. The home box clips anything outside it, so its ring sits inside. */
+._3x1HklzyDs4TEjACrRO2tB :is(._3pSPluBgf0NeR1kkCLWMhR, ._3mzKdQXht__YHo6PX1LmB6):focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+._3AhYljPF4e4E8LaBt-FoY0 ._3pSPluBgf0NeR1kkCLWMhR:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The fades under the header and the search box blend rows into the
+   column color while the list is scrolled. */
+._1ZS_xta5HMXzR8JgxDH6n7 ._2ryPgV3cJuO9ZNSR1ge1Ja,
+._20QAC4WMXm8qFE8waUT5oo ._2_ts8Ie0B4UnLKd-WZfTDK {
+  background: linear-gradient(var(--q-bg-sunken), transparent);
+}
+
+/* Search box, drawn as a Windows text box. A strong bottom edge at rest and
+   a 2px accent edge while typing. Both are inset shadows so focus never
+   changes the box size. */
+._20QAC4WMXm8qFE8waUT5oo {
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-strong), inset 0 0 0 1px var(--q-stroke-control);
+  margin-block: calc(6px * var(--q-density)) calc(10px * var(--q-density));
+  transition: background-color 100ms ease-out;
+}
+
+._20QAC4WMXm8qFE8waUT5oo:hover {
+  background-color: var(--q-surface-hover);
+}
+
+._20QAC4WMXm8qFE8waUT5oo:focus-within {
+  background-color: var(--q-bg-sunken);
+  box-shadow: inset 0 -2px 0 var(--q-accent-fill), inset 0 0 0 1px var(--q-stroke-control);
+}
+
+/* The input sits on top of the box. Steam gives it a border and a darker
+   hover fill, which would hide the edges above. Two of its own classes are
+   needed to match the weight of Steam's hover rule. */
+._12vo5L1hsNGdao6_ssuirS .DialogInput.DialogTextInputBase,
+._12vo5L1hsNGdao6_ssuirS .DialogInput.DialogTextInputBase:hover {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--q-text-primary);
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Advanced filter button inside the box. The :is() keeps Steam's open and
+   hover states together at the weight of Steam's own rule. */
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU:is(._31r1_h2SmzwQtP9ZLLyA0I, :not(._1Gjk27xaRIzt2zOSwOSP0N):hover) {
+  background-color: var(--q-surface-hover);
+}
+
+.vCCmYvn9yQ_V8CpKupllU ._1TxHdzOt3OD9ikR3xIseKe._2rILnoW6swWh4_9TDWWc31 {
+  background-color: var(--q-accent-fill);
+  border-radius: var(--q-radius-control);
+}
+
+.vCCmYvn9yQ_V8CpKupllU ._1TxHdzOt3OD9ikR3xIseKe._2rILnoW6swWh4_9TDWWc31 svg path {
+  fill: var(--q-on-accent);
+}
+
+/* Collection headers. Sentence case like the top nav, with the count a
+   weight lighter than the name. */
+._2sYIghGVXJr6tsQVvcryy8 {
+  color: var(--q-text-tertiary);
+  background: transparent;
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+._2sYIghGVXJr6tsQVvcryy8:is(:hover, ._2zGph-MSF37bUmk_Qlu_XG, .sXMOsx8OIRalBMxO9yFY5) {
+  background: var(--q-surface-hover);
+  box-shadow: none;
+}
+
+._2sYIghGVXJr6tsQVvcryy8._1dcGFHhye9BeEOg7CkFNQG {
+  background-color: var(--q-surface-pressed);
+  border-color: var(--q-stroke-control);
+}
+
+._2sYIghGVXJr6tsQVvcryy8 ._3cV3O8FnPQqpJO5kIMUlLX {
+  color: var(--q-text-tertiary);
+  padding-block: calc(3px * var(--q-density));
+}
+
+._3cV3O8FnPQqpJO5kIMUlLX ._2mZ8LlvoUiyeEUtIWuTri {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+._3cV3O8FnPQqpJO5kIMUlLX:hover ._2mZ8LlvoUiyeEUtIWuTri,
+._2sYIghGVXJr6tsQVvcryy8.sXMOsx8OIRalBMxO9yFY5 ._3cV3O8FnPQqpJO5kIMUlLX {
+  color: var(--q-text-secondary);
+}
+
+._3cV3O8FnPQqpJO5kIMUlLX ._29uten9Yy8q-n7woDEOXVF {
+  color: var(--q-text-tertiary);
+  font-weight: 400;
+}
+
+.ehAsUVkW87U5OHZJohB5N ._3SFRZYIb9Y2q7YsVtB3YKb {
+  stroke: var(--q-text-tertiary);
+}
+
+/* Game rows. Inset from the column edge with rounded corners like a Windows
+   navigation list. Installed and not installed games differ by a text step. */
+._2-O4ZG0KrnSrzISHBKctFQ {
+  position: relative;
+  margin-inline: 4px;
+  font-size: 14px;
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) {
+  background-color: var(--q-surface-hover);
+}
+
+/* The hover form matches Steam's context menu hover rule. */
+._2-O4ZG0KrnSrzISHBKctFQ._3km84Vscc0uS91f0RN_30C,
+._2-O4ZG0KrnSrzISHBKctFQ._3km84Vscc0uS91f0RN_30C:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) {
+  background-color: var(--q-surface-pressed);
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ:is(._2ws8DONH9fxQjPXEmRpujE, .hmT7JC84x7x3iWYzUZjij),
+._2-O4ZG0KrnSrzISHBKctFQ:is(._2ws8DONH9fxQjPXEmRpujE, .hmT7JC84x7x3iWYzUZjij) span {
+  color: var(--q-text-secondary);
+}
+
+/* Not installed. Steam dims these, and tertiary keeps the step readable
+   where the disabled color would fail contrast. The hover form matches the
+   weight of Steam's own uninstalled hover rule. */
+._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph,
+._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) {
+  color: var(--q-text-tertiary);
+}
+
+/* Updating, syncing and cloud problems keep a colored name, in the accent
+   text color instead of Steam's blue. Steam writes the status beside it. */
+._2-O4ZG0KrnSrzISHBKctFQ:is(._1LVQp3h_vGOZ8TuDUEge0k, ._1yaIZGJb4PvyjF3_SSQxFx, .cMb2tLY-QjdRohM5U6Btp, ._26PT_OTo7-JDunJWeZgjT8) {
+  color: var(--q-accent-text);
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK {
+  color: var(--q-status-ingame);
+}
+
+/* The doubled class matches the weight of Steam's status text rule. */
+._1vO6BoiVslZgs1kqDGdUs8 ._3uk3F1BmAJQR6rl1TPcaif._3uk3F1BmAJQR6rl1TPcaif {
+  color: var(--q-accent-text);
+}
+
+/* Long titles. Each virtual cell only has a minimum width, so it grows to
+   the title and the list clips it with no ellipsis. Pinning the cell to the
+   list width, and letting the bare name spans of installed games shrink,
+   brings the ellipsis back. */
+._1ijTaXJJA5YWl_fW2IxcaT [role="gridcell"] {
+  width: 100%;
+}
+
+._1vO6BoiVslZgs1kqDGdUs8 > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Selected row. The doubled state class outweighs Steam's per-state
+   selected colors and its selected hover fill. The accent bar is a pseudo
+   element, not a box shadow, because keyboard focus clears box shadows. */
+._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9._1UBpAXP408Ez_L_mXhW5Q9 {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+  box-shadow: none;
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9._1UBpAXP408Ez_L_mXhW5Q9 span {
+  color: var(--q-text-primary);
+}
+
+._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background-color: var(--q-accent-fill);
+  pointer-events: none;
+}

@@ -1,0 +1,270 @@
+/* Library sidebar. Home and collections buttons, the view picker with its
+   filter toggles, the search box, collection headers and the game rows.
+   Row pitch is not styled here. Steam's virtual list sets each row's height
+   and top inline from fixed numbers in its script, so CSS padding cannot make
+   rows shorter without leaving gaps. Density only tightens the header area. */
+
+/* Column. One sunken surface from the home button to the last row, with a
+   subtle edge where it meets the page. */
+[q="GameListHomeAndSearch.Container"] {
+  background: var(--q-bg-sunken);
+  box-shadow: inset -1px 0 0 var(--q-stroke-subtle);
+}
+
+[q="GameListHomeAndSearch"] {
+  background: transparent;
+  box-shadow: none;
+  padding-block: calc(4px * var(--q-density)) calc(2px * var(--q-density));
+}
+
+/* Home and collections buttons. Steam already reserves a 1px transparent
+   border, so coloring it adds the control edge without moving anything. */
+[q="CollectionBar.Bar"] {
+  color: var(--q-text-secondary);
+  background-color: var(--q-surface-card);
+  border-color: var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="CollectionBar.Bar"]:hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="CollectionBar.Bar"]:hover [q="CollectionBar.Label"] {
+  color: var(--q-text-primary);
+}
+
+[q="CollectionBar.Bar"][q="CollectionBar.Selected"] {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+/* View picker and filter toggles. */
+[q="ViewFiltersBar.Bar"] {
+  padding-block-start: calc(8px * var(--q-density));
+}
+
+[q="ViewFiltersBar.Bar"] [q="ViewFiltersBar.MenuHeader"] {
+  color: var(--q-text-secondary);
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  padding-block: calc(3px * var(--q-density));
+}
+
+[q="ViewFiltersBar.Bar"] [q="ViewFiltersBar.MenuHeader"]:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+[q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"] {
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+[q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"]:hover {
+  background-color: var(--q-surface-hover);
+}
+
+/* Steam turns the outline off on these buttons, so the shared focus ring
+   never shows. The column scope gives back the ring at a weight that beats
+   Steam. The home box clips anything outside it, so its ring sits inside. */
+[q="GameListHomeAndSearch.Container"] :is([q="CollectionBar.Bar"], [q="CheckboxWithImage"]):focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+[q="HomeBox"] [q="CollectionBar.Bar"]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The fades under the header and the search box blend rows into the
+   column color while the list is scrolled. */
+[q="ViewFiltersBar.Bar"] [q="ViewFiltersBar.HeaderListFadeTop"],
+[q="AdvancedSearchContainer.Container"] [q="AdvancedSearchContainer.HeaderListFadeTop"] {
+  background: linear-gradient(var(--q-bg-sunken), transparent);
+}
+
+/* Search box, drawn as a Windows text box. A strong bottom edge at rest and
+   a 2px accent edge while typing. Both are inset shadows so focus never
+   changes the box size. */
+[q="AdvancedSearchContainer.Container"] {
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-strong), inset 0 0 0 1px var(--q-stroke-control);
+  margin-block: calc(6px * var(--q-density)) calc(10px * var(--q-density));
+  transition: background-color 100ms ease-out;
+}
+
+[q="AdvancedSearchContainer.Container"]:hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="AdvancedSearchContainer.Container"]:focus-within {
+  background-color: var(--q-bg-sunken);
+  box-shadow: inset 0 -2px 0 var(--q-accent-fill), inset 0 0 0 1px var(--q-stroke-control);
+}
+
+/* The input sits on top of the box. Steam gives it a border and a darker
+   hover fill, which would hide the edges above. Two of its own classes are
+   needed to match the weight of Steam's hover rule. */
+[q="AdvancedSearchContainer.SearchInput"] .DialogInput.DialogTextInputBase,
+[q="AdvancedSearchContainer.SearchInput"] .DialogInput.DialogTextInputBase:hover {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--q-text-primary);
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Advanced filter button inside the box. The :is() keeps Steam's open and
+   hover states together at the weight of Steam's own rule. */
+[q="AdvancedSearchContainer.Container"] [q="AdvancedSearchContainer"]:is([q="AdvancedSearchContainer.Extended"], :not([q="AdvancedSearchContainer.Disabled"]):hover) {
+  background-color: var(--q-surface-hover);
+}
+
+[q="AdvancedSearchContainer"] [q="AdvancedSearchButton"][q="AdvancedSearchContainer.Active"] {
+  background-color: var(--q-accent-fill);
+  border-radius: var(--q-radius-control);
+}
+
+[q="AdvancedSearchContainer"] [q="AdvancedSearchButton"][q="AdvancedSearchContainer.Active"] svg path {
+  fill: var(--q-on-accent);
+}
+
+/* Collection headers. Sentence case like the top nav, with the count a
+   weight lighter than the name. */
+[q="SectionHeaderContent.Container"] {
+  color: var(--q-text-tertiary);
+  background: transparent;
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+[q="SectionHeaderContent.Container"]:is(:hover, [q="SectionHeaderContent.HoverOverlay"], [q="SectionHeaderContent.Selected"]) {
+  background: var(--q-surface-hover);
+  box-shadow: none;
+}
+
+[q="SectionHeaderContent.Container"][q="SectionHeaderContent.HasContextMenuOpen"] {
+  background-color: var(--q-surface-pressed);
+  border-color: var(--q-stroke-control);
+}
+
+[q="SectionHeaderContent.Container"] [q="SectionHeaderContent"] {
+  color: var(--q-text-tertiary);
+  padding-block: calc(3px * var(--q-density));
+}
+
+[q="SectionHeaderContent"] [q="SectionName"] {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+[q="SectionHeaderContent"]:hover [q="SectionName"],
+[q="SectionHeaderContent.Container"][q="SectionHeaderContent.Selected"] [q="SectionHeaderContent"] {
+  color: var(--q-text-secondary);
+}
+
+[q="SectionHeaderContent"] [q="SectionHeaderContent.SectionCount"] {
+  color: var(--q-text-tertiary);
+  font-weight: 400;
+}
+
+[q="CollapseIconParent"] [q="CollapseIconParent.Container"] {
+  stroke: var(--q-text-tertiary);
+}
+
+/* Game rows. Inset from the column edge with rounded corners like a Windows
+   navigation list. Installed and not installed games differ by a text step. */
+[q="GameListEntryContainer.Container"] {
+  position: relative;
+  margin-inline: 4px;
+  font-size: 14px;
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="GameListEntryContainer.Container"]:is(:hover, [q="GameListEntryContainer.HoverOverlay"]) {
+  background-color: var(--q-surface-hover);
+}
+
+/* The hover form matches Steam's context menu hover rule. */
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.HasContextMenuOpen"],
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.HasContextMenuOpen"]:is(:hover, [q="GameListEntryContainer.HoverOverlay"]) {
+  background-color: var(--q-surface-pressed);
+}
+
+[q="GameListEntryContainer.Container"]:is([q="GameListEntryContainer.Installed"], [q="GameListEntryContainer.InstalledRemotely"]),
+[q="GameListEntryContainer.Container"]:is([q="GameListEntryContainer.Installed"], [q="GameListEntryContainer.InstalledRemotely"]) span {
+  color: var(--q-text-secondary);
+}
+
+/* Not installed. Steam dims these, and tertiary keeps the step readable
+   where the disabled color would fail contrast. The hover form matches the
+   weight of Steam's own uninstalled hover rule. */
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.Uninstalled"],
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.Uninstalled"]:is(:hover, [q="GameListEntryContainer.HoverOverlay"]) {
+  color: var(--q-text-tertiary);
+}
+
+/* Updating, syncing and cloud problems keep a colored name, in the accent
+   text color instead of Steam's blue. Steam writes the status beside it. */
+[q="GameListEntryContainer.Container"]:is([q="GameListEntryContainer.Updating"], [q="GameListEntryContainer.Synchronizing"], [q="GameListEntryContainer.CloudError"], [q="GameListEntryContainer.CloudOutOfDate"]) {
+  color: var(--q-accent-text);
+}
+
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.Running"] {
+  color: var(--q-status-ingame);
+}
+
+/* The doubled class matches the weight of Steam's status text rule. */
+[q="GameListEntryContainer"] [q="DownloadProgress"][q="DownloadProgress"] {
+  color: var(--q-accent-text);
+}
+
+/* Long titles. Each virtual cell only has a minimum width, so it grows to
+   the title and the list clips it with no ellipsis. Pinning the cell to the
+   list width, and letting the bare name spans of installed games shrink,
+   brings the ellipsis back. */
+[q="NoSearchResultsContainer.Container"] [role="gridcell"] {
+  width: 100%;
+}
+
+[q="GameListEntryContainer"] > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Selected row. The doubled state class outweighs Steam's per-state
+   selected colors and its selected hover fill. The accent bar is a pseudo
+   element, not a box shadow, because keyboard focus clears box shadows. */
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"][q="GameListEntryContainer.Selected"] {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+  box-shadow: none;
+}
+
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"][q="GameListEntryContainer.Selected"] span {
+  color: var(--q-text-primary);
+}
+
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background-color: var(--q-accent-fill);
+  pointer-events: none;
+}
