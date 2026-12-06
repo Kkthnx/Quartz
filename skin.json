@@ -35,7 +35,7 @@
     "Density": {
       "tab": "Look",
       "default": "Comfortable",
-      "description": "Compact tightens row and control spacing.",
+      "description": "Compact trims the spacing around library sections, game page sections, downloads and dropdown items. Game list rows keep their height.",
       "values": {
         "Comfortable": {},
         "Compact": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/density-compact.css" } }

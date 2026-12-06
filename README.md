@@ -35,4 +35,4 @@ Built for Steam client changelist 11229305. Steam renames its internal class nam
 
 ## License
 
-Free to use. All rights reserved. See LICENSE.
+Free to use. All rights reserved. You may not sell Quartz, bundle it with something you sell, publish copies of it or reuse its code in another project without written permission. See LICENSE.
