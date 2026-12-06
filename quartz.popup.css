@@ -51,6 +51,11 @@
   --q-download: #4CC2FF;
   --q-download-paused: #9E9E9E;
 
+  /* Windows paints the close button red with a white glyph in every theme,
+     so these stay the same across presets. */
+  --q-close-hover: #C42B1C;
+  --q-on-close: #FFFFFF;
+
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
 }

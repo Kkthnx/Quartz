@@ -1,0 +1,64 @@
+/* Top nav. Back and forward arrows plus the Store, Library, Community,
+   profile and Console tabs. Positions stay Steam's, only the look changes. */
+
+/* Arrows. Steam pads them unevenly to line up with its uppercase labels.
+   Even padding gives a symmetric hover shape, and the first arrow's lost left
+   padding moves to a margin so both arrows keep their box size and place.
+   The bottom margin stands in for Steam's bottom padding, which lifts the
+   glyphs level with the labels. */
+[q="SuperNav"] [q="SuperNavMenu.Arrow"] {
+  color: var(--q-text-secondary);
+  padding: 3px 4px;
+  margin-bottom: 6px;
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="SuperNav"] [q="SuperNavMenu.Arrow"]:first-child {
+  padding-left: 4px;
+  margin-left: 8px;
+}
+
+[q="SuperNav"] [q="SuperNavMenu.Arrow"][q="SuperNavMenu.Enabled"]:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+[q="SuperNav"] [q="SuperNavMenu.Arrow"][q="SuperNavMenu.Disabled"] {
+  color: var(--q-text-disabled);
+}
+
+/* Tabs. Sentence case at 14px semibold instead of Steam's 18px capitals. */
+[q="SuperNav"] [q="SuperNavMenu"] {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+[q="SuperNav"] [q="SuperNavMenu"] [q="SuperNavMenu.MenuButton"] {
+  color: var(--q-text-secondary);
+  transition: color 100ms ease-out;
+}
+
+[q="SuperNav"] [q="SuperNavMenu"]:hover:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"] {
+  color: var(--q-text-primary);
+  transition: color 100ms ease-out;
+}
+
+[q="SuperNav"] [q="SuperNavMenu"][q="SuperNavMenu.Disabled"] [q="SuperNavMenu.MenuButton"] {
+  color: var(--q-text-disabled);
+}
+
+/* Selected comes last so hovering the active tab keeps the accent. */
+[q="SuperNav"] [q="SuperNavMenu"][q="SuperNavMenu.Selected"]:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"] {
+  color: var(--q-accent-text);
+  text-shadow: none;
+  font-weight: 600;
+}
+
+[q="SuperNav"] [q="SuperNavMenu"][q="SuperNavMenu.Selected"]:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"]::after {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--q-accent-fill);
+}

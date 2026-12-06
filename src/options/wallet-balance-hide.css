@@ -1,1 +1,5 @@
-/* Filled by a later task. */
+/* Hides the wallet balance in the title bar account pill. Option CSS loads
+   before the main CSS, so the doubled root keeps this ahead of the surface. */
+:root:root [q="BranchBar.AccountMenu"] [q="BranchBar.WalletBalance"] {
+  display: none;
+}

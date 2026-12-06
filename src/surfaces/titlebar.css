@@ -1,0 +1,156 @@
+/* Title bar. Steam's layout, drag regions and sizes stay as they are. Only
+   color, corners and the window button width change. */
+
+/* The bar holds both the title row and the nav row, so one sunken fill covers
+   the whole chrome. A bottom hairline replaces Steam's bevel shadows and
+   separates the chrome from the page without moving anything. */
+[q="DragArea.TopBar"] {
+  background: var(--q-bg-sunken);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}
+
+/* Root menus (Steam, View, Friends, Games, Help). Steam stretches them to the
+   full bar, so a 28px height keeps the hover fill off the nav row below. The
+   bar centers them, so the labels stay where they were. */
+[q="RootMenuButton"] {
+  height: 28px;
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="RootMenuButton"]:hover:not([q="StatusEntry.Disabled"]) {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+[q="RootMenuButton"][q="StatusEntry.Disabled"] {
+  color: var(--q-text-disabled);
+}
+
+/* Window buttons. Windows 11 uses flat 46px cells, so the container grows to
+   fit three of them. The cells keep Steam's no-drag region, which is what
+   keeps them clickable inside the draggable title area. */
+[q="DragArea.TitleBar"] [q="DragArea.WindowControls"] {
+  flex-basis: 138px;
+}
+
+[q="DragArea.WindowControls"] .windowControlButton {
+  width: 46px;
+  height: 32px;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 100ms ease-out;
+}
+
+[q="DragArea.WindowControls"] .windowControlButton .SVGIcon_Button line,
+[q="DragArea.WindowControls"] .windowControlButton .SVGIcon_Button rect,
+[q="DragArea.WindowControls"] .windowControlButton .SVGIcon_Button polyline {
+  stroke: var(--q-text-secondary);
+}
+
+[q="DragArea.WindowControls"] .windowControlButton:hover {
+  background: var(--q-surface-hover);
+}
+
+[q="DragArea.WindowControls"] .windowControlButton:active {
+  background: var(--q-surface-pressed);
+}
+
+[q="DragArea.WindowControls"] .windowControlButton:hover .SVGIcon_Button line,
+[q="DragArea.WindowControls"] .windowControlButton:hover .SVGIcon_Button rect,
+[q="DragArea.WindowControls"] .windowControlButton:hover .SVGIcon_Button polyline {
+  stroke: var(--q-text-primary);
+}
+
+/* Close keeps the Windows red in every preset, pressed included. */
+[q="DragArea.WindowControls"] .windowControlButton.closeButton:hover,
+[q="DragArea.WindowControls"] .windowControlButton.closeButton:active {
+  background: var(--q-close-hover);
+}
+
+[q="DragArea.WindowControls"] .windowControlButton.closeButton:hover .SVGIcon_Button line {
+  stroke: var(--q-on-close);
+}
+
+/* Title bar buttons (announcements, notifications, Big Picture). Neutral ones
+   sit on the card step. The active announcement is Steam's call to action,
+   so it takes the accent fill with a black label. */
+[q="BranchBar.TitleBarControls"] [q="BranchBar.Button"] {
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="BranchBar.AnnouncementsButton"],
+[q="BranchBar.NotificationsButton"][q="BranchBar.NoNew"],
+[q="BranchBar.NotificationsButton"][q="BranchBar.WasNew"] {
+  background-color: var(--q-surface-card);
+  color: var(--q-text-secondary);
+}
+
+[q="BranchBar.AnnouncementsButton"]:hover,
+[q="BranchBar.NotificationsButton"][q="BranchBar.NoNew"]:not([q="BranchBar.Disabled"]):hover,
+[q="BranchBar.NotificationsButton"][q="BranchBar.WasNew"]:not([q="BranchBar.Disabled"]):hover,
+[q="BranchBar.GamepadUIToggle"]:hover {
+  background-color: var(--q-surface-hover);
+  color: var(--q-text-primary);
+  border-radius: var(--q-radius-control);
+}
+
+[q="BranchBar.AnnouncementsButton"]:hover [q="BranchBar.Icon"],
+[q="BranchBar.NotificationsButton"][q="BranchBar.NoNew"]:not([q="BranchBar.Disabled"]):hover [q="BranchBar.Icon"],
+[q="BranchBar.NotificationsButton"][q="BranchBar.WasNew"]:not([q="BranchBar.Disabled"]):hover [q="BranchBar.Icon"] {
+  color: var(--q-text-primary);
+}
+
+[q="BranchBar.NotificationsButton"][q="BranchBar.NoNew"] [q="BranchBar.Icon"],
+[q="BranchBar.NotificationsButton"][q="BranchBar.WasNew"] [q="BranchBar.Icon"],
+[q="BranchBar.GamepadUIToggle"] {
+  color: var(--q-text-secondary);
+}
+
+[q="BranchBar.AnnouncementsButton"][q="BranchBar.Active"] {
+  background-color: var(--q-accent-fill);
+  color: var(--q-on-accent);
+}
+
+[q="BranchBar.AnnouncementsButton"][q="BranchBar.Active"]:hover {
+  background-color: var(--q-accent-fill-hover);
+  color: var(--q-on-accent);
+}
+
+[q="BranchBar.AnnouncementsButton"][q="BranchBar.Active"] [q="BranchBar.Icon"],
+[q="BranchBar.AnnouncementsButton"][q="BranchBar.Active"]:hover [q="BranchBar.Icon"] {
+  color: var(--q-on-accent);
+}
+
+/* Account pill with the wallet balance inside it. Steam tints the name by
+   online state, so those tints map to the Quartz status roles. */
+[q="BranchBar.AccountMenu"] {
+  background-color: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  color: var(--q-text-secondary);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="BranchBar.AccountMenu"]:hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="BranchBar.AccountMenu"].online {
+  color: var(--q-status-online);
+}
+
+[q="BranchBar.AccountMenu"].ingame {
+  color: var(--q-status-ingame);
+  background-color: var(--q-surface-card);
+}
+
+[q="BranchBar.AccountMenu"].ingame:hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="BranchBar.AccountMenu"] [q="BranchBar.WalletBalance"] {
+  color: var(--q-text-tertiary);
+}

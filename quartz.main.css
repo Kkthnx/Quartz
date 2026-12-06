@@ -51,6 +51,11 @@
   --q-download: #4CC2FF;
   --q-download-paused: #9E9E9E;
 
+  /* Windows paints the close button red with a white glyph in every theme,
+     so these stay the same across presets. */
+  --q-close-hover: #C42B1C;
+  --q-on-close: #FFFFFF;
+
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
 }
@@ -139,4 +144,226 @@ select {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Title bar. Steam's layout, drag regions and sizes stay as they are. Only
+   color, corners and the window button width change. */
+
+/* The bar holds both the title row and the nav row, so one sunken fill covers
+   the whole chrome. A bottom hairline replaces Steam's bevel shadows and
+   separates the chrome from the page without moving anything. */
+._3Z7VQ1IMk4E3HsHvrkLNgo {
+  background: var(--q-bg-sunken);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}
+
+/* Root menus (Steam, View, Friends, Games, Help). Steam stretches them to the
+   full bar, so a 28px height keeps the hover fill off the nav row below. The
+   bar centers them, so the labels stay where they were. */
+._2UyOBeiSdBayaFdRa39N2O {
+  height: 28px;
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._2UyOBeiSdBayaFdRa39N2O:hover:not(._2hcblpUHuN5CYOoq6eU2y0) {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+._2UyOBeiSdBayaFdRa39N2O._2hcblpUHuN5CYOoq6eU2y0 {
+  color: var(--q-text-disabled);
+}
+
+/* Window buttons. Windows 11 uses flat 46px cells, so the container grows to
+   fit three of them. The cells keep Steam's no-drag region, which is what
+   keeps them clickable inside the draggable title area. */
+._39oUCO1OuizVPwcnnv88no .qP17eBPXkfezFfexZ4hC3 {
+  flex-basis: 138px;
+}
+
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton {
+  width: 46px;
+  height: 32px;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 100ms ease-out;
+}
+
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton .SVGIcon_Button line,
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton .SVGIcon_Button rect,
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton .SVGIcon_Button polyline {
+  stroke: var(--q-text-secondary);
+}
+
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton:hover {
+  background: var(--q-surface-hover);
+}
+
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton:active {
+  background: var(--q-surface-pressed);
+}
+
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton:hover .SVGIcon_Button line,
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton:hover .SVGIcon_Button rect,
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton:hover .SVGIcon_Button polyline {
+  stroke: var(--q-text-primary);
+}
+
+/* Close keeps the Windows red in every preset, pressed included. */
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton.closeButton:hover,
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton.closeButton:active {
+  background: var(--q-close-hover);
+}
+
+.qP17eBPXkfezFfexZ4hC3 .windowControlButton.closeButton:hover .SVGIcon_Button line {
+  stroke: var(--q-on-close);
+}
+
+/* Title bar buttons (announcements, notifications, Big Picture). Neutral ones
+   sit on the card step. The active announcement is Steam's call to action,
+   so it takes the accent fill with a black label. */
+._3cykd-VfN_xBxf3Qxriccm ._2Szzh5sKyGgnLUR870zbDE {
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._5wILZhsLODVwGfcJ0hKmJ,
+.RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt,
+.RtSv39ZoBOySnb8XQ5hJf._9YK5IY219Pm_F53DAxyYp {
+  background-color: var(--q-surface-card);
+  color: var(--q-text-secondary);
+}
+
+._5wILZhsLODVwGfcJ0hKmJ:hover,
+.RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt:not(._1QQWjaXmb1eTHZpeIhQA_5):hover,
+.RtSv39ZoBOySnb8XQ5hJf._9YK5IY219Pm_F53DAxyYp:not(._1QQWjaXmb1eTHZpeIhQA_5):hover,
+._3LKQ3S_yqrebeNLF6aeiog:hover {
+  background-color: var(--q-surface-hover);
+  color: var(--q-text-primary);
+  border-radius: var(--q-radius-control);
+}
+
+._5wILZhsLODVwGfcJ0hKmJ:hover ._34bQcTHo5QKzuujoEyU1tm,
+.RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt:not(._1QQWjaXmb1eTHZpeIhQA_5):hover ._34bQcTHo5QKzuujoEyU1tm,
+.RtSv39ZoBOySnb8XQ5hJf._9YK5IY219Pm_F53DAxyYp:not(._1QQWjaXmb1eTHZpeIhQA_5):hover ._34bQcTHo5QKzuujoEyU1tm {
+  color: var(--q-text-primary);
+}
+
+.RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt ._34bQcTHo5QKzuujoEyU1tm,
+.RtSv39ZoBOySnb8XQ5hJf._9YK5IY219Pm_F53DAxyYp ._34bQcTHo5QKzuujoEyU1tm,
+._3LKQ3S_yqrebeNLF6aeiog {
+  color: var(--q-text-secondary);
+}
+
+._5wILZhsLODVwGfcJ0hKmJ._1oEwirQksXfZ-3RWWslbAR {
+  background-color: var(--q-accent-fill);
+  color: var(--q-on-accent);
+}
+
+._5wILZhsLODVwGfcJ0hKmJ._1oEwirQksXfZ-3RWWslbAR:hover {
+  background-color: var(--q-accent-fill-hover);
+  color: var(--q-on-accent);
+}
+
+._5wILZhsLODVwGfcJ0hKmJ._1oEwirQksXfZ-3RWWslbAR ._34bQcTHo5QKzuujoEyU1tm,
+._5wILZhsLODVwGfcJ0hKmJ._1oEwirQksXfZ-3RWWslbAR:hover ._34bQcTHo5QKzuujoEyU1tm {
+  color: var(--q-on-accent);
+}
+
+/* Account pill with the wallet balance inside it. Steam tints the name by
+   online state, so those tints map to the Quartz status roles. */
+._3yD46y5pd3zOGR7CzKs0mC {
+  background-color: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  color: var(--q-text-secondary);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC:hover {
+  background-color: var(--q-surface-hover);
+}
+
+._3yD46y5pd3zOGR7CzKs0mC.online {
+  color: var(--q-status-online);
+}
+
+._3yD46y5pd3zOGR7CzKs0mC.ingame {
+  color: var(--q-status-ingame);
+  background-color: var(--q-surface-card);
+}
+
+._3yD46y5pd3zOGR7CzKs0mC.ingame:hover {
+  background-color: var(--q-surface-hover);
+}
+
+._3yD46y5pd3zOGR7CzKs0mC ._2jphjrSifC6orDT4g_7Wd {
+  color: var(--q-text-tertiary);
+}
+
+/* Top nav. Back and forward arrows plus the Store, Library, Community,
+   profile and Console tabs. Positions stay Steam's, only the look changes. */
+
+/* Arrows. Steam pads them unevenly to line up with its uppercase labels.
+   Even padding gives a symmetric hover shape, and the first arrow's lost left
+   padding moves to a margin so both arrows keep their box size and place.
+   The bottom margin stands in for Steam's bottom padding, which lifts the
+   glyphs level with the labels. */
+._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8 {
+  color: var(--q-text-secondary);
+  padding: 3px 4px;
+  margin-bottom: 6px;
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8:first-child {
+  padding-left: 4px;
+  margin-left: 8px;
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8._1LYTHQzcI1u6tcxbbcc5V3:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8._2cO0HdvLEGAdhosLekWsmo {
+  color: var(--q-text-disabled);
+}
+
+/* Tabs. Sentence case at 14px semibold instead of Steam's 18px capitals. */
+._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD ._19axKcqYRuaJ8vdYKYmtTQ {
+  color: var(--q-text-secondary);
+  transition: color 100ms ease-out;
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD:hover:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ {
+  color: var(--q-text-primary);
+  transition: color 100ms ease-out;
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD._2cO0HdvLEGAdhosLekWsmo ._19axKcqYRuaJ8vdYKYmtTQ {
+  color: var(--q-text-disabled);
+}
+
+/* Selected comes last so hovering the active tab keeps the accent. */
+._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ {
+  color: var(--q-accent-text);
+  text-shadow: none;
+  font-weight: 600;
+}
+
+._2D64jIEK7wpUR_NlObDW76 ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ::after {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--q-accent-fill);
 }
