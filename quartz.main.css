@@ -649,3 +649,238 @@ select {
   background-color: var(--q-accent-fill);
   pointer-events: none;
 }
+
+/* Library home. The What's New row, the Add shelf row and the shelves below
+   it with their game capsules. Capsule art is left in Steam's own shape and
+   size, so only text, rules and the small controls around the art change. */
+
+/* Background. One flat base surface from the top strip to the last shelf,
+   in place of Steam's blue gradients. The home is the window's main content,
+   so it sits on the base step and the sunken title bar and game list frame
+   it, the way a Windows 11 app puts its page on Mica beside the nav pane. */
+.RGNMWtyj73_-WdhflrmuY ._2CmrnGY-Amtd83ScJkFvx2 {
+  background: var(--q-bg-sunken);
+}
+
+/* Steam's inset edges on the strip are blue grey. The library form carries
+   one more class, so the doubled scope matches its weight. */
+.RGNMWtyj73_-WdhflrmuY._3WJCt_OkjPA6npxOtguSt5 ._2CmrnGY-Amtd83ScJkFvx2 {
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}
+
+._2gSXCB6PbOlMxslr8hm6dm {
+  background: var(--q-bg-base);
+}
+
+._17uEBe5Ri8TMsnfELvs8-N,
+._3Sb2o_mQ30IDRh0C72QUUu {
+  background: none;
+}
+
+._3Sb2o_mQ30IDRh0C72QUUu {
+  padding-block-start: calc(8px * var(--q-density));
+}
+
+/* Section titles. What's New and each shelf name share one display style,
+   with counts and dates a text step lower. */
+._2o5c89vAnrXN8C60QTSMqO ._2hfibYuzyMOQ0sj2egsHh0 {
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--q-text-primary);
+}
+
+._1eFe5VbyACJE4RVGpOWKMC svg {
+  fill: var(--q-text-tertiary);
+  color: var(--q-text-tertiary);
+}
+
+._1eFe5VbyACJE4RVGpOWKMC:hover .SVGIcon_Settings path {
+  fill: var(--q-text-primary);
+}
+
+/* Page arrows on What's New and on each shelf. Steam fades them with
+   opacity, which stays. The fill only appears on hover so nothing moves. */
+.bsNegRKT1Hbv4tqHrOk9- :is(._14b-hQsLwSwYcELtknxCUX, ._3IIEUTw03Vm3Mk54jlnUaT),
+._29NTOneobxPjUfxHUk9N8Y :is(._3uMa3icVa3JTCGQKPeUikO, ._2kWWyBO7w_F76NB8sBw86c) {
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out, opacity 100ms ease-out;
+}
+
+.bsNegRKT1Hbv4tqHrOk9- :is(._14b-hQsLwSwYcELtknxCUX, ._3IIEUTw03Vm3Mk54jlnUaT):not(._16nHYucq6xgfe67DrVWLCI):hover,
+._29NTOneobxPjUfxHUk9N8Y :is(._3uMa3icVa3JTCGQKPeUikO, ._2kWWyBO7w_F76NB8sBw86c):not(._1MNhU5EYdeegJRmQ51prWb):hover {
+  background-color: var(--q-surface-hover);
+}
+
+/* What's New tiles. The date above, the title and the game chip below. */
+._2rlKqvybYupc-uk64cdQ8D {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--q-text-tertiary);
+}
+
+._1Gu1U2_kcg3AWLrXQgX5S6 .DVBcpUzJ0x6kaRMfug0OJ {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--q-text-secondary);
+}
+
+._3YO5BpDmZERh_G8kaWbaSJ:hover .DVBcpUzJ0x6kaRMfug0OJ {
+  color: var(--q-text-primary);
+}
+
+/* Steam darkens the art under a blue tint on hover to show the summary.
+   A neutral scrim keeps the summary readable without the brand blue. */
+._278jFDApipeB4kFsi44_F5:hover ._3Rb_j3lgHaVVIud4Gla7_m {
+  background-color: color-mix(in srgb, var(--q-bg-sunken) 80%, transparent);
+}
+
+._278jFDApipeB4kFsi44_F5:hover ._1vIlyxb5BAwKPUkOfO94qZ {
+  color: var(--q-accent-text);
+}
+
+._3_xMyCJAh_Dv99KgZ54P3j {
+  font-size: 12px;
+  font-weight: 400;
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+._3_xMyCJAh_Dv99KgZ54P3j:hover {
+  background-color: var(--q-surface-hover);
+}
+
+._3_xMyCJAh_Dv99KgZ54P3j ._28IqrZIgxpqkUQyhdaLDUN {
+  color: var(--q-text-secondary);
+}
+
+._3_xMyCJAh_Dv99KgZ54P3j:hover ._28IqrZIgxpqkUQyhdaLDUN {
+  color: var(--q-text-primary);
+}
+
+/* Add shelf. Steam shows it at half opacity and brightens the whole row on
+   hover. Here it reads as a text button at full opacity, with the fill on
+   hover and the disabled text color when another empty shelf is open. */
+._3SkuN_ykQuWGF94fclHdhJ {
+  color: var(--q-text-secondary);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+._3SkuN_ykQuWGF94fclHdhJ ._2aw5aUUo3lrK6wxJb4_ms5 {
+  color: var(--q-text-secondary);
+  opacity: 1;
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._3SkuN_ykQuWGF94fclHdhJ._3dQDoCmoAJqOiOK7oAJIKM ._2aw5aUUo3lrK6wxJb4_ms5 {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+._3SkuN_ykQuWGF94fclHdhJ ._2aw5aUUo3lrK6wxJb4_ms5._1MNhU5EYdeegJRmQ51prWb {
+  color: var(--q-text-disabled);
+  background-color: transparent;
+  opacity: 1;
+}
+
+._3SkuN_ykQuWGF94fclHdhJ svg :is(line, circle) {
+  stroke: currentColor;
+}
+
+/* Shelf headers. The shelf name is the section title, the count and the
+   sort label sit a text step below it. */
+._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown {
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--q-text-primary);
+}
+
+._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown:hover {
+  color: var(--q-text-primary);
+}
+
+._1YdRdM9TZ_3Xolwv9aVEv- ._2qm05e8tWSAb-_fAHytQCP {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--q-text-tertiary);
+}
+
+/* Steam gives the dropdown no outline on focus. The ring comes back on the
+   button that actually takes keyboard focus. */
+:is(._1YdRdM9TZ_3Xolwv9aVEv-, ._1tBzypb5E2AwNuBuVns9Hl) .DialogDropDown:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+._1tBzypb5E2AwNuBuVns9Hl ._1ljKTq3H58WbDZGNPfM0TY {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-tertiary);
+}
+
+/* Sort picker, drawn as a small Windows combo box. The edge is an inset
+   shadow so the box keeps Steam's size. */
+._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--q-text-secondary);
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+._1tBzypb5E2AwNuBuVns9Hl :is(.DialogDropDown_CurrentDisplay, .DialogDropDown_Arrow) {
+  background-color: transparent;
+}
+
+/* The rule after each shelf name. Steam grows it on hover, which stays,
+   since the header row is taller than the grown rule. */
+._23SnllqT_AqZ1C_QHcNQ4Z ._1PhK8scyztOxjJwWUpkiLJ {
+  background-color: var(--q-stroke-subtle);
+}
+
+/* Empty shelf hint. */
+.mzPGHdgk9pc3JvhdUg0cl ._2j0P6ED4qgKoZ623as9P_e {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--q-text-secondary);
+}
+
+/* Recent games. The date above each capsule. */
+._1esfEVxhqNfh8fzr_kEGKa ._1ANYFgwMyPpwJjIndAdGSr {
+  font-weight: 400;
+  color: var(--q-text-tertiary);
+}
+
+/* Capsules keep Steam's art, shape, shadow and hover tilt. Keyboard focus
+   gets the shared ring, which Steam only draws in its Big Picture mode. */
+._2Z9gJ6Pd7eZn-kfODcXJuR .WYgDg9NyCcMIVuMyZ_NBC:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+/* The What's New row clips above its tiles and each tile clips its game
+   chip, so these rings sit just inside the edge instead of outside it. */
+._17uEBe5Ri8TMsnfELvs8-N ._3YO5BpDmZERh_G8kaWbaSJ:focus-visible,
+._3YO5BpDmZERh_G8kaWbaSJ ._3_xMyCJAh_Dv99KgZ54P3j:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: -2px;
+}

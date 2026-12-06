@@ -1,0 +1,234 @@
+/* Library home. The What's New row, the Add shelf row and the shelves below
+   it with their game capsules. Capsule art is left in Steam's own shape and
+   size, so only text, rules and the small controls around the art change. */
+
+/* Background. One flat base surface from the top strip to the last shelf,
+   in place of Steam's blue gradients. The home is the window's main content,
+   so it sits on the base step and the sunken title bar and game list frame
+   it, the way a Windows 11 app puts its page on Mica beside the nav pane. */
+[q="LocalContentContainer"] [q="URLBarReplacement"] {
+  background: var(--q-bg-sunken);
+}
+
+/* Steam's inset edges on the strip are blue grey. The library form carries
+   one more class, so the doubled scope matches its weight. */
+[q="LocalContentContainer"][q="LocalContentContainer.Library"] [q="URLBarReplacement"] {
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}
+
+[q="LibraryHome.Container"] {
+  background: var(--q-bg-base);
+}
+
+[q="UpdatesContainer"],
+[q="LibraryHome"] {
+  background: none;
+}
+
+[q="LibraryHome"] {
+  padding-block-start: calc(8px * var(--q-density));
+}
+
+/* Section titles. What's New and each shelf name share one display style,
+   with counts and dates a text step lower. */
+[q="HeaderPageControls"] [q="HeaderPageControls.Name"] {
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--q-text-primary);
+}
+
+[q="NewUpdates.SettingsButton"] svg {
+  fill: var(--q-text-tertiary);
+  color: var(--q-text-tertiary);
+}
+
+[q="NewUpdates.SettingsButton"]:hover .SVGIcon_Settings path {
+  fill: var(--q-text-primary);
+}
+
+/* Page arrows on What's New and on each shelf. Steam fades them with
+   opacity, which stays. The fill only appears on hover so nothing moves. */
+[q="PageClickContainer"] :is([q="HeaderPageControls.PageLeft"], [q="HeaderPageControls.PageRight"]),
+[q="PageButtons"] :is([q="ShowcaseHeader.PageLeft"], [q="ShowcaseHeader.PageRight"]) {
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out, opacity 100ms ease-out;
+}
+
+[q="PageClickContainer"] :is([q="HeaderPageControls.PageLeft"], [q="HeaderPageControls.PageRight"]):not([q="HeaderPageControls.Disabled"]):hover,
+[q="PageButtons"] :is([q="ShowcaseHeader.PageLeft"], [q="ShowcaseHeader.PageRight"]):not([q="ShowcaseHeader.Disabled"]):hover {
+  background-color: var(--q-surface-hover);
+}
+
+/* What's New tiles. The date above, the title and the game chip below. */
+[q="NewUpdates.EventTime"] {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--q-text-tertiary);
+}
+
+[q="NewUpdates.Event_Title"] [q="PartnerEventRowCapsule_TextTitle"] {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--q-text-secondary);
+}
+
+[q="PartnerEventRowCapsule"]:hover [q="PartnerEventRowCapsule_TextTitle"] {
+  color: var(--q-text-primary);
+}
+
+/* Steam darkens the art under a blue tint on hover to show the summary.
+   A neutral scrim keeps the summary readable without the brand blue. */
+[q="PartnerEventRowCapsule.HoversEnabled"]:hover [q="EventSummaryContainer"] {
+  background-color: color-mix(in srgb, var(--q-bg-sunken) 80%, transparent);
+}
+
+[q="PartnerEventRowCapsule.HoversEnabled"]:hover [q="EventSummaryType"] {
+  color: var(--q-accent-text);
+}
+
+[q="NewUpdates.GameIconAndName"] {
+  font-size: 12px;
+  font-weight: 400;
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  transition: background-color 100ms ease-out;
+}
+
+[q="NewUpdates.GameIconAndName"]:hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="NewUpdates.GameIconAndName"] [q="NewUpdates.GameName"] {
+  color: var(--q-text-secondary);
+}
+
+[q="NewUpdates.GameIconAndName"]:hover [q="NewUpdates.GameName"] {
+  color: var(--q-text-primary);
+}
+
+/* Add shelf. Steam shows it at half opacity and brightens the whole row on
+   hover. Here it reads as a text button at full opacity, with the fill on
+   hover and the disabled text color when another empty shelf is open. */
+[q="AddShowcaseRow"] {
+  color: var(--q-text-secondary);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+[q="AddShowcaseRow"] [q="AddShowcase"] {
+  color: var(--q-text-secondary);
+  opacity: 1;
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="AddShowcaseRow"][q="ButtonHovered"] [q="AddShowcase"] {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+}
+
+[q="AddShowcaseRow"] [q="AddShowcase"][q="ShowcaseHeader.Disabled"] {
+  color: var(--q-text-disabled);
+  background-color: transparent;
+  opacity: 1;
+}
+
+[q="AddShowcaseRow"] svg :is(line, circle) {
+  stroke: currentColor;
+}
+
+/* Shelf headers. The shelf name is the section title, the count and the
+   sort label sit a text step below it. */
+[q="CollectionDropDown"] .DialogDropDown {
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--q-text-primary);
+}
+
+[q="CollectionDropDown"] .DialogDropDown:hover {
+  color: var(--q-text-primary);
+}
+
+[q="CollectionDropDown"] [q="CountDisplay"] {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--q-text-tertiary);
+}
+
+/* Steam gives the dropdown no outline on focus. The ring comes back on the
+   button that actually takes keyboard focus. */
+:is([q="CollectionDropDown"], [q="SortingDropDownLabel.SortingDropDown"]) .DialogDropDown:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+[q="SortingDropDownLabel.SortingDropDown"] [q="SortingDropDownLabel"] {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-tertiary);
+}
+
+/* Sort picker, drawn as a small Windows combo box. The edge is an inset
+   shadow so the box keeps Steam's size. */
+[q="SortingDropDownLabel.SortingDropDown"] .DialogDropDown {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--q-text-secondary);
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="SortingDropDownLabel.SortingDropDown"] .DialogDropDown:hover {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+[q="SortingDropDownLabel.SortingDropDown"] :is(.DialogDropDown_CurrentDisplay, .DialogDropDown_Arrow) {
+  background-color: transparent;
+}
+
+/* The rule after each shelf name. Steam grows it on hover, which stays,
+   since the header row is taller than the grown rule. */
+[q="ShowcaseHeader"] [q="ShowcaseHeader.Rule"] {
+  background-color: var(--q-stroke-subtle);
+}
+
+/* Empty shelf hint. */
+[q="EmptyMessage"] [q="ShowcaseHeader.Message"] {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--q-text-secondary);
+}
+
+/* Recent games. The date above each capsule. */
+[q="RecentGame"] [q="RecentGames.AddedDate"] {
+  font-weight: 400;
+  color: var(--q-text-tertiary);
+}
+
+/* Capsules keep Steam's art, shape, shadow and hover tilt. Keyboard focus
+   gets the shared ring, which Steam only draws in its Big Picture mode. */
+[q="Sortable"] [q="LibraryItemBox"]:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+/* The What's New row clips above its tiles and each tile clips its game
+   chip, so these rings sit just inside the edge instead of outside it. */
+[q="UpdatesContainer"] [q="PartnerEventRowCapsule"]:focus-visible,
+[q="PartnerEventRowCapsule"] [q="NewUpdates.GameIconAndName"]:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: -2px;
+}

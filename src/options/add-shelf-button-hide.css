@@ -1,1 +1,6 @@
-/* Filled by a later task. */
+/* Hides the Add shelf row on the library home. The row is its own flex line,
+   so the first shelf moves up with no gap. Option CSS loads before the main
+   CSS, so the doubled root keeps this ahead of the surface. */
+:root:root [q="AddShowcaseRow"] {
+  display: none;
+}
