@@ -94,11 +94,11 @@
   --q-btn-edge: none;
 }
 
-.ModalDialogPopup .DialogButton.Primary:hover {
+.ModalDialogPopup .DialogButton.Primary:not(:disabled, .Disabled):hover {
   --q-btn-bg: var(--q-accent-fill-hover);
 }
 
-.ModalDialogPopup .DialogButton.Primary:active {
+.ModalDialogPopup .DialogButton.Primary:not(:disabled, .Disabled):active {
   --q-btn-bg: var(--q-accent-fill-pressed);
 }
 
