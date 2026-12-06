@@ -1,0 +1,21 @@
+:root {
+  /* @name Play button */
+  /* @description Fill color of the Play and Install button. */
+  --q-play-fill: #6CCB5F;
+
+  /* @name Status online */
+  /* @description Color of the online dot next to a friend. */
+  --q-status-online: #5DB9F5;
+
+  /* @name Status in game */
+  /* @description Color of the in-game dot next to a friend. */
+  --q-status-ingame: #9BD45A;
+
+  /* @name Status away */
+  /* @description Color of the away dot next to a friend. */
+  --q-status-away: #7E9BB0;
+
+  /* @name Status offline */
+  /* @description Color of the offline dot next to a friend. */
+  --q-status-offline: #9C9C9C;
+}

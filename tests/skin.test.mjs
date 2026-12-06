@@ -1,0 +1,80 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const skin = JSON.parse(readFileSync(join(root, "skin.json"), "utf8"));
+
+// The windows Quartz is allowed to style. A condition must target the same set
+// as the patches, or an option would apply in some windows and not others.
+const ALLOWED = ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"];
+const asList = (v) => (Array.isArray(v) ? v : [v]);
+
+test("identity fields", () => {
+  assert.equal(skin.name, "Quartz");
+  assert.equal(skin.author, "Kkthnx");
+  assert.equal(skin.version, "0.1.0");
+  assert.deepEqual(skin.github, { owner: "Kkthnx", repo_name: "Quartz" });
+  assert.equal(skin.RootColors, "colors.css");
+});
+
+test("no scripts and no default patches", () => {
+  assert.equal(skin.UseDefaultPatches, undefined);
+  for (const patch of skin.Patches ?? []) assert.equal(patch.TargetJs, undefined);
+  for (const cond of Object.values(skin.Conditions ?? {})) {
+    for (const value of Object.values(cond.values)) {
+      assert.equal(value.TargetJs, undefined);
+    }
+  }
+});
+
+test("patch regexes stay in the allowed set", () => {
+  assert.ok(skin.Patches.length > 0);
+  for (const patch of skin.Patches) {
+    assert.ok(ALLOWED.includes(patch.MatchRegexString), patch.MatchRegexString);
+  }
+});
+
+test("every referenced css file exists after the build", () => {
+  for (const patch of skin.Patches) {
+    for (const file of asList(patch.TargetCss)) {
+      assert.ok(existsSync(join(root, file)), `missing ${file}`);
+    }
+  }
+  for (const cond of Object.values(skin.Conditions)) {
+    for (const value of Object.values(cond.values)) {
+      if (!value.TargetCss) continue;
+      assert.ok(existsSync(join(root, value.TargetCss.src)), `missing ${value.TargetCss.src}`);
+    }
+  }
+});
+
+test("conditions have valid defaults and the allowed affects list", () => {
+  for (const [name, cond] of Object.entries(skin.Conditions)) {
+    assert.ok(Object.hasOwn(cond.values, cond.default), `${name} default`);
+    for (const value of Object.values(cond.values)) {
+      if (value.TargetCss) assert.deepEqual(value.TargetCss.affects, ALLOWED, name);
+    }
+  }
+});
+
+test("colors.css has one :root block and every variable is named", () => {
+  const css = readFileSync(join(root, skin.RootColors), "utf8");
+  assert.equal(css.match(/:root\s*\{/g)?.length, 1);
+  const body = css.slice(css.indexOf("{") + 1, css.lastIndexOf("}"));
+  const lines = body.split("\n");
+  let vars = 0;
+  lines.forEach((line, i) => {
+    if (!/^\s*--q-[\w-]+\s*:/.test(line)) return;
+    vars += 1;
+    const above = lines.slice(0, i).reverse().find((l) => l.trim() !== "");
+    const block = lines.slice(0, i).join("\n");
+    const lastNameAt = block.lastIndexOf("/* @name");
+    const lastVarAt = Math.max(block.lastIndexOf(";"), -1);
+    assert.ok(above && lastNameAt > lastVarAt, `no @name above ${line.trim()}`);
+    assert.match(line, /#[0-9A-Fa-f]{6}\s*;/);
+  });
+  assert.ok(vars >= 5);
+});

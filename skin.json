@@ -1,0 +1,81 @@
+{
+  "name": "Quartz",
+  "description": "A clean Windows 11 look for the Steam desktop client.",
+  "author": "Kkthnx",
+  "version": "0.1.0",
+  "github": { "owner": "Kkthnx", "repo_name": "Quartz" },
+  "RootColors": "colors.css",
+  "Patches": [
+    { "MatchRegexString": "^Steam$", "TargetCss": "quartz.main.css" },
+    { "MatchRegexString": "Menu$", "TargetCss": "quartz.menu.css" },
+    { "MatchRegexString": "Supernav$", "TargetCss": "quartz.menu.css" },
+    { "MatchRegexString": ".ModalDialogPopup", "TargetCss": "quartz.popup.css" },
+    { "MatchRegexString": ".FullModalOverlay", "TargetCss": "quartz.popup.css" }
+  ],
+  "Conditions": {
+    "Base": {
+      "tab": "Look",
+      "default": "Graphite",
+      "description": "Choose the color set for backgrounds and text.",
+      "values": {
+        "Graphite": {},
+        "Slate": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/base-slate.css" } },
+        "OLED": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/base-oled.css" } }
+      }
+    },
+    "Font": {
+      "tab": "Look",
+      "default": "Segoe UI Variable",
+      "description": "Choose the typeface used across Steam.",
+      "values": {
+        "Segoe UI Variable": {},
+        "Steam default": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/font-steam-default.css" } }
+      }
+    },
+    "Density": {
+      "tab": "Look",
+      "default": "Comfortable",
+      "description": "Compact tightens row and control spacing.",
+      "values": {
+        "Comfortable": {},
+        "Compact": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/density-compact.css" } }
+      }
+    },
+    "Game page header": {
+      "tab": "Library",
+      "default": "Full",
+      "description": "Short makes the header art on a game page less tall.",
+      "values": {
+        "Full": {},
+        "Short": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/game-page-header-short.css" } }
+      }
+    },
+    "What's New shelf": {
+      "tab": "Library",
+      "default": "Show",
+      "description": "Hide the What's New shelf on the library home.",
+      "values": {
+        "Show": {},
+        "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/whats-new-shelf-hide.css" } }
+      }
+    },
+    "Add Shelf button": {
+      "tab": "Library",
+      "default": "Show",
+      "description": "Hide the Add Shelf button on the library home.",
+      "values": {
+        "Show": {},
+        "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/add-shelf-button-hide.css" } }
+      }
+    },
+    "Wallet balance": {
+      "tab": "Window",
+      "default": "Show",
+      "description": "Hide the wallet balance in the title bar.",
+      "values": {
+        "Show": {},
+        "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/wallet-balance-hide.css" } }
+      }
+    }
+  }
+}
