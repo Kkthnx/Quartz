@@ -36,7 +36,7 @@
 /* Values on the right of a row, such as a version or a count, and links such
    as a theme's author. Steam sets the values in a grey blue and the links in
    its own light blue. */
-.MillenniumSettings .FieldChildrenInner {
+.MillenniumSettings [q="FieldChildrenInner"] {
   color: var(--q-text-secondary);
 }
 

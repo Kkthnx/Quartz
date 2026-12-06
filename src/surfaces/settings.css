@@ -81,10 +81,18 @@
   background: none;
 }
 
-/* Page title, 20px on 28px. The doubled class outweighs Steam's paged
-   dialog title rule. */
+/* Page title, 20px on 28px in the display stack. The repeated class
+   outweighs Steam's paged dialog title rule, and the type is set here as well
+   as in dialogs.css because the main window does not load that file. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .DialogHeader.DialogHeader.DialogHeader.DialogHeader {
   margin-block: 8px 16px;
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--q-text-primary);
 }
 
 /* Section headings, 14px at weight 600. */
