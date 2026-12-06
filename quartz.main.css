@@ -56,6 +56,10 @@
   --q-close-hover: #C42B1C;
   --q-on-close: #FFFFFF;
 
+  /* The one shadow, for menus, dialogs and toasts. Layers are otherwise told
+     apart by solid steps and a 1px stroke. */
+  --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
+
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
 }
@@ -1584,4 +1588,199 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
    rounded clip cuts it, so the ring moves inside the row. */
 ._1ugNiylO2vKXhirsGocAxa ._21P7c4MWmsU2QSZeL-uyZo:focus:focus-visible {
   outline-offset: -2px;
+}
+
+/* Menus. The root menus (Steam, View, Friends, Games, Help), the supernav
+   dropdowns, the tray and friend menus and the library right-click menu all
+   share one popup markup. The first four open in their own windows, so the
+   window itself is the menu. The library menu opens inside the main window,
+   so this file loads in both entries.
+
+   Steam's menus take focus on the popup itself and never move it between
+   items. Arrow keys do not step through items, so there is no per-item focus
+   to show. Hover and the open-submenu class carry the highlight. */
+
+/* Window mode. The menu windows are sized to the popup, so nothing around it
+   may paint. Steam adds no shadow here and the window edge would cut one off. */
+._14wqdluDeDnnEcg3OSLEmd,
+._14wqdluDeDnnEcg3OSLEmd body {
+  background: transparent;
+}
+
+/* Surface. Steam paints a radial gradient on the popup and a flat blue on the
+   inner list, so the background shorthand clears the gradient. The stroke is
+   an inset outline so it adds no size to a window that Steam measured. The
+   popup is tabindex 0 and holds focus, so the base ring would box the whole
+   menu. The focus-visible rule keeps the stroke instead. */
+.PP7LM0Ow1K5qkR8WElLpt._2yAm5LY_eu-Vg_52l0HFlM {
+  background: var(--q-surface-raised);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: var(--q-shadow-overlay);
+  outline: 1px solid var(--q-stroke-control);
+  outline-offset: -1px;
+  color: var(--q-text-primary);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  transition: opacity 100ms ease-out;
+}
+
+.PP7LM0Ow1K5qkR8WElLpt._2yAm5LY_eu-Vg_52l0HFlM:focus-visible {
+  outline: 1px solid var(--q-stroke-control);
+  outline-offset: -1px;
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._2EstNjFIIZm_WUSKm5Wt7n {
+  background: none;
+  padding: 4px;
+}
+
+/* The root and supernav lists reuse the inner element as a list with
+   padding: 0 !important. Only an important rule can give the items room
+   from the edge, so these two keep their inset the same way. */
+.PP7LM0Ow1K5qkR8WElLpt ._3pofGqV0buiKAfMPEs3_82,
+.PP7LM0Ow1K5qkR8WElLpt .Eq8Px4ixn5sAFSR6_9wWQ {
+  padding: 4px !important;
+}
+
+/* Items. Steam sets padding and size on three different classes by window,
+   and a border above an item that follows a separator. */
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI {
+  box-sizing: border-box;
+  margin: 0;
+  padding: calc(6px * var(--q-density)) 12px;
+  border: 0;
+  border-radius: var(--q-radius-control);
+  background: none;
+  color: var(--q-text-primary);
+  --color-text-secondary: var(--q-text-secondary);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  line-height: 20px;
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+.WUOrULWKkGLl3ZUQdDXg8 + ._1n7Wloe5jZ6fSuvV18NNWI {
+  border-top: 0;
+}
+
+/* The open submenu parent carries the active class. */
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI:hover,
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK {
+  background: var(--q-surface-hover);
+  color: var(--q-text-primary);
+  --color-text-secondary: var(--q-text-secondary);
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI:active {
+  background: var(--q-surface-pressed);
+}
+
+/* Disabled items keep no hover fill. The root menus mark them with the
+   hashed class and the other menus with a plain disabled class. */
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.disabled,
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.d8GPmAyQdRQwoHiPbc8Js,
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.disabled:hover,
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.d8GPmAyQdRQwoHiPbc8Js:hover {
+  background: none;
+  color: var(--q-text-disabled);
+  cursor: default;
+}
+
+/* Checked items. Steam colors the text blue and shows a 4px bar that its own
+   selector never reveals, so the accent text carries the state. */
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked {
+  color: var(--q-accent-text);
+}
+
+/* Section headers are labels, not targets. */
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI._2Bb4JC5n6anf32WgmTfeMP,
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI._2Bb4JC5n6anf32WgmTfeMP:hover {
+  background: none;
+  color: var(--q-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: none;
+}
+
+/* Submenu arrow. Steam sets the fill on the svg at three classes. */
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI._2RlEO6dx1vo3OB7EFJnzDi svg {
+  fill: var(--q-text-secondary);
+}
+
+/* Separators. Steam draws them as a border on the next item, a hairline hr
+   or a bare div, and the restart plugin adds one with inline styles. They
+   all become one 1px line. The stroke step is the control one because the
+   subtle step is within one level of the menu surface and would not show. */
+.PP7LM0Ow1K5qkR8WElLpt .WUOrULWKkGLl3ZUQdDXg8,
+.PP7LM0Ow1K5qkR8WElLpt .IjIBR_wDDi2N77Oz4KAT4,
+.PP7LM0Ow1K5qkR8WElLpt ._21GPYlKBCLsHQpTsHw_RL_ {
+  box-sizing: border-box;
+  width: auto;
+  height: 1px;
+  margin: 4px 0;
+  padding: 0;
+  border: 0;
+  background: var(--q-stroke-control);
+}
+
+/* The restart plugin's separator carries an inline height, margin and
+   background, which only an important rule can replace. */
+.PP7LM0Ow1K5qkR8WElLpt [data-restart-steam-root-item="separator"] {
+  height: 1px !important;
+  margin: 4px 0 !important;
+  background: var(--q-stroke-control) !important;
+}
+
+/* Submenus that open inside a list instead of as their own popup. */
+.Baq37ml_4RsqEDikF0aIo ._2fZ_eG4hoUgJoNBzVAW8wq {
+  background: var(--q-surface-raised);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: var(--q-shadow-overlay);
+  outline: 1px solid var(--q-stroke-control);
+  outline-offset: -1px;
+}
+
+/* The library menu's first row is the game's primary action. Play uses the
+   play fill and the actions that start a download use the accent. Pause,
+   Stop and Cancel read as ordinary rows. Steam gives every one of them a
+   gradient and capital letters. */
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl {
+  background: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:hover {
+  background: var(--q-surface-hover);
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:active {
+  background: var(--q-surface-pressed);
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Download, .Update, .PreLoad, .Resume, .Install, .PurchaseApp, .BorrowApp) {
+  background: var(--q-accent-fill);
+  color: var(--q-on-accent);
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Download, .Update, .PreLoad, .Resume, .Install, .PurchaseApp, .BorrowApp):hover {
+  background: var(--q-accent-fill-hover);
+  color: var(--q-on-accent);
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Download, .Update, .PreLoad, .Resume, .Install, .PurchaseApp, .BorrowApp):active {
+  background: var(--q-accent-fill-pressed);
+  color: var(--q-on-accent);
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Play, .Launch, .Stream, .Connect, .PlayMusic) {
+  background: var(--q-play-fill);
+  color: var(--q-on-play);
+}
+
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Play, .Launch, .Stream, .Connect, .PlayMusic):hover,
+.PP7LM0Ow1K5qkR8WElLpt ._1n7Wloe5jZ6fSuvV18NNWI.Z5iAXBkRFGnwpXsO8ANTl:is(.Play, .Launch, .Stream, .Connect, .PlayMusic):active {
+  background: var(--q-play-fill-hover);
+  color: var(--q-on-play);
 }

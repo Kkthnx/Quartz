@@ -56,6 +56,10 @@
   --q-close-hover: #C42B1C;
   --q-on-close: #FFFFFF;
 
+  /* The one shadow, for menus, dialogs and toasts. Layers are otherwise told
+     apart by solid steps and a 1px stroke. */
+  --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
+
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
 }
