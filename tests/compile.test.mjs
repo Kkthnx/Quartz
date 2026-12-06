@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractClassMaps } from "../tools/lib/classmap.mjs";
-import { compile } from "../tools/lib/compile.mjs";
+import { compile, encodeIcon } from "../tools/lib/compile.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { maps } = extractClassMaps(join(here, "fixtures", "steamui"));
@@ -143,6 +143,17 @@ test("rejects unsafe svg", () => {
     '<svg xmlns="http://www.w3.org/2000/svg"><style>path{}</style></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg"><use href="http://x.test/a.svg#b"/></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg" onload="x()"><path d="M0 0h1v1z"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" ONLOAD="x()"/>',
+    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="http://x.test/a.svg#b"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:s="http://www.w3.org/2000/svg"><s:script>x()</s:script></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><path fill="url(http://x.test/g.svg#a)" d="M0 0h1v1z"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><path style="fill:url(http://x.test/g.svg#a)" d="M0 0h1v1z"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><use href="#a"><set attributeName="href" to="http://x.test/a.svg#b"/></use></svg>',
+    '<!DOCTYPE svg [<!ENTITY e "&#60;script>x()&#60;/script>">]><svg xmlns="http://www.w3.org/2000/svg">&e;</svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><?xml-stylesheet href="http://x.test/a.css"?></svg>',
+    `<svg xmlns="http://www.w3.org/2000/svg"><path id="it's" d="M0 0h1v1z"/></svg>`,
+    String.raw`<svg xmlns="http://www.w3.org/2000/svg"><path id="a\b" d="M0 0h1v1z"/></svg>`,
+    '<svg xmlns="http://example.test/ns"/>',
   ];
   for (const svg of bad) {
     const dir = project({ "icons/a.svg": svg, "entries/e.css": '.x { background-image: svg("a"); }\n' });
@@ -162,4 +173,38 @@ test("fails a raw url() in the output", () => {
   const dir = project({ "entries/e.css": ".x { background: url(a.png); }\n" });
   const r = compile(join(dir, "entries", "e.css"), maps);
   assert.ok(r.errors.some((e) => e.includes("url() other than an inlined icon")));
+});
+
+test("each shipped icon passes the icon checks", () => {
+  for (const name of ["store", "library", "community", "profile", "console"]) {
+    const r = encodeIcon(join(here, "..", "src", "icons", `${name}.svg`));
+    assert.equal(r.error, undefined, name);
+    assert.ok(r.bytes <= 2048, name);
+  }
+});
+
+test("fails an svg() written with single quotes or no quotes", () => {
+  for (const ref of ["svg('a')", "svg(a)"]) {
+    const dir = project({ "icons/a.svg": RED, "entries/e.css": `.x { background-image: ${ref}; }\n` });
+    const r = compile(join(dir, "entries", "e.css"), maps);
+    assert.ok(r.errors.some((e) => e.includes('write it as svg("name")')), ref);
+  }
+});
+
+test("drops the xml declaration and comments and encodes percent signs", () => {
+  const svg = [
+    '<?xml version="1.0"?>',
+    "<!-- note -->",
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">',
+    '  <path opacity="50%" d="M0 0h16v16H0z"/>',
+    "</svg>",
+    "",
+  ].join("\n");
+  const dir = project({ "icons/a.svg": svg, "entries/e.css": '.x { background-image: svg("a"); }\n' });
+  const r = compile(join(dir, "entries", "e.css"), maps);
+  assert.deepEqual(r.errors, []);
+  const payload = /url\("data:image\/svg\+xml,([^"]*)"\)/.exec(r.css)[1];
+  assert.ok(payload.startsWith("%3Csvg "));
+  assert.ok(payload.includes("50%25"));
+  assert.ok(!payload.includes("note") && !payload.includes("?xml"));
 });

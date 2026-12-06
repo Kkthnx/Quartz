@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { extractClassMaps } from "./lib/classmap.mjs";
 import { compile, encodeIcon } from "./lib/compile.mjs";
 import { checkDrift } from "./lib/drift.mjs";
+import { lintTree } from "./lib/lint.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MAIN_LIMIT = 102400;
@@ -33,6 +34,13 @@ if (existsSync(optDir)) {
 }
 
 let failed = false;
+
+// The output guard cannot tell a hand-written data url from an inlined icon,
+// so the source rules run here too and not only in the tests.
+for (const e of lintTree(join(root, "src"))) {
+  failed = true;
+  console.error(`src/${e}`);
+}
 
 // Plain .Class selectors skip the class map, so check them against the client.
 for (const e of checkDrift(join(root, "src"), steamui)) {
