@@ -1813,7 +1813,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 }
 
 .MSCfUF8cD2uIicYPlotLj ._1vMU1vG5ZtLihr3mfXUymR.HifZB5TP6WNuubp1dzyxS > div {
-  background-color: var(--q-success);
+  background-color: var(--q-text-secondary);
 }
 
 ._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR._2XedpgsgZ3gMAUuPRtnfld > div {
@@ -1920,10 +1920,14 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   }
 
   ._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR > div,
-  .MSCfUF8cD2uIicYPlotLj ._1vMU1vG5ZtLihr3mfXUymR._2mLZnQr2HzWQ1K8D8xouc- > div,
-  .MSCfUF8cD2uIicYPlotLj ._1vMU1vG5ZtLihr3mfXUymR.HifZB5TP6WNuubp1dzyxS > div {
+  .MSCfUF8cD2uIicYPlotLj ._1vMU1vG5ZtLihr3mfXUymR._2mLZnQr2HzWQ1K8D8xouc- > div {
     forced-color-adjust: none;
     background-color: Highlight;
+  }
+
+  .MSCfUF8cD2uIicYPlotLj ._1vMU1vG5ZtLihr3mfXUymR.HifZB5TP6WNuubp1dzyxS > div {
+    forced-color-adjust: none;
+    background-color: LinkText;
   }
 
   ._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR._2XedpgsgZ3gMAUuPRtnfld > div {
