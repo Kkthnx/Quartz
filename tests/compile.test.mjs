@@ -64,3 +64,28 @@ test("counts !important", () => {
   });
   assert.equal(compile(join(dir, "entry.css"), maps).importantCount, 2);
 });
+
+test("fails when a [q= selector survives in any quoting form", () => {
+  for (const sel of ["[q='AppDetailsRoot']", "[q=AppDetailsRoot]", '[q="Gone', "[ q = 'X' ]"]) {
+    const dir = project({ "entry.css": `${sel} { color: red }\n` });
+    const r = compile(join(dir, "entry.css"), maps);
+    assert.ok(r.errors.some((e) => e.includes("[q=")), sel);
+  }
+});
+
+test("fails when an @import survives, single quoted or inline", () => {
+  for (const imp of ["@import 'p.css';", '@import url("p.css");', '@import "p.css"; a {}']) {
+    const dir = project({ "entry.css": `${imp}\n`, "p.css": "b {}\n" });
+    const r = compile(join(dir, "entry.css"), maps);
+    assert.ok(r.errors.some((e) => e.includes("@import")), imp);
+  }
+});
+
+test("ignores [q= and @import written inside comments, and !important in comments", () => {
+  const dir = project({
+    "entry.css": "/* [q='x'] @import 'y'; !important */\na { color: red !important }\n",
+  });
+  const r = compile(join(dir, "entry.css"), maps);
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.importantCount, 1);
+});

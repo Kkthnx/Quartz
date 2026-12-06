@@ -3,6 +3,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractClassMaps } from "./lib/classmap.mjs";
 import { compile } from "./lib/compile.mjs";
+import { checkDrift } from "./lib/drift.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MAIN_LIMIT = 102400;
@@ -32,6 +33,16 @@ if (existsSync(optDir)) {
 }
 
 let failed = false;
+
+// Plain .Class selectors skip the class map, so check them against the client.
+for (const e of checkDrift(join(root, "src"), steamui)) {
+  failed = true;
+  console.error(e);
+}
+
+// Compile everything first so a failure in one entry never leaves a half
+// updated set of outputs on disk.
+const built = [];
 for (const job of jobs) {
   const r = compile(job.src, maps);
   if (r.errors.length) {
@@ -41,12 +52,19 @@ for (const job of jobs) {
   }
   const text = header + r.css.replace(/\s*$/, "\n");
   const bytes = Buffer.byteLength(text);
-  mkdirSync(dirname(job.out), { recursive: true });
-  writeFileSync(job.out, text);
-  console.log(`${job.name}  ${bytes} bytes  ${r.importantCount} !important`);
+  built.push({ job, text, bytes, important: r.importantCount });
   if (job.name === "quartz.main.css" && bytes > MAIN_LIMIT) {
     console.error(`quartz.main.css is ${bytes} bytes, over the ${MAIN_LIMIT} byte limit`);
     failed = true;
   }
 }
-process.exit(failed ? 1 : 0);
+
+if (failed) {
+  console.error("build failed, no files written");
+  process.exit(1);
+}
+for (const { job, text, bytes, important } of built) {
+  mkdirSync(dirname(job.out), { recursive: true });
+  writeFileSync(job.out, text);
+  console.log(`${job.name}  ${bytes} bytes  ${important} !important`);
+}

@@ -55,6 +55,20 @@ export function compile(entryPath, maps) {
 
   visit(resolve(entryPath), []);
   const css = parts.join("\n");
-  const importantCount = (css.match(/!important/g) ?? []).length;
+  // A leftover ref or import in any quoting form means the compiler did not
+  // understand it, so it must not ship as dead CSS. Comments are ignored.
+  const live = css.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
+  const entry = shown(resolve(entryPath));
+  // Refs already reported above stay in the output, so skip them here.
+  const leftovers = errors.length ? [] : live.split("\n");
+  leftovers.forEach((line, i) => {
+    if (/\[\s*q\s*[~|^$*]?=/.test(line)) {
+      errors.push(`${entry}: output line ${i + 1} still has a [q= selector, write it as [q="Anchor.Key"]`);
+    }
+    if (/@import/i.test(line)) {
+      errors.push(`${entry}: output line ${i + 1} still has an @import, write it as @import "file.css"; on its own line`);
+    }
+  });
+  const importantCount = (live.match(/!important/g) ?? []).length;
   return { css, errors, importantCount };
 }
