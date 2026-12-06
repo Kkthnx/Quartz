@@ -64,6 +64,52 @@
   color: var(--q-text-primary);
 }
 
+/* Update strip above the bar, such as the notice that Steam was updated and
+   needs a restart. Steam fills it with the bright blue, or a red for errors,
+   and darkens its buttons with black. It becomes an informational bar on the
+   card step with the subtle stroke, the icon in the accent, and Windows
+   buttons. An error keeps a critical stroke. */
+[q="BottomBarContainer"] [q="Alert"][q="Alert"] {
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
+}
+
+[q="BottomBarContainer"] [q="Alert"][q="Alert"][q="Alert.Error"] {
+  box-shadow: inset 0 0 0 1px var(--q-critical);
+}
+
+[q="Alert"] [q="OptInUpdateIcon"] {
+  color: var(--q-accent-text);
+}
+
+[q="Alert"] [q="PrimaryMessage"] {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+[q="Alert"] [q="SecondaryMessage"] {
+  font-size: 12px;
+  color: var(--q-text-secondary);
+}
+
+[q="Alert"] [q="AlertButton"] {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="Alert"] [q="AlertButton"]:not([q="AlertButton.Disabled"]):hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="Alert"] [q="AlertButton"]:not([q="AlertButton.Disabled"]):active {
+  background-color: var(--q-surface-pressed);
+}
+
 /* High contrast mode drops the box shadow edge and the hover fill. A system
    color border takes the edge and the box is one pixel shorter so the bar keeps
    its 50px height. It and the hovered or pressed button gets an outline. */
@@ -75,6 +121,16 @@
 
   [q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):is(:hover, :active) {
     outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  [q="BottomBarContainer"] [q="Alert"][q="Alert"] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  [q="Alert"] [q="AlertButton"] {
+    outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
 

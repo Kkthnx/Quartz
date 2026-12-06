@@ -172,6 +172,43 @@
   display: none;
 }
 
+/* Tooltips. Steam's text tooltip is a light grey gradient with dark text and
+   the Recordings and Screenshots hover card is slate. Both become a flyout,
+   the raised step with the control stroke and the overlay radius. The stroke
+   is an inset outline so the box keeps its size. Tooltips have no shadow,
+   only menus, dialogs and toasts do. The doubled key outweighs Steam's own
+   high contrast rule. */
+[q="TextToolTip"][q="TextToolTip"],
+[q="ListItemTooltipBase"][q="ListItemTooltipBase"] {
+  color: var(--q-text-primary);
+  background: var(--q-surface-raised);
+  border: 0;
+  border-radius: var(--q-radius-overlay);
+  outline: 1px solid var(--q-stroke-control);
+  outline-offset: -1px;
+  box-shadow: none;
+  font-family: var(--q-font-text);
+  text-shadow: none;
+}
+
+[q="TextToolTip"][q="TextToolTip"] {
+  font-size: 12px;
+  padding: 6px 8px;
+}
+
+[q="ListItemTooltipBase"] [q="ListItemTooltipBase.TitleRow"] [q="ListItemTooltipBase.Title"][q="ListItemTooltipBase.Title"] {
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+[q="ListItemTooltipBase"] [q="ListItemTooltipBase.ListItemTooltipDetail"] {
+  font-size: 12px;
+  color: var(--q-text-primary);
+}
+
+[q="ListItemTooltipBase"] [q="ListItemTooltipBase.ListItemTooltipDetail"][q="ListItemTooltipBase.Weak"] {
+  color: var(--q-text-secondary);
+}
 
 /* High contrast mode drops box shadows and replaces background colors, so the
    edges of every control are redrawn as outlines in system colors and the

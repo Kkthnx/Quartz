@@ -73,8 +73,8 @@ body {
   background-color: var(--q-bg-base);
 }
 
-h1,
-h2 {
+:is(h1, h2):not([class]),
+._1zgdCPTGowHjI64yMQ0SIX {
   font-family: var(--q-font-display);
 }
 

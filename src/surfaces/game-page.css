@@ -400,3 +400,85 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   background: var(--q-bg-layer);
   box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
 }
+
+/* News summaries under a post title read as secondary text. */
+[q="PartnerEventMediumImage_Summary"] {
+  color: var(--q-text-secondary);
+}
+
+/* Community content. Steam's tiles are slate with a soft shadow, and the
+   ones still loading are a flat grey. All become cards with the subtle
+   stroke and the overlay radius. The stroke is an inset outline so the grid
+   keeps its measured sizes, and the card clips the art to its corners. */
+[q="CommunityItem"][q="CommunityItem"] {
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-overlay);
+  outline: 1px solid var(--q-stroke-subtle);
+  outline-offset: -1px;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+[q="CommunityItem"][q="CommunityItem.Blank"][q="CommunityItem.Blank"] {
+  background-color: var(--q-surface-card);
+}
+
+[q="CommunityItem"][q="CommunityItem"]:hover {
+  box-shadow: none;
+}
+
+[q="CommunityItem"] [q="CommunityItem.AuthorName"] {
+  color: var(--q-text-secondary);
+}
+
+/* Scroll to top. Steam floats a blue gradient tab with uppercase text at the
+   foot of the page and brightens it on hover with a filter. It becomes a
+   raised tab with the control stroke and sentence case text. */
+[q="ScrollToTopButton"][q="ScrollToTopButton"] > div {
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-primary);
+  background: var(--q-surface-raised);
+  border-radius: var(--q-radius-control) var(--q-radius-control) 0 0;
+  outline: 1px solid var(--q-stroke-control);
+  outline-offset: -1px;
+  box-shadow: var(--q-shadow-overlay);
+  transition: background-color 100ms ease-out;
+}
+
+[q="ScrollToTopButton"][q="ScrollToTopButton"]:hover > div {
+  background: var(--q-surface-hover);
+}
+
+[q="ScrollToTopButton"][q="ScrollToTopButton"]:hover {
+  filter: none;
+}
+
+/* High contrast mode drops the button fills, which left Play and the arrow
+   beside it as bare text. Each gets a ButtonText edge, and the label and
+   icon use ButtonText, or GrayText when there is nothing to do. Focused
+   buttons keep the focus ring. */
+@media (forced-colors: active) {
+  [q="PlayButtonContainer"] > [q="PlayButtonContainer.ButtonChild"]:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  [q="PlayButtonContainer"] > [q="PlayButtonContainer.ButtonChild"][q="PlayButtonContainer.ButtonChild"] {
+    color: ButtonText;
+  }
+
+  [q="PlayButtonContainer"] [q="PlayButtonContainer.ButtonChild"] svg :is(path, polygon) {
+    fill: ButtonText;
+  }
+
+  [q="PlayButtonContainer.Disabled"] > [q="PlayButtonContainer.ButtonChild"][q="PlayButtonContainer.ButtonChild"] {
+    color: GrayText;
+    outline-color: GrayText;
+  }
+
+  [q="PlayButtonContainer.Disabled"] [q="PlayButtonContainer.ButtonChild"] svg :is(path, polygon) {
+    fill: GrayText;
+  }
+}

@@ -18,8 +18,14 @@ body {
   background-color: var(--q-bg-base);
 }
 
-h1,
-h2 {
+/* Headings take the display stack only at 20px and up. A heading with no
+   class keeps the browser size of 1.5em or more, which is 21px or larger on
+   14px text. Steam sizes its classed headings itself and most are small, so
+   those keep the text stack and the surface files set display on the large
+   ones, like dialog titles. Event schedule dates are Steam's one 20px classed
+   heading in a window Quartz styles. */
+:is(h1, h2):not([class]),
+[q="ScheduleTopDate"] {
   font-family: var(--q-font-display);
 }
 

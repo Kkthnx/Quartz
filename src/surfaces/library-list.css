@@ -40,6 +40,40 @@
   background-color: var(--q-surface-hover);
 }
 
+/* The four squares on the collections button. Steam fills them grey and
+   white on hover or while the collections view is open. They follow the
+   button label, tertiary at rest and primary on hover or when selected. */
+[q="CollectionBar.Bar"] [q="CollectionIcon"] [q="CollectionIconBox"] {
+  background: var(--q-text-tertiary);
+  transition: background-color 100ms ease-out;
+}
+
+[q="CollectionBar.Bar"]:is(:hover, [q="CollectionBar.Selected"]) [q="CollectionIcon"] [q="CollectionIconBox"] {
+  background: var(--q-text-primary);
+}
+
+/* Scroll to top beside the search box. Steam's arrow box is a translucent
+   slate with a dark edge. It becomes a small button with the card fill and
+   the control edge. */
+[q="ScrollToTop"] .SVGIcon_Arrow {
+  background-color: var(--q-surface-card);
+  border-color: var(--q-stroke-control);
+  transition: background-color 100ms ease-out;
+}
+
+[q="ScrollToTop"] .SVGIcon_Arrow polyline {
+  stroke: var(--q-text-secondary);
+  transition: none;
+}
+
+[q="ScrollToTop"]:hover .SVGIcon_Arrow {
+  background-color: var(--q-surface-hover);
+}
+
+[q="ScrollToTop"]:hover .SVGIcon_Arrow polyline {
+  stroke: var(--q-text-primary);
+}
+
 /* View picker and filter toggles. */
 [q="ViewFiltersBar.Bar"] {
   padding-block-start: calc(8px * var(--q-density));

@@ -267,3 +267,9 @@
 [q="CollectionOptionsRightJustified"] [q="ShowingReadyToPlay"] {
   color: var(--q-accent-text);
 }
+
+/* Collection page background. Steam paints a blue radial glow. The base
+   step replaces it, as on the library home and the game page. */
+[q="Container.OuterContainer"][q="Container.OuterContainer"] {
+  background: var(--q-bg-base);
+}

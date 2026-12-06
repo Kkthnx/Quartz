@@ -1,0 +1,223 @@
+/* Recordings and Screenshots, and Game Servers. Both are popup windows on
+   the layer step that dialogs.css paints. ClipManager is a plain class Steam
+   writes on the Recordings and Screenshots root, so it scopes that window.
+   The server browser root has a class map key. */
+
+/* Recordings and Screenshots header. Steam fades a blue grey gradient under
+   a blurred strip with a gradient border and a shadow, and the same again
+   along the bottom edge. Both become the layer step with a subtle stroke
+   toward the grid. The border keeps its width so nothing moves. */
+.ClipManager [q="TopList"] [q="TopList.StickyHeader"] {
+  background: var(--q-bg-layer);
+  border-color: transparent;
+  border-bottom-color: var(--q-stroke-subtle);
+  border-image: none;
+  box-shadow: none;
+}
+
+.ClipManager [q="TopList"] [q="TopList.DesktopBottomGlass"] {
+  background: var(--q-bg-layer);
+  border-top-color: var(--q-stroke-subtle);
+  border-image: none;
+  box-shadow: none;
+}
+
+/* The window title, Steam's uppercase blue, is a 20px display title like
+   every other dialog title. */
+.ClipManager [q="TopList.StickyHeader"] [q="TopListTitle"][q="TopListTitle"] {
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--q-text-primary);
+}
+
+/* Toolbar buttons. Steam paints them slate, turns them white with dark text
+   on hover and blue when a view toggle is on. Its hover rules reach four
+   classes, so the painter repeats the key to five and the states below only
+   change the custom properties, the same pattern as the dialog buttons. */
+.ClipManager [q="ButtonBox"] {
+  --q-bb-fg: var(--q-text-primary);
+  --q-bb-bg: var(--q-surface-card);
+  --q-bb-edge: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+.ClipManager [q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox"] {
+  color: var(--q-bb-fg);
+  background: var(--q-bb-bg);
+  box-shadow: var(--q-bb-edge);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+.ClipManager [q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox"] [q="ButtonBox.Text"] {
+  color: inherit;
+}
+
+.ClipManager [q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox"] svg {
+  color: inherit;
+  fill: currentColor;
+}
+
+.ClipManager [q="ButtonBox.Interactable"]:hover {
+  --q-bb-bg: var(--q-surface-hover);
+}
+
+.ClipManager [q="ButtonBox.Interactable"]:active {
+  --q-bb-bg: var(--q-surface-pressed);
+}
+
+/* Steam dims a disabled button with opacity on top of its own fill. The
+   disabled text step already reads as unavailable. */
+.ClipManager [q="ButtonBox"][q="ButtonBox.Disabled"] {
+  --q-bb-fg: var(--q-text-disabled);
+  --q-bb-bg: var(--q-surface-card);
+  --q-bb-edge: inset 0 0 0 1px var(--q-stroke-subtle);
+  opacity: 1;
+}
+
+/* The grid and list toggles. The one that is on is a selection, so it takes
+   the accent fill like a checked toggle button. */
+.ClipManager [q="ButtonBox"][q="ButtonBox.Active"] {
+  --q-bb-fg: var(--q-on-accent);
+  --q-bb-bg: var(--q-accent-fill);
+  --q-bb-edge: none;
+}
+
+.ClipManager [q="ButtonBox.Active"][q="ButtonBox.Interactable"]:hover {
+  --q-bb-bg: var(--q-accent-fill-hover);
+}
+
+.ClipManager [q="ButtonBox.Active"][q="ButtonBox.Interactable"]:active {
+  --q-bb-bg: var(--q-accent-fill-pressed);
+}
+
+/* Game Servers. Steam's text in this window is a mid grey. Body text is
+   secondary and the field and checkbox labels are primary, as in Settings. */
+[q="ServerBrowserDialog"] {
+  color: var(--q-text-secondary);
+}
+
+[q="ServerBrowserDialog"] :is([q="ServerBrowserDialog.DropdownLabel"], .DialogCheckbox_Container) {
+  color: var(--q-text-primary);
+}
+
+/* Source tabs. Steam marks the chosen tab with a grey fill that the shared
+   button painter replaces, which left no sign of the current tab. It is a
+   selection, so it takes the accent fill. The icons are white at three
+   elements of weight, so they follow the label color here. */
+[q="ServerBrowserDialog"] [q="SwitchTabButton"][q="ServerBrowserDialog.Selected"] {
+  --q-btn-fg: var(--q-on-accent);
+  --q-btn-bg: var(--q-accent-fill);
+  --q-btn-edge: none;
+}
+
+[q="ServerBrowserDialog"] [q="SwitchTabButton"][q="ServerBrowserDialog.Selected"]:hover {
+  --q-btn-bg: var(--q-accent-fill-hover);
+}
+
+[q="ServerBrowserDialog"] [q="SwitchTabButton"][q="ServerBrowserDialog.Selected"]:active {
+  --q-btn-bg: var(--q-accent-fill-pressed);
+}
+
+[q="ServerBrowserDialog"] [q="SwitchTabButton"][q="SwitchTabButton"] svg {
+  color: inherit;
+}
+
+/* Server list. Steam draws a navy well with a dark border and an inner
+   shadow. It becomes a card with the control stroke, so the list reads as
+   one bounded area on the layer step. Steam's rules sit at four and five
+   classes, so each one here repeats its last key once. */
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"][q="ServerList"] {
+  background: var(--q-surface-card);
+  border-color: var(--q-stroke-control);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+/* Column header. A band on the layer step with a subtle stroke under it,
+   like the summary band on the game page cards. */
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerListHeaderCtr"][q="ServerListHeaderCtr"] {
+  background: var(--q-bg-layer);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}
+
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerListHeaderSort"][q="ServerListHeaderSort"] {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--q-text-secondary);
+  transition: color 100ms ease-out;
+}
+
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerListHeaderSort"][q="ServerListHeaderSort"]:hover,
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerBrowserDialog.CurrentSortCol"] [q="ServerListHeaderSort"][q="ServerListHeaderSort"] {
+  color: var(--q-text-primary);
+}
+
+/* Column dividers. Steam fills the grab area slate and draws a grey line in
+   it. The area goes clear and the line takes the control stroke. */
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerBrowserDialog.ColumnResizer"][q="ServerBrowserDialog.ColumnResizer"] {
+  background: transparent;
+}
+
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerBrowserDialog.ColumnResizer"][q="ServerBrowserDialog.ColumnResizer"] span {
+  border-left-color: var(--q-stroke-control);
+}
+
+/* The plus button that picks columns. A quiet icon button. */
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="SelectColumnsButton"][q="SelectColumnsButton"] {
+  color: var(--q-text-secondary);
+  background: transparent;
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="SelectColumnsButton"][q="SelectColumnsButton"]:hover {
+  color: var(--q-text-primary);
+  background: var(--q-surface-hover);
+}
+
+/* Rows. Hover is the hover step. The chosen server loses Steam's blue
+   gradient for the hover step and the 3px accent marker at its start. */
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerRow"][q="ServerRow"]:hover {
+  background: var(--q-surface-hover);
+}
+
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="SelectedRow"][q="SelectedRow"],
+[q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="SelectedRow"][q="SelectedRow"]:hover {
+  color: var(--q-text-primary);
+  background: var(--q-surface-hover);
+  box-shadow: inset 3px 0 0 var(--q-accent-fill);
+}
+
+/* High contrast mode keeps borders and outlines in system colors but drops
+   box shadows and fills. Toolbar buttons get a ButtonText edge, the toggle
+   that is on and the chosen tab and row use the selection pair, and the
+   header band gets a rule under it. Focused buttons keep the focus ring. */
+@media (forced-colors: active) {
+  .ClipManager [q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox"]:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  .ClipManager [q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox.Disabled"] {
+    color: GrayText;
+    outline-color: GrayText;
+  }
+
+  .ClipManager [q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox.Active"],
+  [q="ServerBrowserDialog"] .DialogButton[q="SwitchTabButton"][q="ServerBrowserDialog.Selected"][q="ServerBrowserDialog.Selected"][q="ServerBrowserDialog.Selected"][q="ServerBrowserDialog.Selected"],
+  [q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="SelectedRow"][q="SelectedRow"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  [q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerListHeaderCtr"][q="ServerListHeaderCtr"] {
+    border-bottom: 1px solid CanvasText;
+  }
+}
