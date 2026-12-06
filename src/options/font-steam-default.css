@@ -1,1 +1,6 @@
-/* Filled by a later task. */
+/* Restores Steam's own font. Option CSS is injected before the main CSS, so
+   the doubled :root wins the cascade. */
+:root:root {
+  --q-font-text: "Motiva Sans", Arial, sans-serif;
+  --q-font-display: "Motiva Sans", Arial, sans-serif;
+}

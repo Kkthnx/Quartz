@@ -1,0 +1,20 @@
+/* Motion. Only paint properties that never trigger layout, at one duration. */
+a,
+button,
+[role="button"],
+input,
+select {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 100ms;
+  transition-timing-function: ease-out;
+}
+
+/* Honor the system setting everywhere, including Steam's own animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -55,4 +55,88 @@
   --q-radius-overlay: 8px;
 }
 
-:root { font-size: 14px; }
+/* Type. Text up to 14px uses the text stack, 20px and up uses the display
+   stack. Families are resolved from fonts installed on the PC, nothing is
+   downloaded. Motiva Sans stays in the stack so Steam still renders if the
+   Segoe UI Variable families are missing. */
+:root {
+  --q-font-text: "Segoe UI Variable Text", "Segoe UI", "Motiva Sans", sans-serif;
+  --q-font-display: "Segoe UI Variable Display", "Segoe UI", "Motiva Sans", sans-serif;
+  /* Vertical padding multiplier. The Compact option lowers it. */
+  --q-density: 1;
+  font-size: 14px;
+}
+
+html,
+body {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  color: var(--q-text-primary);
+  background-color: var(--q-bg-base);
+}
+
+h1,
+h2 {
+  font-family: var(--q-font-display);
+}
+
+::selection {
+  background-color: var(--q-accent-fill);
+  color: var(--q-on-accent);
+}
+
+/* Keyboard focus. One ring for every focusable element. It is drawn only for
+   :focus-visible so mouse clicks stay clean. The ring sits outside the box so
+   it is not clipped by tight rows. */
+:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+/* Steam also paints its own box shadow on keyboard focus, which stacks with
+   the ring above. Only focus-visible elements lose it, and they keep our
+   outline, so no element ends up without a visible focus. */
+:focus-visible:is(a, button, input, select, textarea, [role="button"], [tabindex]) {
+  box-shadow: none;
+}
+
+/* Scrollbars. Thin, transparent track, stepping up one stroke level on hover. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--q-stroke-control);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--q-stroke-strong);
+}
+
+/* Motion. Only paint properties that never trigger layout, at one duration. */
+a,
+button,
+[role="button"],
+input,
+select {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 100ms;
+  transition-timing-function: ease-out;
+}
+
+/* Honor the system setting everywhere, including Steam's own animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

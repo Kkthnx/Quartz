@@ -1,0 +1,14 @@
+/* Keyboard focus. One ring for every focusable element. It is drawn only for
+   :focus-visible so mouse clicks stay clean. The ring sits outside the box so
+   it is not clipped by tight rows. */
+:focus-visible {
+  outline: 2px solid var(--q-focus-outer);
+  outline-offset: 2px;
+}
+
+/* Steam also paints its own box shadow on keyboard focus, which stacks with
+   the ring above. Only focus-visible elements lose it, and they keep our
+   outline, so no element ends up without a visible focus. */
+:focus-visible:is(a, button, input, select, textarea, [role="button"], [tabindex]) {
+  box-shadow: none;
+}

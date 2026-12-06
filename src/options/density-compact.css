@@ -1,1 +1,5 @@
-/* Filled by a later task. */
+/* Compact density. Surfaces multiply their vertical padding by --q-density.
+   Doubled :root beats the base value because option CSS loads first. */
+:root:root {
+  --q-density: 0.75;
+}
