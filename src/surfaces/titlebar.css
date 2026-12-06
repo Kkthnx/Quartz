@@ -35,42 +35,38 @@
   flex-basis: 138px;
 }
 
-[q="DragArea.WindowControls"] .windowControlButton {
+/* The button carries the glyph color, so each state only sets color. */
+.windowControlButton.title-area-icon {
   width: 46px;
   height: 32px;
   border-radius: 0;
   background: transparent;
-  transition: background-color 100ms ease-out;
+  color: var(--q-text-secondary);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-[q="DragArea.WindowControls"] .windowControlButton .SVGIcon_Button line,
-[q="DragArea.WindowControls"] .windowControlButton .SVGIcon_Button rect,
-[q="DragArea.WindowControls"] .windowControlButton .SVGIcon_Button polyline {
-  stroke: var(--q-text-secondary);
-}
-
-[q="DragArea.WindowControls"] .windowControlButton:hover {
+.windowControlButton.title-area-icon:hover {
   background: var(--q-surface-hover);
+  color: var(--q-text-primary);
 }
 
-[q="DragArea.WindowControls"] .windowControlButton:active {
+.windowControlButton.title-area-icon:active {
   background: var(--q-surface-pressed);
 }
 
-[q="DragArea.WindowControls"] .windowControlButton:hover .SVGIcon_Button line,
-[q="DragArea.WindowControls"] .windowControlButton:hover .SVGIcon_Button rect,
-[q="DragArea.WindowControls"] .windowControlButton:hover .SVGIcon_Button polyline {
-  stroke: var(--q-text-primary);
-}
-
 /* Close keeps the Windows red in every preset, pressed included. */
-[q="DragArea.WindowControls"] .windowControlButton.closeButton:hover,
-[q="DragArea.WindowControls"] .windowControlButton.closeButton:active {
+.windowControlButton.title-area-icon.closeButton:hover,
+.windowControlButton.title-area-icon.closeButton:active {
   background: var(--q-close-hover);
+  color: var(--q-on-close);
 }
 
-[q="DragArea.WindowControls"] .windowControlButton.closeButton:hover .SVGIcon_Button line {
-  stroke: var(--q-on-close);
+/* Steam sets stroke on the glyph shapes themselves, as an attribute and in a
+   hover rule two classes deep, so inheritance cannot reach them. The shapes
+   follow the button color instead. The doubled class matches the weight of
+   Steam's hover rule so this one wins by coming later. */
+.windowControlButton.windowControlButton.title-area-icon :is(line, rect, polyline) {
+  stroke: currentColor;
 }
 
 /* Title bar buttons (announcements, notifications, Big Picture). Neutral ones
@@ -107,6 +103,19 @@
 [q="BranchBar.NotificationsButton"][q="BranchBar.WasNew"] [q="BranchBar.Icon"],
 [q="BranchBar.GamepadUIToggle"] {
   color: var(--q-text-secondary);
+}
+
+/* New notifications mark attention with the accent, the same as an active
+   announcement. Green stays reserved for Play and success. The bell glyph
+   draws in currentColor, so the label color reaches it. */
+[q="BranchBar.NotificationsButton"][q="BranchBar.HasNew"] {
+  background-color: var(--q-accent-fill);
+  color: var(--q-on-accent);
+}
+
+[q="BranchBar.NotificationsButton"][q="BranchBar.HasNew"]:not([q="BranchBar.Disabled"]):hover {
+  background-color: var(--q-accent-fill-hover);
+  color: var(--q-on-accent);
 }
 
 [q="BranchBar.AnnouncementsButton"][q="BranchBar.Active"] {

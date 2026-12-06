@@ -28,36 +28,38 @@
   color: var(--q-text-disabled);
 }
 
-/* Tabs. Sentence case at 14px semibold instead of Steam's 18px capitals. */
-[q="SuperNav"] [q="SuperNavMenu"] {
+/* Tabs. Sentence case at 14px semibold instead of Steam's 18px capitals.
+   The tab class is unique to the nav, so it needs no outer scope, and each
+   state sits on the tab itself. */
+[q="SuperNavMenu"] {
   font-family: var(--q-font-text);
   font-size: 14px;
   font-weight: 600;
   text-transform: none;
 }
 
-[q="SuperNav"] [q="SuperNavMenu"] [q="SuperNavMenu.MenuButton"] {
+[q="SuperNavMenu"] [q="SuperNavMenu.MenuButton"] {
   color: var(--q-text-secondary);
   transition: color 100ms ease-out;
 }
 
-[q="SuperNav"] [q="SuperNavMenu"]:hover:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"] {
+[q="SuperNavMenu"]:hover:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"] {
   color: var(--q-text-primary);
   transition: color 100ms ease-out;
 }
 
-[q="SuperNav"] [q="SuperNavMenu"][q="SuperNavMenu.Disabled"] [q="SuperNavMenu.MenuButton"] {
+[q="SuperNavMenu"][q="SuperNavMenu.Disabled"] [q="SuperNavMenu.MenuButton"] {
   color: var(--q-text-disabled);
 }
 
 /* Selected comes last so hovering the active tab keeps the accent. */
-[q="SuperNav"] [q="SuperNavMenu"][q="SuperNavMenu.Selected"]:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"] {
+[q="SuperNavMenu"][q="SuperNavMenu.Selected"]:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"] {
   color: var(--q-accent-text);
   text-shadow: none;
   font-weight: 600;
 }
 
-[q="SuperNav"] [q="SuperNavMenu"][q="SuperNavMenu.Selected"]:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"]::after {
+[q="SuperNavMenu"][q="SuperNavMenu.Selected"]:not([q="SuperNavMenu.Disabled"]) [q="SuperNavMenu.MenuButton"]::after {
   height: 2px;
   border-radius: 1px;
   background: var(--q-accent-fill);
