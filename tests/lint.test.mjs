@@ -44,9 +44,9 @@ test("a violating fixture reports every rule with file:line", () => {
   }
 });
 
-test("a clean fixture passes and hex is allowed in token files", () => {
+test("a clean fixture passes, svg() is allowed and hex is allowed in token files", () => {
   const dir = fixture({
-    "base/ok.css": "a { color: var(--q-text-primary, red); }\n",
+    "base/ok.css": 'a { color: var(--q-text-primary, red); background-image: svg("store"); }\n',
     "tokens/roles.css": ":root { --q-x: #123456; }\n",
     "tokens/presets/p.css": ":root { --q-y: #ABC; }\n",
   });

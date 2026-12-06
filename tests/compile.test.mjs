@@ -111,3 +111,55 @@ test("a [q= or @import in a comment is dropped, one outside still fails", () => 
   assert.equal(r.errors.length, 1);
   assert.match(r.errors[0], /still has a \[q= selector/);
 });
+
+const RED = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#FF0000" d="M0 0h16v16H0z"/></svg>';
+
+test("inlines an svg() reference as a data url", () => {
+  const dir = project({
+    "icons/a.svg": RED,
+    "entries/e.css": '.x { background-image: svg("a"); }\n',
+  });
+  const r = compile(join(dir, "entries", "e.css"), maps);
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.css.includes('url("data:image/svg+xml,'));
+  assert.ok(r.css.includes("%23FF0000"));
+  const payload = /url\("data:image\/svg\+xml,([^"]*)"\)/.exec(r.css)[1];
+  assert.ok(r.css.includes(`url("data:image/svg+xml,${payload}");`), "no double quote inside the payload");
+  assert.ok(!/[<>\n\r]/.test(payload));
+});
+
+test("reports an unknown icon", () => {
+  const dir = project({ "icons/a.svg": RED, "entries/e.css": '.x { background-image: svg("nope"); }\n' });
+  const r = compile(join(dir, "entries", "e.css"), maps);
+  assert.equal(r.errors.length, 1);
+  assert.match(r.errors[0], /(^|\/)entries\/e\.css:1: unknown icon "nope"$/);
+});
+
+test("rejects unsafe svg", () => {
+  const bad = [
+    '<svg xmlns="http://www.w3.org/2000/svg"><script>x()</script></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><image href="#a"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><style>path{}</style></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><use href="http://x.test/a.svg#b"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" onload="x()"><path d="M0 0h1v1z"/></svg>',
+  ];
+  for (const svg of bad) {
+    const dir = project({ "icons/a.svg": svg, "entries/e.css": '.x { background-image: svg("a"); }\n' });
+    const r = compile(join(dir, "entries", "e.css"), maps);
+    assert.ok(r.errors.some((e) => e.includes("unsafe svg")), svg);
+  }
+});
+
+test("rejects an icon over 2048 encoded bytes", () => {
+  const big = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0${"h1".repeat(1200)}z"/></svg>`;
+  const dir = project({ "icons/a.svg": big, "entries/e.css": '.x { background-image: svg("a"); }\n' });
+  const r = compile(join(dir, "entries", "e.css"), maps);
+  assert.ok(r.errors.some((e) => e.includes("over 2048 bytes")));
+});
+
+test("fails a raw url() in the output", () => {
+  const dir = project({ "entries/e.css": ".x { background: url(a.png); }\n" });
+  const r = compile(join(dir, "entries", "e.css"), maps);
+  assert.ok(r.errors.some((e) => e.includes("url() other than an inlined icon")));
+});

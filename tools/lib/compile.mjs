@@ -7,9 +7,41 @@ import { resolveRef } from "./classmap.mjs";
 const IMPORT = /^\s*@import\s+"([^"]+)"\s*;\s*$/;
 // The skin writes selectors by stable key, e.g. [q="Anchor.Key"].
 const REF = /\[q="([^"]*)"\]/g;
+// Icons are written as svg("name") and come from <iconDir>/<name>.svg.
+const SVG_REF = /\bsvg\(\s*"([^"]*)"\s*\)/g;
+export const ICON_LIMIT = 2048;
+// An icon is a picture only. Anything that runs, loads or styles from outside
+// is refused, so a data url can never fetch or execute.
+const UNSAFE = [/<script/i, /<image/i, /<foreignObject/i, /<style/i, /\shref\s*=\s*["'](?!#)/i, /\son[a-z]+\s*=/i];
+
+// Returns { text, bytes } or { error }. text is the whole url("...") token as
+// it lands in the CSS, and the cap applies to its length.
+export function encodeIcon(file) {
+  let raw;
+  try {
+    raw = readFileSync(file, "utf8");
+  } catch (e) {
+    return { error: e.code === "ENOENT" ? "missing" : `cannot read (${e.code ?? e.message})` };
+  }
+  if (UNSAFE.some((re) => re.test(raw))) return { error: "unsafe svg" };
+  const payload = raw
+    .replace(/<\?xml[\s\S]*?\?>/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/>\s+</g, "><")
+    .trim()
+    .replaceAll('"', "'")
+    .replace(/[%#<>]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())
+    .replace(/\s+/g, " ");
+  const text = `url("data:image/svg+xml,${payload}")`;
+  const bytes = Buffer.byteLength(text);
+  if (bytes > ICON_LIMIT) return { error: `is ${bytes} bytes encoded, over ${ICON_LIMIT} bytes` };
+  return { text, bytes };
+}
 
 // Pure: reads sources, returns the result. The caller decides what to write.
-export function compile(entryPath, maps) {
+export function compile(entryPath, maps, opts = {}) {
+  const iconDir = opts.iconDir ?? resolve(dirname(entryPath), "../icons");
+  const icons = new Map();
   const errors = [];
   const done = new Set();
   const parts = [];
@@ -40,14 +72,26 @@ export function compile(entryPath, maps) {
         return;
       }
       out.push(
-        line.replace(REF, (_, ref) => {
-          const r = resolveRef(maps, ref);
-          if (r.error) {
-            errors.push(`${shown(file)}:${i + 1}: ${r.error}`);
-            return `[q="${ref}"]`;
-          }
-          return "." + r.hash;
-        }),
+        line
+          .replace(REF, (_, ref) => {
+            const r = resolveRef(maps, ref);
+            if (r.error) {
+              errors.push(`${shown(file)}:${i + 1}: ${r.error}`);
+              return `[q="${ref}"]`;
+            }
+            return "." + r.hash;
+          })
+          .replace(SVG_REF, (whole, name) => {
+            const at = `${shown(file)}:${i + 1}: `;
+            // A plain name keeps the lookup inside the icon folder.
+            const r = /^[a-z0-9-]+$/.test(name) ? encodeIcon(resolve(iconDir, name + ".svg")) : { error: "missing" };
+            if (r.error) {
+              errors.push(r.error === "missing" ? `${at}unknown icon "${name}"` : `${at}icon "${name}" ${r.error}`);
+              return whole;
+            }
+            icons.set(name, r.bytes);
+            return r.text;
+          }),
       );
     });
     if (out.length) parts.push(out.join("\n"));
@@ -69,6 +113,10 @@ export function compile(entryPath, maps) {
   // Refs already reported above stay in the output, so skip them here.
   const leftovers = errors.length ? [] : live.split("\n");
   leftovers.forEach((line, i) => {
+    // The compiler's own icon urls are the only url() allowed to ship.
+    if (/url\(/i.test(line.replace(/url\("data:image\/svg\+xml,[^"]*"\)/g, ""))) {
+      errors.push(`${entry}: output line ${i + 1} has a url() other than an inlined icon, write svg("name") for an icon`);
+    }
     if (/\[\s*q\s*[~|^$*]?=/.test(line)) {
       errors.push(`${entry}: output line ${i + 1} still has a [q= selector, write it as [q="Anchor.Key"]`);
     }
@@ -77,5 +125,5 @@ export function compile(entryPath, maps) {
     }
   });
   const importantCount = (live.match(/!important/g) ?? []).length;
-  return { css, errors, importantCount };
+  return { css, errors, importantCount, icons };
 }

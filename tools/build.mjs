@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractClassMaps } from "./lib/classmap.mjs";
-import { compile } from "./lib/compile.mjs";
+import { compile, encodeIcon } from "./lib/compile.mjs";
 import { checkDrift } from "./lib/drift.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -40,11 +40,24 @@ for (const e of checkDrift(join(root, "src"), steamui)) {
   console.error(e);
 }
 
+// Every icon is checked here, so a bad file fails the build even before a
+// rule uses it.
+const iconDir = join(root, "src", "icons");
+const icons = existsSync(iconDir) ? readdirSync(iconDir).filter((f) => f.endsWith(".svg")).sort() : [];
+let iconBytes = 0;
+for (const f of icons) {
+  const r = encodeIcon(join(iconDir, f));
+  if (r.error) {
+    failed = true;
+    console.error(`src/icons/${f}: ${r.error === "missing" ? "cannot read" : r.error}`);
+  } else iconBytes += r.bytes;
+}
+
 // Compile everything first so a failure in one entry never leaves a half
 // updated set of outputs on disk.
 const built = [];
 for (const job of jobs) {
-  const r = compile(job.src, maps);
+  const r = compile(job.src, maps, { iconDir });
   if (r.errors.length) {
     failed = true;
     for (const e of r.errors) console.error(e);
@@ -68,3 +81,4 @@ for (const { job, text, bytes, important } of built) {
   writeFileSync(job.out, text);
   console.log(`${job.name}  ${bytes} bytes  ${important} !important`);
 }
+console.log(`icons  ${icons.length} files  ${iconBytes} bytes encoded`);
