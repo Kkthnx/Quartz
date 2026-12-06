@@ -1298,3 +1298,280 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-bg-layer);
   box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
 }
+
+/* Downloads page. A graph strip on top, then the queue in cards. Active
+   and queued items share one row layout, so the rules below style rows and
+   only the progress bar and the status text change with the download state. */
+
+/* Background. Steam paints a radial blue gradient behind the page and a blue
+   gradient across the graph strip. Both become flat steps, the strip on the
+   layer step and the page on the base step. */
+._1bq4x9pa4-9RLY-dXWUZTp {
+  background: var(--q-bg-base);
+  font-family: var(--q-font-text);
+}
+
+/* Steam fills the active section at three classes of weight, and the right
+   column of its empty form at four, so these two match. */
+._373v1eWNyaPKhgnea9FZSt ._3Mbhnlk1Go2j8yCdjthzc7.IbePLaw-vSvhG1GTenYFg {
+  background-color: var(--q-bg-layer);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}
+
+._3Mbhnlk1Go2j8yCdjthzc7.IbePLaw-vSvhG1GTenYFg._2KB3yVOsiRCK9qK6mwKl9c ._24D3LpyHe8-HbiQftVVsna {
+  background-color: var(--q-bg-layer);
+}
+
+/* The empty state draws a blue wash across the strip. With a game
+   downloading, the art keeps its shape and only the blue multiply layer over
+   it goes. Both match the weight of Steam's rules. */
+._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z {
+  background: none;
+}
+
+._3mZ2rKd2RECK4q4ufmsDYX .edQzwM57P-T5K3eDGkyvZ.edQzwM57P-T5K3eDGkyvZ {
+  background: none;
+}
+
+/* The fade that sits over a game's hero art ends on the strip color, so the
+   art blends into the layer step. */
+._3mZ2rKd2RECK4q4ufmsDYX .RfMM3QjbVZCURuo5YTHWD {
+  background: linear-gradient(to right, var(--q-bg-layer) 0%, var(--q-bg-layer) 35%, transparent 100%);
+}
+
+/* Graph stats. The disk legend shares its color with the disk bar. */
+._1iulCOMUxV6sBbqoKo_yXw {
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-text-secondary);
+}
+
+.eXF8xL2LUtzeWMbK-FSRz {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+._3PLc4OJQTCKFtmy81QMYv5._1QHr4A7EN2DgQfJIdu3rTh {
+  background-color: var(--q-success);
+}
+
+/* Queue cards. Up Next and Scheduled each sit on a card with the overlay
+   radius and a subtle edge. */
+._1ugNiylO2vKXhirsGocAxa ._3Mbhnlk1Go2j8yCdjthzc7 {
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-subtle);
+  border-radius: var(--q-radius-overlay);
+  margin-inline: 24px;
+  margin-block-end: calc(16px * var(--q-density));
+  overflow: hidden;
+}
+
+/* Section headings. */
+.qq2xItSXjpCsNrcxyPJtO {
+  font-family: var(--q-font-text);
+}
+
+.qq2xItSXjpCsNrcxyPJtO .TK9wvF55dyA6RcOclozC8 {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+.qq2xItSXjpCsNrcxyPJtO ._1CGnw50aAma6AYKF51Qzsm {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-text-tertiary);
+}
+
+._1CTr1yKRkOXnJ4gSS1-1A3 {
+  background: var(--q-stroke-subtle);
+}
+
+._117rQTHH1RIewY7sSlvg3Z {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  color: var(--q-text-tertiary);
+}
+
+._1zv2D9H37p5yuOJNsCemS3 ._1nCT-M7nZcoNzedbVzbXha {
+  color: var(--q-text-secondary);
+}
+
+/* Rows. */
+._1VNuYHM6BPBOJspC6zPf5r {
+  transition: background-color 100ms ease-out;
+}
+
+._1VNuYHM6BPBOJspC6zPf5r:hover {
+  background-color: var(--q-surface-hover);
+}
+
+._1Er4SotWhGIid50maW3Lfv ._35eOQ6EeVHNV5HGBrJ1-Vu {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+.Bku7JSkuQ7NyWi6M4w1sl ._1dHjjSl-57o1KQsQ1m1HSA {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-text-tertiary);
+}
+
+/* The patch notes link is the one link in a row, so it takes the accent. */
+._3kXEpnxa2qb5znYMSbKT0p,
+._3kXEpnxa2qb5znYMSbKT0p ._1nCT-M7nZcoNzedbVzbXha {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-accent-text);
+}
+
+/* Status text. Steam sets it bold, uppercase and 12px grey, and colors the
+   error and the in-progress label on top. Scheduled times, queue position
+   and the paused label are all secondary text. */
+._1SyggnJY6qbRSmbZpkK3-H {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-text-secondary);
+}
+
+._1SyggnJY6qbRSmbZpkK3-H ._2ns4wnmgr4XBzARpwn2NZ1._1ia3Wetvb6Jx1P6qi8vFJh {
+  color: var(--q-critical);
+}
+
+._1SyggnJY6qbRSmbZpkK3-H .FuJLsEk_Umr68UjGanMno {
+  color: var(--q-text-primary);
+}
+
+/* Progress bars. The track is the control edge step, the fill is the
+   download color. A bar that isn't moving (a paused download or a queued
+   one with progress already made) takes the paused color. The disk bar
+   keeps Steam's meaning as the second bar and reads as success. Steam sets
+   the fill at up to three classes, so the bar scope here matches that. */
+._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR._1vMU1vG5ZtLihr3mfXUymR {
+  background-color: var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  overflow: hidden;
+}
+
+._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR > div {
+  background-color: var(--q-download);
+  border-radius: var(--q-radius-control);
+}
+
+.MSCfUF8cD2uIicYPlotLj ._1vMU1vG5ZtLihr3mfXUymR._2mLZnQr2HzWQ1K8D8xouc- > div {
+  background-color: var(--q-download);
+}
+
+.MSCfUF8cD2uIicYPlotLj ._1vMU1vG5ZtLihr3mfXUymR.HifZB5TP6WNuubp1dzyxS > div {
+  background-color: var(--q-success);
+}
+
+._1SyggnJY6qbRSmbZpkK3-H ._1vMU1vG5ZtLihr3mfXUymR._2XedpgsgZ3gMAUuPRtnfld > div {
+  background-color: var(--q-download-paused);
+}
+
+/* Row hover raises Steam's own bar track to a grey, so the track keeps its
+   color while the row is hovered. */
+._1VNuYHM6BPBOJspC6zPf5r:hover ._1vMU1vG5ZtLihr3mfXUymR._1vMU1vG5ZtLihr3mfXUymR {
+  background-color: var(--q-stroke-control);
+}
+
+/* Row buttons. Steam colors them at up to seven classes of weight, with a
+   different set for the active row, so the doubled button class below is
+   what keeps one rule per state. Secondary is the card style with the
+   control edge. The first button in a row is its main action (resume, update
+   now, retry, move to top), which Steam gives no class of its own, so every
+   button except the remove button takes the accent. */
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi:enabled {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi:enabled:hover {
+  color: var(--q-text-primary);
+  background: var(--q-surface-hover);
+}
+
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi:enabled:active {
+  background: var(--q-surface-pressed);
+}
+
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi:enabled:not(._2xR-V97DWI7svSjgiCb3N-) {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill);
+  box-shadow: none;
+}
+
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi:enabled:not(._2xR-V97DWI7svSjgiCb3N-):hover {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill-hover);
+}
+
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi._3oavRVhIS9tC3vBsFT4Ggi:enabled:not(._2xR-V97DWI7svSjgiCb3N-):active {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill-pressed);
+}
+
+._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi svg {
+  color: inherit;
+}
+
+._14DhZoqwtCm4l0yDeN6QZe {
+  color: var(--q-text-tertiary);
+}
+
+/* Remove all, in the section heading. A secondary text button. */
+._1GdR5LbENV7LOGROJBxohI {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  text-transform: none;
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+._1GdR5LbENV7LOGROJBxohI:hover {
+  background: var(--q-surface-hover);
+}
+
+._1GdR5LbENV7LOGROJBxohI:active {
+  background: var(--q-surface-pressed);
+}
+
+/* Throttle line and the local network transfer bar under the graph. */
+._2LWo2qq9d-zuglW2VlM_Xu {
+  font-family: var(--q-font-text);
+  color: var(--q-text-tertiary);
+}
+
+.E77_ojZbdMlTc1bWOUTC8 {
+  color: var(--q-text-secondary);
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
+}
+
+/* A focused row would draw its ring outside the card, where the card's
+   rounded clip cuts it, so the ring moves inside the row. */
+._1ugNiylO2vKXhirsGocAxa ._21P7c4MWmsU2QSZeL-uyZo:focus:focus-visible {
+  outline-offset: -2px;
+}

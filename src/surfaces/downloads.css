@@ -1,0 +1,276 @@
+/* Downloads page. A graph strip on top, then the queue in cards. Active
+   and queued items share one row layout, so the rules below style rows and
+   only the progress bar and the status text change with the download state. */
+
+/* Background. Steam paints a radial blue gradient behind the page and a blue
+   gradient across the graph strip. Both become flat steps, the strip on the
+   layer step and the page on the base step. */
+[q="DownloadsPage"] {
+  background: var(--q-bg-base);
+  font-family: var(--q-font-text);
+}
+
+/* Steam fills the active section at three classes of weight, and the right
+   column of its empty form at four, so these two match. */
+[q="DownloadsPage.TopSection"] [q="DownloadsPage.Section"][q="DownloadsPage.Active"] {
+  background-color: var(--q-bg-layer);
+  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+}
+
+[q="DownloadsPage.Section"][q="DownloadsPage.Active"][q="DownloadsPage.Empty"] [q="DownloadsPage.RightSection"] {
+  background-color: var(--q-bg-layer);
+}
+
+/* The empty state draws a blue wash across the strip. With a game
+   downloading, the art keeps its shape and only the blue multiply layer over
+   it goes. Both match the weight of Steam's rules. */
+[q="GraphAndStats.HeroAndLogo"][q="GraphAndStats.Empty"] {
+  background: none;
+}
+
+[q="GraphAndStats.HeroAndLogo"] [q="GraphAndStats.HeroGradient"][q="GraphAndStats.HeroGradient"] {
+  background: none;
+}
+
+/* The fade that sits over a game's hero art ends on the strip color, so the
+   art blends into the layer step. */
+[q="GraphAndStats.HeroAndLogo"] [q="GraphAndStats.Gradient"] {
+  background: linear-gradient(to right, var(--q-bg-layer) 0%, var(--q-bg-layer) 35%, transparent 100%);
+}
+
+/* Graph stats. The disk legend shares its color with the disk bar. */
+[q="GraphAndStats.LegendText"] {
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-text-secondary);
+}
+
+[q="GraphAndStats.Figure"] {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+[q="GraphAndStats.LegendBox"][q="GraphAndStats.Disk"] {
+  background-color: var(--q-success);
+}
+
+/* Queue cards. Up Next and Scheduled each sit on a card with the overlay
+   radius and a subtle edge. */
+[q="ItemLists"] [q="DownloadsPage.Section"] {
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-subtle);
+  border-radius: var(--q-radius-overlay);
+  margin-inline: 24px;
+  margin-block-end: calc(16px * var(--q-density));
+  overflow: hidden;
+}
+
+/* Section headings. */
+[q="DownloadsPage.SectionTitle"] {
+  font-family: var(--q-font-text);
+}
+
+[q="DownloadsPage.SectionTitle"] [q="DownloadsPage.Title"] {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+[q="DownloadsPage.SectionTitle"] [q="DownloadsPage.Count"] {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-text-tertiary);
+}
+
+[q="DownloadsPage.Rule"] {
+  background: var(--q-stroke-subtle);
+}
+
+[q="DownloadsPage.AutoUpdateHours"] {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  color: var(--q-text-tertiary);
+}
+
+[q="EmptyTransfers"] [q="DownloadsPage.Text"] {
+  color: var(--q-text-secondary);
+}
+
+/* Rows. */
+[q="SectionItem"] {
+  transition: background-color 100ms ease-out;
+}
+
+[q="SectionItem"]:hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="DownloadItemName"] [q="DownloadsPage.Name"] {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+[q="DetailsAndType"] [q="DownloadsPage.Value"] {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-text-tertiary);
+}
+
+/* The patch notes link is the one link in a row, so it takes the accent. */
+[q="DownloadsPage.PatchNotes"],
+[q="DownloadsPage.PatchNotes"] [q="DownloadsPage.Text"] {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-accent-text);
+}
+
+/* Status text. Steam sets it bold, uppercase and 12px grey, and colors the
+   error and the in-progress label on top. Scheduled times, queue position
+   and the paused label are all secondary text. */
+[q="DownloadsPage.SectionItemStatus"] {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--q-text-secondary);
+}
+
+[q="DownloadsPage.SectionItemStatus"] [q="DownloadsPage.State"][q="DownloadsPage.Error"] {
+  color: var(--q-critical);
+}
+
+[q="DownloadsPage.SectionItemStatus"] [q="DownloadsPage.Progress"] {
+  color: var(--q-text-primary);
+}
+
+/* Progress bars. The track is the control edge step, the fill is the
+   download color. A bar that isn't moving (a paused download or a queued
+   one with progress already made) takes the paused color. The disk bar
+   keeps Steam's meaning as the second bar and reads as success. Steam sets
+   the fill at up to three classes, so the bar scope here matches that. */
+[q="DownloadsPage.SectionItemStatus"] [q="DownloadsPage.ProgressBar"][q="DownloadsPage.ProgressBar"] {
+  background-color: var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  overflow: hidden;
+}
+
+[q="DownloadsPage.SectionItemStatus"] [q="DownloadsPage.ProgressBar"] > div {
+  background-color: var(--q-download);
+  border-radius: var(--q-radius-control);
+}
+
+[q="DownloadsPage.ProgressBars"] [q="DownloadsPage.ProgressBar"][q="DownloadsPage.Network"] > div {
+  background-color: var(--q-download);
+}
+
+[q="DownloadsPage.ProgressBars"] [q="DownloadsPage.ProgressBar"][q="DownloadsPage.Disk"] > div {
+  background-color: var(--q-success);
+}
+
+[q="DownloadsPage.SectionItemStatus"] [q="DownloadsPage.ProgressBar"][q="DownloadsPage.NotActive"] > div {
+  background-color: var(--q-download-paused);
+}
+
+/* Row hover raises Steam's own bar track to a grey, so the track keeps its
+   color while the row is hovered. */
+[q="SectionItem"]:hover [q="DownloadsPage.ProgressBar"][q="DownloadsPage.ProgressBar"] {
+  background-color: var(--q-stroke-control);
+}
+
+/* Row buttons. Steam colors them at up to seven classes of weight, with a
+   different set for the active row, so the doubled button class below is
+   what keeps one rule per state. Secondary is the card style with the
+   control edge. The first button in a row is its main action (resume, update
+   now, retry, move to top), which Steam gives no class of its own, so every
+   button except the remove button takes the accent. */
+[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled {
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:hover {
+  color: var(--q-text-primary);
+  background: var(--q-surface-hover);
+}
+
+[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:active {
+  background: var(--q-surface-pressed);
+}
+
+[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:not([q="DownloadsPage.RemoveFromQueue"]) {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill);
+  box-shadow: none;
+}
+
+[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:not([q="DownloadsPage.RemoveFromQueue"]):hover {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill-hover);
+}
+
+[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:not([q="DownloadsPage.RemoveFromQueue"]):active {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill-pressed);
+}
+
+[q="SectionItem"] [q="DownloadsPage.Button"] svg {
+  color: inherit;
+}
+
+[q="DownloadsPage.DragHandle"] {
+  color: var(--q-text-tertiary);
+}
+
+/* Remove all, in the section heading. A secondary text button. */
+[q="DownloadsPage.RemoveAllButton"] {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  text-transform: none;
+  color: var(--q-text-primary);
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  transition: color 100ms ease-out, background-color 100ms ease-out;
+}
+
+[q="DownloadsPage.RemoveAllButton"]:hover {
+  background: var(--q-surface-hover);
+}
+
+[q="DownloadsPage.RemoveAllButton"]:active {
+  background: var(--q-surface-pressed);
+}
+
+/* Throttle line and the local network transfer bar under the graph. */
+[q="DownloadsPage.Throttle"] {
+  font-family: var(--q-font-text);
+  color: var(--q-text-tertiary);
+}
+
+[q="DownloadsPage.LocalNetworkTransferBar"] {
+  color: var(--q-text-secondary);
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
+}
+
+/* A focused row would draw its ring outside the card, where the card's
+   rounded clip cuts it, so the ring moves inside the row. */
+[q="ItemLists"] [q="DownloadsPage.SectionItemWrapper"]:focus:focus-visible {
+  outline-offset: -2px;
+}
