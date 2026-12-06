@@ -114,8 +114,7 @@
   color: var(--q-text-secondary);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .Detail,
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogBodyText {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .Detail {
   font-size: 12px;
   line-height: 16px;
   color: var(--q-text-secondary);
@@ -218,8 +217,9 @@
 
 /* Game versions list in properties. Steam paints the header and the striped
    rows in blue greys. The header takes the card step and the rows alternate
-   between the base and card steps. The selected row keeps Steam's start edge
-   bar, recolored to the accent. */
+   between the base and card steps. The selected row's 3px start edge bar is the
+   left border Steam gives its radio cell, recolored to the accent. It is the
+   only bar, so no second one is drawn. */
 .MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
   background: var(--q-surface-card);
   color: var(--q-text-secondary);
@@ -239,6 +239,6 @@
   background: var(--q-surface-hover);
 }
 
-.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow.Selected {
-  box-shadow: inset 3px 0 0 var(--q-accent-fill);
+.MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
+  border-inline-start-color: var(--q-accent-fill);
 }
