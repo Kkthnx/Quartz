@@ -189,43 +189,53 @@
   background-color: var(--q-stroke-control);
 }
 
-/* Row buttons. Steam colors them at up to seven classes of weight, with a
-   different set for the active row, so the doubled button class below is
-   what keeps one rule per state. Secondary is the card style with the
-   control edge. The first button in a row is its main action (resume, update
-   now, retry, move to top), which Steam gives no class of its own, so every
-   button except the remove button takes the accent. */
-[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled {
-  color: var(--q-text-primary);
-  background: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+/* Row buttons. Steam colors a row button at up to seven classes of weight.
+   Measured on the page, the most it needs beaten is 0,7,0, which is the
+   remove button on hover inside an active row. 0,6,0 covers every other
+   state. So one rule at 0,7,0 paints every state from three custom
+   properties, and the states below only change those properties, at low
+   weight, with no fight with Steam. */
+[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"].DialogButton:enabled {
+  color: var(--q-row-button-fg);
+  background: var(--q-row-button-bg);
+  box-shadow: var(--q-row-button-edge);
   border-radius: var(--q-radius-control);
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:hover {
-  color: var(--q-text-primary);
-  background: var(--q-surface-hover);
+/* Secondary is the card style with the control edge. */
+[q="SectionItem"] [q="DownloadsPage.Button"] {
+  --q-row-button-fg: var(--q-text-primary);
+  --q-row-button-bg: var(--q-surface-card);
+  --q-row-button-edge: inset 0 0 0 1px var(--q-stroke-control);
 }
 
-[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:active {
-  background: var(--q-surface-pressed);
+[q="SectionItem"] [q="DownloadsPage.Button"]:hover {
+  --q-row-button-bg: var(--q-surface-hover);
 }
 
-[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:not([q="DownloadsPage.RemoveFromQueue"]) {
-  color: var(--q-on-accent);
-  background: var(--q-accent-fill);
-  box-shadow: none;
+[q="SectionItem"] [q="DownloadsPage.Button"]:active {
+  --q-row-button-bg: var(--q-surface-pressed);
 }
 
-[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:not([q="DownloadsPage.RemoveFromQueue"]):hover {
-  color: var(--q-on-accent);
-  background: var(--q-accent-fill-hover);
+/* Accent is only for the one primary action. In the active section that is
+   Resume, which is the button on a row whose bar is stopped. In the queue
+   lists it is Update now, the button on a row with no queue state, only a
+   scheduled time. Pause, Move to top and Retry stay secondary. Steam gives
+   these buttons no class of their own, and the label is translated, so the
+   row state stands in for the label. */
+[q="SectionItem"]:is([q="DownloadsPage.Active"]:has([q="DownloadsPage.NotActive"]), :not([q="DownloadsPage.Active"]):not(:has([q="DownloadsPage.State"]))) [q="DownloadsPage.Button"]:not([q="DownloadsPage.RemoveFromQueue"]) {
+  --q-row-button-fg: var(--q-on-accent);
+  --q-row-button-bg: var(--q-accent-fill);
+  --q-row-button-edge: none;
 }
 
-[q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:enabled:not([q="DownloadsPage.RemoveFromQueue"]):active {
-  color: var(--q-on-accent);
-  background: var(--q-accent-fill-pressed);
+[q="SectionItem"]:is([q="DownloadsPage.Active"]:has([q="DownloadsPage.NotActive"]), :not([q="DownloadsPage.Active"]):not(:has([q="DownloadsPage.State"]))) [q="DownloadsPage.Button"]:not([q="DownloadsPage.RemoveFromQueue"]):hover {
+  --q-row-button-bg: var(--q-accent-fill-hover);
+}
+
+[q="SectionItem"]:is([q="DownloadsPage.Active"]:has([q="DownloadsPage.NotActive"]), :not([q="DownloadsPage.Active"]):not(:has([q="DownloadsPage.State"]))) [q="DownloadsPage.Button"]:not([q="DownloadsPage.RemoveFromQueue"]):active {
+  --q-row-button-bg: var(--q-accent-fill-pressed);
 }
 
 [q="SectionItem"] [q="DownloadsPage.Button"] svg {
