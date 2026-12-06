@@ -232,40 +232,40 @@ select {
   color: var(--q-text-tertiary);
 }
 
-.ModalDialogPopup .DialogBody.DialogBody {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogBody.DialogBody {
   color: var(--q-text-secondary);
 }
 
-.ModalDialogPopup .SettingsDialogDescriptionText.SettingsDialogDescriptionText,
-.ModalDialogPopup :is(.EntryValue, .SteamCloudUsage, .BrowseDiskSizeLabel, .BetaLastUpdated, .DropDownLabelDescription, .DefaultOptionText, .BuildInfo.BuildInfo, .SpecialSectionText.SpecialSectionText.SpecialSectionText.SpecialSectionText) {
+.ModalDialogPopup ._3w92Ej5Kq7nbt5WACQ6jwI._3w92Ej5Kq7nbt5WACQ6jwI,
+.ModalDialogPopup :is(._3qIXY674NedSZNa-CXtNlt, ._1PBuyc38k9xkUt4KB_lXh-, .chISoWq9a8Rx4u5cMNMCd, ._2Dfy8vuNMdABIKGO2KHbVF, ._3sCkhDJ57IT9iI8VuF4bSe, ._3FgV6oQH8JCN-J9BPCCs14, .cbinvNOoQE045ZV5gCk_N, .TlSg5YiFT0KKv6hj9YlKm, .t4XYbyKAM5Yz-nmWNHSLB.t4XYbyKAM5Yz-nmWNHSLB, ._3HOm6KmoXLktGGI2qrr6bu._3HOm6KmoXLktGGI2qrr6bu._3HOm6KmoXLktGGI2qrr6bu._3HOm6KmoXLktGGI2qrr6bu) {
   color: var(--q-text-secondary);
 }
 
-.ModalDialogPopup .SettingsDialogBodyText.SettingsDialogBodyText,
-.ModalDialogPopup :is(.BetaLabel, .DropDownLabelTitle, .DriveUsageNumber) {
+.ModalDialogPopup ._1RCWDLVLFja1TdD1P53BMq._1RCWDLVLFja1TdD1P53BMq,
+.ModalDialogPopup :is(._3H9mJurCFIkAqvWpYfEaDM, ._3g-QHB82IGz91Hsk1Hw4lh, ._181OY9APZJDARykJ_KOFPE) {
   color: var(--q-text-primary);
 }
 
-.ModalDialogPopup :is(.BetaName.BetaName.BetaName, .SteamInputStatusGrid .SteamInputStatus.SteamInputStatus.SteamInputStatus) {
+.ModalDialogPopup :is(._33vTXbnDrHUQCTEKwJC3Eh._33vTXbnDrHUQCTEKwJC3Eh._33vTXbnDrHUQCTEKwJC3Eh, ._3lj3-GDYOlcoIFB3fFo1ko ._2H4LypEOvoKY3pHtDIpt5l._2H4LypEOvoKY3pHtDIpt5l._2H4LypEOvoKY3pHtDIpt5l) {
   color: var(--q-text-primary);
 }
 
-.ModalDialogPopup .AppsGrid :is(.AppUsageText.AppUsageText.AppUsageText, .AppUsageValue.AppUsageValue.AppUsageValue),
-.ModalDialogPopup .AppsGrid .AppHeaderValue.AppHeaderValue,
-.ModalDialogPopup .DriveUsage .DriveName.DriveName {
+.ModalDialogPopup ._2n6FNLKyb6al_YPk13xS7S :is(._1G9v2mshuM0YQNG51iX5fH._1G9v2mshuM0YQNG51iX5fH._1G9v2mshuM0YQNG51iX5fH, ._2B8djgiwv5XCyvzl7GxWBA._2B8djgiwv5XCyvzl7GxWBA._2B8djgiwv5XCyvzl7GxWBA),
+.ModalDialogPopup ._2n6FNLKyb6al_YPk13xS7S ._3X3BBs3tVxzpy2wDfRoHwC._3X3BBs3tVxzpy2wDfRoHwC,
+.ModalDialogPopup ._1LvKJs5FKB30xbur_XL2DL ._1rihlgVMF4Q_fFZDnXeVt5._1rihlgVMF4Q_fFZDnXeVt5 {
   color: var(--q-text-secondary);
 }
 
-.ModalDialogPopup .AppsGrid .AppBodyLeft .AppInfo .AppUsageLink:hover :is(.AppUsageText, .AppUsageValue),
-.ModalDialogPopup .AppsGrid .AppBodyLeft .AppInfo .SpecialSectionText:hover {
+.ModalDialogPopup ._2n6FNLKyb6al_YPk13xS7S .d9dlNsZ74TUTz3j0b1Syi ._g4ceYb5tVuSmXg0aNEdR ._3VH5fiCX_yRu0oV5Adyqfq:hover :is(._1G9v2mshuM0YQNG51iX5fH, ._2B8djgiwv5XCyvzl7GxWBA),
+.ModalDialogPopup ._2n6FNLKyb6al_YPk13xS7S .d9dlNsZ74TUTz3j0b1Syi ._g4ceYb5tVuSmXg0aNEdR ._3HOm6KmoXLktGGI2qrr6bu:hover {
   color: var(--q-text-primary);
 }
 
-.ModalDialogPopup .AppsGrid .AppHeader .Rule.Rule {
+.ModalDialogPopup ._2n6FNLKyb6al_YPk13xS7S ._3_uaa39SNrhTAYH7hF9tbE ._2iZ4o1LliFQ93guDcyj81Q._2iZ4o1LliFQ93guDcyj81Q {
   background-color: var(--q-stroke-subtle);
 }
 
-.ModalDialogPopup .DriveSettingsButton.DriveSettingsButton {
+.ModalDialogPopup ._1WKUOT3FdB9-48MMP0Tz9l._1WKUOT3FdB9-48MMP0Tz9l {
   background-color: var(--q-surface-card);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
@@ -273,48 +273,48 @@ select {
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-.ModalDialogPopup .DriveSettingsButton.DriveSettingsButton:hover {
+.ModalDialogPopup ._1WKUOT3FdB9-48MMP0Tz9l._1WKUOT3FdB9-48MMP0Tz9l:hover {
   background-color: var(--q-surface-hover);
 }
 
-.ModalDialogPopup button.FatButton.FatButton:not(.FatButtonFocus) .Details.Details {
+.ModalDialogPopup button.TEWmsM70ZLEOxLAjDMpcv.TEWmsM70ZLEOxLAjDMpcv:not(._2rd6kyE9QIMeIPPOJ19fOq) ._3Wb9yDmYPUJksCr7HmaT9H._3Wb9yDmYPUJksCr7HmaT9H {
   color: var(--q-text-secondary);
 }
 
-.ModalDialogPopup :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .SteamInputLink, .LearnMore, .ConfigureMic) {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .fy_T9oPtxbR-D7zn8uhXg, ._1ApAAvLebqhw20EWJ8lPQD, ._3yThygN5Ps_AkPwAlNxpvA) {
   color: var(--q-accent-text);
 }
 
-.ModalDialogPopup :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .SteamInputLink, .LearnMore, .ConfigureMic):hover {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .fy_T9oPtxbR-D7zn8uhXg, ._1ApAAvLebqhw20EWJ8lPQD, ._3yThygN5Ps_AkPwAlNxpvA):hover {
   color: var(--q-text-primary);
 }
 
-.ModalDialogPopup .FakeContainer.FakeContainer {
+.ModalDialogPopup ._3Vl2zkYPoCpw1q_1n28D3z._3Vl2zkYPoCpw1q_1n28D3z {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
 }
 
-.ModalDialogPopup .ProgressBar.ProgressBar {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-nHjRywUoX7Mpyc6JOPaQ._1-nHjRywUoX7Mpyc6JOPaQ {
   --gpColor-Blue: var(--q-accent-fill);
   background: var(--q-stroke-control);
   border-radius: var(--q-radius-control);
 }
 
-.ModalDialogPopup .DialogBody .SteamInputStatusGrid.SteamInputStatusGrid {
+.ModalDialogPopup .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko._3lj3-GDYOlcoIFB3fFo1ko {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
 }
 
-.ModalDialogPopup .SteamInputStatusGrid .ControllerPip.ControllerPip.ControllerConnected {
+.ModalDialogPopup ._3lj3-GDYOlcoIFB3fFo1ko ._3QVsc21O3y-P2jJiD5t6-s._3QVsc21O3y-P2jJiD5t6-s._11Gq_4A3cMXdDfUnoeM14v {
   background-color: var(--q-accent-fill);
   filter: none;
 }
 
-.ModalDialogPopup .SectionTopLine.SectionTopLine.SectionTopLine {
+.ModalDialogPopup .r3hOLjghfVd2FkvKjlsrO.r3hOLjghfVd2FkvKjlsrO.r3hOLjghfVd2FkvKjlsrO {
   border-top-color: var(--q-stroke-subtle);
 }
 
-.ModalDialogPopup .ControlBox.Variant-basic.Variant-basic {
+.ModalDialogPopup ._2gL71Yq-HzVI9oOGyWu3jH.xqG5GdDEeYauX2ots2DLl.xqG5GdDEeYauX2ots2DLl {
   --bg-color: var(--q-surface-card);
   --bg-color-hover: var(--q-surface-hover);
   --bg-color-focus: var(--q-surface-hover);
@@ -368,41 +368,41 @@ select {
   outline-offset: -2px;
 }
 
-.MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
+.MillenniumWindow_GameProperties .X3pN_ESh0aoxmm2nK65Hu.X3pN_ESh0aoxmm2nK65Hu.X3pN_ESh0aoxmm2nK65Hu {
   background: var(--q-surface-card);
   color: var(--q-text-secondary);
   text-transform: none;
   letter-spacing: 0;
 }
 
-.MillenniumWindow_GameProperties .BetaRow.OddRow.OddRow.OddRow {
+.MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG._2fy9Xqi70es7wkqy4iOvBE._2fy9Xqi70es7wkqy4iOvBE._2fy9Xqi70es7wkqy4iOvBE {
   background: var(--q-bg-base);
 }
 
-.MillenniumWindow_GameProperties .BetaRow.EvenRow.EvenRow.EvenRow {
+.MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG._231y-BrqpRH85PNLgfseSR._231y-BrqpRH85PNLgfseSR._231y-BrqpRH85PNLgfseSR {
   background: var(--q-surface-card);
 }
 
-.MillenniumWindow_GameProperties .BetasTable.BetasTable.BetasTable {
+.MillenniumWindow_GameProperties ._3jWpi0kJp_piNEvdMufMmy._3jWpi0kJp_piNEvdMufMmy._3jWpi0kJp_piNEvdMufMmy {
   border-color: var(--q-stroke-control);
   box-shadow: none;
 }
 
-.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow:hover {
+.MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG._1LCoWsUrJmZHr7SVX0luaG._1LCoWsUrJmZHr7SVX0luaG:hover {
   background: var(--q-surface-hover);
 }
 
-.MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
+.MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG.dB7T-kfL2b2b0jd9Zg9fa ._2d_FE9TOpHt1FsYhLEpjCp._2d_FE9TOpHt1FsYhLEpjCp._2d_FE9TOpHt1FsYhLEpjCp {
   border-inline-start-color: var(--q-accent-fill);
 }
 
 @media (forced-colors: active) {
-  .ModalDialogPopup :is(.ControlBox.Variant-basic.Variant-basic, .DriveSettingsButton.DriveSettingsButton):not(:focus-visible) {
+  .ModalDialogPopup :is(._2gL71Yq-HzVI9oOGyWu3jH.xqG5GdDEeYauX2ots2DLl.xqG5GdDEeYauX2ots2DLl, ._1WKUOT3FdB9-48MMP0Tz9l._1WKUOT3FdB9-48MMP0Tz9l):not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
 
-  .ModalDialogPopup .ProgressBar.ProgressBar {
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-nHjRywUoX7Mpyc6JOPaQ._1-nHjRywUoX7Mpyc6JOPaQ {
     --gpColor-Blue: Highlight;
     outline: 1px solid ButtonText;
     outline-offset: -1px;

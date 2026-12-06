@@ -130,21 +130,21 @@
    that most text inherits, so it moves to secondary text and the labels that
    Steam lifts to light grey move to primary text. Each rule doubles its class
    to outweigh Steam's two and three class rules. */
-.ModalDialogPopup .DialogBody.DialogBody {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogBody.DialogBody {
   color: var(--q-text-secondary);
 }
 
-.ModalDialogPopup .SettingsDialogDescriptionText.SettingsDialogDescriptionText,
-.ModalDialogPopup :is(.EntryValue, .SteamCloudUsage, .BrowseDiskSizeLabel, .BetaLastUpdated, .DropDownLabelDescription, .DefaultOptionText, .BuildInfo.BuildInfo, .SpecialSectionText.SpecialSectionText.SpecialSectionText.SpecialSectionText) {
+.ModalDialogPopup [q="SettingsDialogDescriptionText"][q="SettingsDialogDescriptionText"],
+.ModalDialogPopup :is([q="SettingsDialogFatButton.EntryValue"], [q="SteamGuardIcon.EntryValue"], [q="FolderLink.EntryValue"], [q="SteamCloudUsage"], [q="BrowseDiskSizeLabel"], [q="BetaLastUpdated"], [q="DropDownLabelDescription"], [q="DefaultOptionText"], [q="BuildInfo"][q="BuildInfo"], [q="SpecialSectionText"][q="SpecialSectionText"][q="SpecialSectionText"][q="SpecialSectionText"]) {
   color: var(--q-text-secondary);
 }
 
-.ModalDialogPopup .SettingsDialogBodyText.SettingsDialogBodyText,
-.ModalDialogPopup :is(.BetaLabel, .DropDownLabelTitle, .DriveUsageNumber) {
+.ModalDialogPopup [q="SettingsDialogBodyText"][q="SettingsDialogBodyText"],
+.ModalDialogPopup :is([q="BetaLabel"], [q="DropDownLabelTitle"], [q="DriveUsageNumber"]) {
   color: var(--q-text-primary);
 }
 
-.ModalDialogPopup :is(.BetaName.BetaName.BetaName, .SteamInputStatusGrid .SteamInputStatus.SteamInputStatus.SteamInputStatus) {
+.ModalDialogPopup :is([q="BetaName"][q="BetaName"][q="BetaName"], [q="SteamInputStatusGrid"] [q="SteamInputStatus"][q="SteamInputStatus"][q="SteamInputStatus"]) {
   color: var(--q-text-primary);
 }
 
@@ -152,22 +152,22 @@
    three and four classes under the page, so the doubled classes go one higher.
    The grey on the amounts and the drive path was too dim to read, so they take
    secondary text. A hovered row lifts its text to primary. */
-.ModalDialogPopup .AppsGrid :is(.AppUsageText.AppUsageText.AppUsageText, .AppUsageValue.AppUsageValue.AppUsageValue),
-.ModalDialogPopup .AppsGrid .AppHeaderValue.AppHeaderValue,
-.ModalDialogPopup .DriveUsage .DriveName.DriveName {
+.ModalDialogPopup [q="ContentManagement.AppsGrid"] :is([q="AppUsageText"][q="AppUsageText"][q="AppUsageText"], [q="AppUsageValue"][q="AppUsageValue"][q="AppUsageValue"]),
+.ModalDialogPopup [q="ContentManagement.AppsGrid"] [q="AppHeaderValue"][q="AppHeaderValue"],
+.ModalDialogPopup [q="DriveUsage"] [q="DriveName"][q="DriveName"] {
   color: var(--q-text-secondary);
 }
 
-.ModalDialogPopup .AppsGrid .AppBodyLeft .AppInfo .AppUsageLink:hover :is(.AppUsageText, .AppUsageValue),
-.ModalDialogPopup .AppsGrid .AppBodyLeft .AppInfo .SpecialSectionText:hover {
+.ModalDialogPopup [q="ContentManagement.AppsGrid"] [q="AppBodyLeft"] [q="AppInfo"] [q="AppUsageLink"]:hover :is([q="AppUsageText"], [q="AppUsageValue"]),
+.ModalDialogPopup [q="ContentManagement.AppsGrid"] [q="AppBodyLeft"] [q="AppInfo"] [q="SpecialSectionText"]:hover {
   color: var(--q-text-primary);
 }
 
-.ModalDialogPopup .AppsGrid .AppHeader .Rule.Rule {
+.ModalDialogPopup [q="ContentManagement.AppsGrid"] [q="ContentManagement.AppHeader"] [q="ContentManagement.Rule"][q="ContentManagement.Rule"] {
   background-color: var(--q-stroke-subtle);
 }
 
-.ModalDialogPopup .DriveSettingsButton.DriveSettingsButton {
+.ModalDialogPopup [q="DriveSettingsButton"][q="DriveSettingsButton"] {
   background-color: var(--q-surface-card);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
@@ -175,56 +175,56 @@
   transition: color 100ms ease-out, background-color 100ms ease-out;
 }
 
-.ModalDialogPopup .DriveSettingsButton.DriveSettingsButton:hover {
+.ModalDialogPopup [q="DriveSettingsButton"][q="DriveSettingsButton"]:hover {
   background-color: var(--q-surface-hover);
 }
 
-.ModalDialogPopup button.FatButton.FatButton:not(.FatButtonFocus) .Details.Details {
+.ModalDialogPopup button[q="FatButton"][q="FatButton"]:not([q="FatButtonFocus"]) [q="FatButton.Details"][q="FatButton.Details"] {
   color: var(--q-text-secondary);
 }
 
 /* Links and the values that act as links. Steam colors them light blue, grey
    or light grey by page, and brightens some on hover. */
-.ModalDialogPopup :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .SteamInputLink, .LearnMore, .ConfigureMic) {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), [q="SteamInputLink"], [q="OverlayTabSetting.LearnMore"], [q="ConfigureMic"]) {
   color: var(--q-accent-text);
 }
 
-.ModalDialogPopup :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .SteamInputLink, .LearnMore, .ConfigureMic):hover {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), [q="SteamInputLink"], [q="OverlayTabSetting.LearnMore"], [q="ConfigureMic"]):hover {
   color: var(--q-text-primary);
 }
 
 /* Surfaces. The update timing card is a card step, the microphone level track
    is the control edge step with the accent for its fill, which Steam sets as an
    inline blue through a variable, and the controller list is a card. */
-.ModalDialogPopup .FakeContainer.FakeContainer {
+.ModalDialogPopup [q="FakeContainer"][q="FakeContainer"] {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
 }
 
-.ModalDialogPopup .ProgressBar.ProgressBar {
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ProgressBarIndeterminate.ProgressBar"][q="ProgressBarIndeterminate.ProgressBar"] {
   --gpColor-Blue: var(--q-accent-fill);
   background: var(--q-stroke-control);
   border-radius: var(--q-radius-control);
 }
 
-.ModalDialogPopup .DialogBody .SteamInputStatusGrid.SteamInputStatusGrid {
+.ModalDialogPopup .DialogBody [q="SteamInputStatusGrid"][q="SteamInputStatusGrid"] {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
 }
 
-.ModalDialogPopup .SteamInputStatusGrid .ControllerPip.ControllerPip.ControllerConnected {
+.ModalDialogPopup [q="SteamInputStatusGrid"] [q="ControllerPip"][q="ControllerPip"][q="ControllerConnected"] {
   background-color: var(--q-accent-fill);
   filter: none;
 }
 
-.ModalDialogPopup .SectionTopLine.SectionTopLine.SectionTopLine {
+.ModalDialogPopup [q="SectionTopLine"][q="SectionTopLine"][q="SectionTopLine"] {
   border-top-color: var(--q-stroke-subtle);
 }
 
 /* Select box, used for the notification delivery choices. It is a combobox
    that takes its colors from variables, so the variables are set and the edge
    matches the dropdown button in controls.css. */
-.ModalDialogPopup .ControlBox.Variant-basic.Variant-basic {
+.ModalDialogPopup [q="ControlBox"][q="Variant-inset.Variant-basic"][q="Variant-inset.Variant-basic"] {
   --bg-color: var(--q-surface-card);
   --bg-color-hover: var(--q-surface-hover);
   --bg-color-focus: var(--q-surface-hover);
@@ -287,38 +287,37 @@
 }
 
 /* Game versions list in properties. Steam paints the header and the striped
-   rows in blue greys and edges the table in near black. The header takes the card step and the rows alternate
-   between the base and card steps. The selected row's 3px start edge bar is the
+   rows in blue greys and edges the table in near black. The header takes the
+   card step and the rows alternate between the base and card steps. The selected row's 3px start edge bar is the
    left border Steam gives its radio cell, recolored to the accent. It is the
    only bar, so no second one is drawn. */
-.MillenniumWindow_GameProperties .BetaHeaderRow.BetaHeaderRow.BetaHeaderRow {
+.MillenniumWindow_GameProperties [q="BetaHeaderRow"][q="BetaHeaderRow"][q="BetaHeaderRow"] {
   background: var(--q-surface-card);
   color: var(--q-text-secondary);
   text-transform: none;
   letter-spacing: 0;
 }
 
-.MillenniumWindow_GameProperties .BetaRow.OddRow.OddRow.OddRow {
+.MillenniumWindow_GameProperties [q="BetaRow"][q="OddRow"][q="OddRow"][q="OddRow"] {
   background: var(--q-bg-base);
 }
 
-.MillenniumWindow_GameProperties .BetaRow.EvenRow.EvenRow.EvenRow {
+.MillenniumWindow_GameProperties [q="BetaRow"][q="EvenRow"][q="EvenRow"][q="EvenRow"] {
   background: var(--q-surface-card);
 }
 
-.MillenniumWindow_GameProperties .BetasTable.BetasTable.BetasTable {
+.MillenniumWindow_GameProperties [q="BetasTable"][q="BetasTable"][q="BetasTable"] {
   border-color: var(--q-stroke-control);
   box-shadow: none;
 }
 
-.MillenniumWindow_GameProperties .BetaRow.BetaRow.BetaRow:hover {
+.MillenniumWindow_GameProperties [q="BetaRow"][q="BetaRow"][q="BetaRow"]:hover {
   background: var(--q-surface-hover);
 }
 
-.MillenniumWindow_GameProperties .BetaRow.Selected .BetaRadioButton.BetaRadioButton.BetaRadioButton {
+.MillenniumWindow_GameProperties [q="BetaRow"][q="BetaRow.Selected"] [q="BetaRadioButton"][q="BetaRadioButton"][q="BetaRadioButton"] {
   border-inline-start-color: var(--q-accent-fill);
 }
-
 
 /* High contrast mode drops box shadows and replaces background colors, so the
    select box and the drive menu button keep an edge as an outline unless they
@@ -326,12 +325,12 @@
    fill, which Steam sets inline through a variable, becomes the selection
    color. */
 @media (forced-colors: active) {
-  .ModalDialogPopup :is(.ControlBox.Variant-basic.Variant-basic, .DriveSettingsButton.DriveSettingsButton):not(:focus-visible) {
+  .ModalDialogPopup :is([q="ControlBox"][q="Variant-inset.Variant-basic"][q="Variant-inset.Variant-basic"], [q="DriveSettingsButton"][q="DriveSettingsButton"]):not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
 
-  .ModalDialogPopup .ProgressBar.ProgressBar {
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) [q="ProgressBarIndeterminate.ProgressBar"][q="ProgressBarIndeterminate.ProgressBar"] {
     --gpColor-Blue: Highlight;
     outline: 1px solid ButtonText;
     outline-offset: -1px;
