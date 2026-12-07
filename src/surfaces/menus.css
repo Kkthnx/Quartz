@@ -18,8 +18,9 @@
 
 /* Surface. Steam paints a radial gradient on the popup and a flat blue on the
    inner list, so the background shorthand clears the gradient. The edge is
-   the Windows 1px flyout stroke with no shadow, because most menus are their
-   own window sized to the menu and a shadow would be cut off. The stroke is
+   a 1px stroke with no shadow, because most menus are their own window sized
+   to the menu and a shadow would be cut off. Without the shadow the Windows
+   flyout stroke is too faint to show, so the edge is the control step. The stroke is
    an inset outline so it adds no size to a window that Steam measured. The
    popup is tabindex 0 and holds focus, so the base ring would box the whole
    menu. The focus-visible rule keeps the stroke instead. */
@@ -27,7 +28,7 @@
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: none;
-  outline: 1px solid var(--q-stroke-subtle);
+  outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
   color: var(--q-text-primary);
   font-family: var(--q-font-text);
@@ -36,7 +37,7 @@
 }
 
 [q="ContextMenuPopup.contextMenu"][q="ContextMenuPopup.ContextMenuPosition"]:focus-visible {
-  outline: 1px solid var(--q-stroke-subtle);
+  outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
 }
 
@@ -164,7 +165,7 @@
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: none;
-  outline: 1px solid var(--q-stroke-subtle);
+  outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
 }
 

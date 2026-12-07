@@ -70,10 +70,11 @@
    bottom edge. The edges are borders, not box shadows, so high contrast mode
    keeps them and the base focus rule cannot clear them. The rest state holds
    1px of bottom padding that the thicker focused edge takes, so the text
-   does not move. */
+   does not move. The height is a minimum, so Steam's multi-line fields
+   still grow. */
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
   box-sizing: border-box;
-  height: 32px;
+  min-height: 32px;
   padding-block: 0 1px;
   padding-inline: 10px 6px;
   color: var(--q-text-primary);
@@ -98,9 +99,13 @@
   padding-block-end: 0;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled,
+/* A read-only field keeps its edge and its focus edge, as in Windows. Only
+   a disabled one, which cannot take focus, drops to the subtle edge. */
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
   color: var(--q-text-disabled);
+}
+
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled {
   border-color: var(--q-stroke-subtle);
 }
 
@@ -128,15 +133,18 @@
   transition: color 83ms linear, background-color 83ms linear;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled):hover {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):hover {
   background: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled):active {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):active {
   background: var(--q-surface-pressed);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:disabled {
+/* Steam also halves a disabled dropdown's opacity, which is undone so the
+   disabled text step reads as intended. */
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:is(:disabled, .Disabled) {
+  opacity: 1;
   color: var(--q-text-disabled);
   background: var(--q-surface-raised);
   box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);

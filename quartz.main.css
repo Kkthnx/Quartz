@@ -1298,7 +1298,7 @@ select {
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
   box-sizing: border-box;
-  height: 32px;
+  min-height: 32px;
   padding-block: 0 1px;
   padding-inline: 10px 6px;
   color: var(--q-text-primary);
@@ -1323,9 +1323,11 @@ select {
   padding-block-end: 0;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled,
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
   color: var(--q-text-disabled);
+}
+
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled {
   border-color: var(--q-stroke-subtle);
 }
 
@@ -1348,15 +1350,16 @@ select {
   transition: color 83ms linear, background-color 83ms linear;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled):hover {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):hover {
   background: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled):active {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):active {
   background: var(--q-surface-pressed);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:disabled {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:is(:disabled, .Disabled) {
+  opacity: 1;
   color: var(--q-text-disabled);
   background: var(--q-surface-raised);
   box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
@@ -2284,7 +2287,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: none;
-  outline: 1px solid var(--q-stroke-subtle);
+  outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
   color: var(--q-text-primary);
   font-family: var(--q-font-text);
@@ -2293,7 +2296,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 }
 
 .PP7LM0Ow1K5qkR8WElLpt._2yAm5LY_eu-Vg_52l0HFlM:focus-visible {
-  outline: 1px solid var(--q-stroke-subtle);
+  outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
 }
 
@@ -2398,7 +2401,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: none;
-  outline: 1px solid var(--q-stroke-subtle);
+  outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
 }
 

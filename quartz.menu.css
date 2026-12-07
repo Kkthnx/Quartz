@@ -157,7 +157,7 @@ select {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: none;
-  outline: 1px solid var(--q-stroke-subtle);
+  outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
   color: var(--q-text-primary);
   font-family: var(--q-font-text);
@@ -166,7 +166,7 @@ select {
 }
 
 .PP7LM0Ow1K5qkR8WElLpt._2yAm5LY_eu-Vg_52l0HFlM:focus-visible {
-  outline: 1px solid var(--q-stroke-subtle);
+  outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
 }
 
@@ -271,7 +271,7 @@ select {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
   box-shadow: none;
-  outline: 1px solid var(--q-stroke-subtle);
+  outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
 }
 
