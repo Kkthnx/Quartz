@@ -1,70 +1,16 @@
-/* Bottom bar. Add a Game on the left, the download status in the middle and
-   Friends and Chat on the right. It sits on the base step like the page above
-   it, with a 1px top edge in place of Steam's navy gradient and corner glints.
-   Each button is a quiet text button, filled on hover and one step darker
-   while pressed. The three are plain divs that Steam does not put in the tab
-   order, so keyboard focus only applies if a later client makes them
-   focusable, and then the shared ring shows. */
-[q="BottomBarContainer.BottomBar"] {
-  background: var(--q-bg-base);
-  box-shadow: inset 0 1px 0 var(--q-stroke-subtle);
-}
+/* Bottom bar. Its buttons are rows of the pane footer, laid out in
+   shell.css and drawn by the shared row rule in nav.css. What is left here
+   is the download bar and Steam's update alerts. */
 
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]) {
-  border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
-}
-
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover {
-  background-color: var(--q-surface-hover);
-}
-
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):active {
-  background-color: var(--q-surface-pressed);
-}
-
-/* Labels and icons. Steam colors them gray blue and flashes white on hover.
-   Status is the word on the download detail line. */
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]) :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"], [q="BottomBarContainer.Status"]) {
-  color: var(--q-text-secondary);
-  transition: color 100ms ease-out;
-}
-
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]) [q="BottomBarContainer.Icon"] {
-  color: var(--q-text-tertiary);
-  transition: color 100ms ease-out;
-}
-
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"], [q="BottomBarContainer.Status"]) {
-  color: var(--q-text-primary);
-}
-
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):hover [q="BottomBarContainer.Icon"] {
-  color: var(--q-text-secondary);
-}
-
-/* Download progress. While something downloads the middle button grows a
-   detail line and a 3px bar. Steam sets the status line blue, then white on
-   hover, and sets the bar colors through two custom properties on the shared
-   bar. The line takes secondary text like the rest of the bar and the bar
-   takes the download color on the control edge track. Steam sets the bar
-   properties at two classes, so the key is repeated. */
+/* Download progress. Steam sets the bar colors through two custom
+   properties on the shared bar, at two classes, so the key is repeated. */
 [q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.ProgressBar"][q="BottomBarContainer.ProgressBar"] {
   --color-progress-bar-foreground: var(--q-download);
   --color-progress-bar-background: var(--q-stroke-control);
   border-radius: var(--q-radius-control);
 }
 
-[q="BottomBarContainer.DownloadStatusContent"] [q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.StatusLine"] {
-  color: var(--q-text-secondary);
-  transition: color 100ms ease-out;
-}
-
-[q="BottomBarContainer.DownloadStatusContent"]:hover [q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.StatusLine"] {
-  color: var(--q-text-primary);
-}
-
-/* Update strip above the bar, such as the notice that Steam was updated and
+/* Update strip under the content, such as the notice that Steam was updated and
    needs a restart. Steam fills it with the bright blue, or a red for errors,
    and darkens its buttons with black. It becomes an informational bar on the
    card step with the subtle stroke, the icon in the accent, and Windows
@@ -110,21 +56,9 @@
   background-color: var(--q-surface-pressed);
 }
 
-/* High contrast mode drops the box shadow edge and the hover fill. A system
-   color border takes the edge and the box is one pixel shorter so the bar keeps
-   its 50px height. It and the hovered or pressed button gets an outline. The
-   update strip gets an outline too, two pixels wide when it is an error. */
+/* High contrast mode drops the box shadow edges. The update strip gets an
+   outline, two pixels wide when it is an error, and so do its buttons. */
 @media (forced-colors: active) {
-  [q="BottomBarContainer.BottomBar"] {
-    border-top: 1px solid ButtonText;
-    flex-basis: 49px;
-  }
-
-  [q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"], [q="BottomBarContainer.DownloadStatusContent"]):is(:hover, :active) {
-    outline: 1px solid Highlight;
-    outline-offset: -1px;
-  }
-
   [q="BottomBarContainer"] [q="Alert"][q="Alert"] {
     outline: 1px solid CanvasText;
     outline-offset: -1px;

@@ -1,6 +1,6 @@
 /* Navigation pane. Store, Library, Community, Profile and Console become the
    rows of a Windows navigation pane in column 1 of the grid in shell.css.
-   The pane is 300px with icon and label from 1400px up and a 48px icon rail
+   The pane is 220px with icon and label from 1400px up and a 48px icon rail
    below that. The arrows moved to the title bar in titlebar.css.
 
    Steam opens an item's hover flyout at the left and bottom of the item's
@@ -11,7 +11,10 @@
    wrapper, so hover and click work as before.
 
    Steam's selected rule weighs four classes, so the item and the button keys
-   are doubled to win without !important. */
+   are doubled to win without !important.
+
+   The footer rows from the bottom bar in shell.css and the script's own
+   items share the row look below. Only the Steam items need the anchor. */
 
 /* The wrapper holds a 36px row with 2px above and below. */
 [q="SuperNavMenu"][q="SuperNavMenu"] {
@@ -22,27 +25,21 @@
   height: 0;
   margin: 2px 0 38px;
   padding: 0;
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  text-transform: none;
   -webkit-app-region: no-drag;
 }
 
 /* The row. 4px from each pane edge, a 40px icon box, then the label on one
    line. The label stays primary text in every state but disabled. */
-[q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
-  position: absolute;
-  top: 0;
-  left: calc(4px - var(--q-nav-pane));
+:is([q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], [q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"], .QuartzNavItem) {
+  position: relative;
   box-sizing: border-box;
-  width: calc(var(--q-nav-pane) - 8px);
   min-height: 36px;
+  margin: 2px 4px;
   padding: 8px 12px 8px 40px;
   border-radius: var(--q-radius-control);
   color: var(--q-text-primary);
-  font-weight: 400;
+  font: 400 14px/20px var(--q-font-text);
+  text-transform: none;
   text-shadow: none;
   white-space: nowrap;
   overflow: hidden;
@@ -50,7 +47,7 @@
   transition: background-color 83ms linear;
 }
 
-[q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
+:is([q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], [q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"], .QuartzNavItem)::before {
   content: "";
   position: absolute;
   top: 0;
@@ -62,23 +59,35 @@
   background-repeat: no-repeat;
 }
 
+/* A Steam item's row hangs from its 0 by 0 wrapper at the pane's left. */
+[q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+  position: absolute;
+  top: 0;
+  left: calc(4px - var(--q-nav-pane));
+  width: calc(var(--q-nav-pane) - 8px);
+  margin: 0;
+}
+
 /* Hover holds while the item's flyout is open, so the row stays lit while
    the mouse is in the flyout. */
 [q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):is(:hover, [q="MenuWrapper.MenuOpen"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
-[q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Selected"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+[q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Selected"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
+:is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.DownloadStatusContent"], [q="BottomBarContainer.FriendsButton"], .QuartzNavItem):not([q="BottomBarContainer.Disabled"]):hover {
   background-color: var(--q-fill-subtle-hover);
 }
 
-[q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):active > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+[q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):active > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
+:is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.DownloadStatusContent"], [q="BottomBarContainer.FriendsButton"], .QuartzNavItem):not([q="BottomBarContainer.Disabled"]):active {
   background-color: var(--q-fill-subtle-pressed);
 }
 
-[q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Disabled"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+[q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Disabled"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
+[q="BottomBarContainer.BottomBar"] > [q="BottomBarContainer.FriendsButton"][q="BottomBarContainer.Disabled"][q="BottomBarContainer.Disabled"] {
   color: var(--q-text-disabled);
   cursor: default;
 }
 
-[q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Disabled"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
+:is([q="SuperNavMenu.Disabled"] > [q="SuperNavMenu.MenuButton"], [q="BottomBarContainer.Disabled"])::before {
   opacity: 0.4;
 }
 
@@ -123,6 +132,25 @@
   background-image: svg("console");
 }
 
+/* Footer icons. Steam's own icons give way to the pane's, so every row has
+   its icon in the same 40px box and its label in the same column. While a
+   game downloads its cover is hidden the same way. */
+[q="BottomBarContainer.BottomBar"][q="BottomBarContainer.BottomBar"] [q="BottomBarContainer.Icon"] {
+  display: none;
+}
+
+[q="BottomBarContainer.AddGameButton"]::before {
+  background-image: svg("add-game");
+}
+
+[q="BottomBarContainer.DownloadStatusContent"]::before {
+  background-image: svg("downloads");
+}
+
+[q="BottomBarContainer.FriendsButton"]::before {
+  background-image: svg("friends");
+}
+
 /* Profile. The account name is hidden visually and stays in the markup for
    assistive tech. A fixed label stands in, since the pane never shows the
    name and the title bar keeps the avatar. */
@@ -139,7 +167,7 @@
 
 /* The rail shows icons only. The labels keep their text for assistive tech. */
 @media not all and (min-width: 1400px) {
-  [q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+  :is([q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], [q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"], .QuartzNavItem) {
     padding-right: 0;
     font-size: 0;
   }
@@ -156,7 +184,8 @@
     background: Highlight;
   }
 
-  [q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):is(:hover, [q="MenuWrapper.MenuOpen"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"] {
+  [q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):is(:hover, [q="MenuWrapper.MenuOpen"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
+  :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.DownloadStatusContent"], [q="BottomBarContainer.FriendsButton"], .QuartzNavItem):not([q="BottomBarContainer.Disabled"]):hover {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }

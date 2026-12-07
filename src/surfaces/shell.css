@@ -1,7 +1,8 @@
 /* Window layout. The frame becomes a Windows app grid with the nav pane in
    column 1 and the content in column 2. Row 1 is the title bar across both,
-   the nav rows follow, then the content row and the bottom bar row.
-   Five nav rows cover Console, and an empty one collapses to nothing.
+   the nav rows follow, then the content row and two rows for Steam's alerts
+   under the content. Five nav rows cover Console, and an empty one
+   collapses to nothing. The bottom bar becomes the pane footer.
    Steam leaves the nav bar out in Small Mode, so the grid, the arrow room
    and the pane edge apply only while the nav bar exists. Without it the
    frame stays Steam's column and the title bar sits over the content. */
@@ -12,7 +13,7 @@
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) {
   display: grid;
   grid-template-columns: var(--q-nav-pane) minmax(0, 1fr);
-  grid-template-rows: 32px repeat(5, auto) minmax(0, 1fr) auto;
+  grid-template-rows: 32px repeat(5, auto) minmax(0, 1fr) auto auto;
 }
 
 /* Unwrap the chrome so the title bar, the arrows and each nav tab sit on the
@@ -40,7 +41,7 @@
    Beside the pane it also gets a left edge and a rounded corner. Steam
    already clips it. */
 [q="ContentFrame"] {
-  grid-area: 2 / 2 / -2 / -1;
+  grid-area: 2 / 2 / -3 / -1;
   min-height: 0;
   background: var(--q-bg-layer);
   border-top: 1px solid var(--q-stroke-subtle);
@@ -51,6 +52,60 @@
   border-top-left-radius: var(--q-radius-overlay);
 }
 
-[q="BottomBarContainer"] {
-  grid-area: -2 / 2 / -1 / -1;
+/* Pane footer. The bottom bar's box goes and its alerts stack under the
+   content at full content width. The bar itself becomes a column pinned to
+   the pane's bottom under a hairline, and Add a Game, Downloads and Friends
+   and Chat become rows like the nav items in nav.css. Each keeps Steam's own
+   click. Steam's resize grip is fixed to the window corner, so it stays.
+   Steam drops the bar in Small Mode, where none of this applies. */
+[q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="BottomBarContainer"],
+[q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) [q="BottomBarContainer.DownloadStatus"] {
+  display: contents;
+}
+
+[q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="BottomBarContainer"] > :not([q="BottomBarContainer.BottomBar"]) {
+  grid-column: 2;
+}
+
+[q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) [q="BottomBarContainer.BottomBar"] {
+  grid-area: 7 / 1 / -1 / 2;
+  align-self: end;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 2px 0;
+  border-top: 1px solid var(--q-stroke-subtle);
+  background: none;
+  box-shadow: none;
+  -webkit-app-region: no-drag;
+}
+
+/* Labels take the row's text, so they hide in the rail with the rest. */
+[q="BottomBarContainer.BottomBar"][q="BottomBarContainer.BottomBar"][q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"], [q="BottomBarContainer.Status"], [q="BottomBarContainer.StatusLine"]) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+  font-size: inherit;
+  text-transform: none;
+}
+
+[q="BottomBarContainer.BottomBar"] [q="BottomBarContainer.DownloadStatusContent"][q="BottomBarContainer.DownloadStatusContent"] {
+  max-width: none;
+  gap: 0;
+}
+
+/* While a game downloads the row shows its status and percentage, and the
+   progress bar runs as a 2px line along the row's bottom. */
+[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.DetailedDownloadProgress"], [q="BottomBarContainer.ProgressBarWrapper"]) {
+  position: static;
+  width: auto;
+  min-width: 0;
+  gap: 0;
+}
+
+[q="BottomBarContainer.BottomBar"] [q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.ProgressBar"][q="BottomBarContainer.ProgressBar"] {
+  position: absolute;
+  inset: auto 8px 0;
+  width: auto;
+  height: 2px;
 }

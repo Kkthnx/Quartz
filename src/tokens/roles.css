@@ -54,7 +54,7 @@
 
   /* The nav pane is a compact rail until the window is wide enough to keep
      the game page usable beside the expanded pane. */
-  --q-nav-pane-expanded: 300px;
+  --q-nav-pane-expanded: 220px;
   --q-nav-pane-compact: 48px;
   --q-nav-pane: var(--q-nav-pane-compact);
 }

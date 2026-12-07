@@ -59,7 +59,7 @@
   --q-fill-subtle-hover: rgba(255, 255, 255, 0.0605);
   --q-fill-subtle-pressed: rgba(255, 255, 255, 0.0419);
 
-  --q-nav-pane-expanded: 300px;
+  --q-nav-pane-expanded: 220px;
   --q-nav-pane-compact: 48px;
   --q-nav-pane: var(--q-nav-pane-compact);
 }
