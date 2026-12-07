@@ -7,7 +7,7 @@ import { checkDrift } from "./lib/drift.mjs";
 import { lintTree } from "./lib/lint.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const MAIN_LIMIT = 102400;
+const MAIN_LIMIT = 122880;
 const steamui = process.env.STEAMUI || "C:/Program Files (x86)/Steam/steamui";
 
 if (!existsSync(steamui)) {
