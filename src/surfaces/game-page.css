@@ -254,7 +254,7 @@
 }
 
 [q="LinksSection.Link"]:not([q="LinksSection.Disabled"]):hover {
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
 }
 
 [q="LinksSection.Link"]:not([q="LinksSection.Disabled"]) [q="LinksSection.Text"] {
@@ -310,7 +310,7 @@ button.DialogButton[q="AppDetailsButton"] {
 
 button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="AppDetailsButton.BottomRight"], [q="AppDetailsButton.Left"], [q="AppDetailsButton.MoreVisible"]):hover {
   color: var(--q-text-primary);
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
 }
 
 /* Activity. The post box is a Windows text box and the day headings drop
@@ -462,6 +462,12 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
    icon use ButtonText, or GrayText when there is nothing to do. Focused
    buttons keep the focus ring. */
 @media (forced-colors: active) {
+  [q="LinksSection.Link"]:not([q="LinksSection.Disabled"]):hover,
+  button.DialogButton[q="AppDetailsButton"]:hover {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
   [q="PlayButtonContainer"] > [q="PlayButtonContainer.ButtonChild"]:not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;

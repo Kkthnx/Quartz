@@ -75,13 +75,13 @@
 /* The open submenu parent carries the active class. */
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"]:hover,
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"][q="ContextMenuPopup.active"] {
-  background: var(--q-surface-hover);
+  background: var(--q-fill-subtle-hover);
   color: var(--q-text-primary);
   --color-text-secondary: var(--q-text-secondary);
 }
 
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"]:active {
-  background: var(--q-surface-pressed);
+  background: var(--q-fill-subtle-pressed);
 }
 
 /* Disabled items keep no hover fill. The root menus mark them with the
@@ -178,11 +178,11 @@
 }
 
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"][q="OverlayAppDetails.ContextMenuAction"]:hover {
-  background: var(--q-surface-hover);
+  background: var(--q-fill-subtle-hover);
 }
 
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"][q="OverlayAppDetails.ContextMenuAction"]:active {
-  background: var(--q-surface-pressed);
+  background: var(--q-fill-subtle-pressed);
 }
 
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"][q="OverlayAppDetails.ContextMenuAction"]:is(.Download, .Update, .PreLoad, .Resume, .Install, .PurchaseApp, .BorrowApp) {
@@ -216,8 +216,13 @@
 }
 
 /* High contrast mode replaces background colors, so the checked marker is
-   redrawn with a system color. */
+   redrawn with a system color and the item under the pointer gets an edge. */
 @media (forced-colors: active) {
+  [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"]:is(:hover, [q="ContextMenuPopup.active"]):not(.disabled, [q="MenuWrapper.Disabled"], [q="ContextMenuPopup.MenuSectionHeader"]) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
   [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"].menuChecked::before {
     background: Highlight;
   }

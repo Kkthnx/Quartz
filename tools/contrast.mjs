@@ -33,6 +33,31 @@ export const RULES = [
   ["text-disabled", ["bg-base", "surface-card"], null, "disabled, exempt (info only)"],
 ];
 
+// Windows' subtle fills are white at low alpha, read from roles.css, so they
+// are checked as composited over each surface they sit on. Text on the hover
+// fill is the light case, pressed is darker and is listed for information.
+const SUBTLE_ON = ["bg-base", "bg-layer", "surface-card", "surface-raised"];
+const SUBTLE_RULES = [
+  ["text-primary", SUBTLE_ON, "nav rows, menu items, selected game row"],
+  ["text-secondary", SUBTLE_ON, "game rows, title bar buttons, links"],
+  ["text-tertiary", ["bg-base"], "not installed game row"],
+  ["accent-text", ["bg-base", "surface-raised"], "updating game row, checked menu item"],
+  ["status-ingame", ["bg-base"], "running game row"],
+];
+
+function subtleAlphas(rolesPath) {
+  const css = readFileSync(rolesPath, "utf8");
+  const out = {};
+  for (const m of css.matchAll(/--q-fill-subtle-(\w+):\s*rgba\(255,\s*255,\s*255,\s*([\d.]+)\)/g)) out[m[1]] = Number(m[2]);
+  if (!out.hover || !out.pressed) throw new Error("subtle fills not found in roles.css");
+  return out;
+}
+
+function over(hex, alpha) {
+  const n = parseInt(hex.slice(1), 16);
+  return "#" + [16, 8, 0].map((s) => Math.round(((n >> s) & 255) * (1 - alpha) + 255 * alpha).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
 // System accents plus the dark and black shades Millennium can hand over.
 export const ACCENTS = ["#0078D4", "#FFB900", "#E81123", "#0063B1", "#744DA9", "#00B7C3", "#107C10", "#C30052", "#000000", "#001A68", "#5A0000", "#FFFFFF"];
 // The default Play green plus picks that stress the lightness floor.
@@ -53,7 +78,8 @@ function check(failures, fg, bg, fgHex, bgHex, need, why) {
   console.log(`${tag.padEnd(4)} ${r.toFixed(2).padStart(5)}  ${fg.padEnd(15)} on ${bg.padEnd(19)} (${why})`);
 }
 
-export function main(palettePath) {
+export function main(palettePath, rolesPath) {
+  const subtle = subtleAlphas(rolesPath);
   const data = JSON.parse(readFileSync(palettePath, "utf8"));
   const shared = data.shared;
   delete data.shared;
@@ -63,6 +89,14 @@ export function main(palettePath) {
     console.log(`\n== ${pal.label} ==`);
     for (const [fg, bgs, need, why] of RULES) {
       for (const bg of bgs) check(failures, fg, bg, colors[fg], colors[bg], need, why);
+    }
+    console.log(`
+-- ${pal.label}, subtle fills composited (hover ${subtle.hover}, pressed ${subtle.pressed}) --`);
+    for (const bg of SUBTLE_ON) {
+      console.log(`info  ${bg.padEnd(15)} ${colors[bg]}  hover ${over(colors[bg], subtle.hover)}  pressed ${over(colors[bg], subtle.pressed)}`);
+    }
+    for (const [fg, bgs, why] of SUBTLE_RULES) {
+      for (const bg of bgs) check(failures, fg, `hover on ${bg}`, colors[fg], over(colors[bg], subtle.hover), TEXT, why);
     }
     console.log(`\n-- ${pal.label}, custom accents after the lightness floor --`);
     for (const accent of ACCENTS) {
@@ -88,5 +122,6 @@ export function main(palettePath) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  process.exit(main(join(dirname(fileURLToPath(import.meta.url)), "palettes.json")));
+  const here = dirname(fileURLToPath(import.meta.url));
+  process.exit(main(join(here, "palettes.json"), join(here, "..", "src", "tokens", "roles.css")));
 }

@@ -57,7 +57,8 @@
    the pane's bottom under a hairline, and Add a Game, Downloads and Friends
    and Chat become rows like the nav items in nav.css. Each keeps Steam's own
    click. Steam's resize grip is fixed to the window corner, so it stays.
-   Steam drops the bar in Small Mode, where none of this applies. */
+   Steam drops the bar in Small Mode, and every footer rule carries the
+   grid's guard as well, inside :where() so the weights stay the same. */
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="BottomBarContainer"],
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) [q="BottomBarContainer.DownloadStatus"] {
   display: contents;
@@ -65,6 +66,13 @@
 
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="BottomBarContainer"] > :not([q="BottomBarContainer.BottomBar"]) {
   grid-column: 2;
+}
+
+/* The alerts now reach the window's bottom right corner, where Steam's 24px
+   resize grip sits above them. The wider end padding keeps their buttons
+   clear of it. */
+[q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="BottomBarContainer"] [q="Alert"] {
+  padding-right: 28px;
 }
 
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) [q="BottomBarContainer.BottomBar"] {
@@ -80,7 +88,7 @@
 }
 
 /* Labels take the row's text, so they hide in the rail with the rest. */
-[q="BottomBarContainer.BottomBar"][q="BottomBarContainer.BottomBar"][q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"], [q="BottomBarContainer.Status"], [q="BottomBarContainer.StatusLine"]) {
+:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) [q="BottomBarContainer.BottomBar"][q="BottomBarContainer.BottomBar"][q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.Text"], [q="BottomBarContainer.Queue"], [q="BottomBarContainer.Status"], [q="BottomBarContainer.StatusLine"]) {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -89,21 +97,21 @@
   text-transform: none;
 }
 
-[q="BottomBarContainer.BottomBar"] [q="BottomBarContainer.DownloadStatusContent"][q="BottomBarContainer.DownloadStatusContent"] {
+:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) [q="BottomBarContainer.BottomBar"] [q="BottomBarContainer.DownloadStatusContent"][q="BottomBarContainer.DownloadStatusContent"] {
   max-width: none;
   gap: 0;
 }
 
 /* While a game downloads the row shows its status and percentage, and the
    progress bar runs as a 2px line along the row's bottom. */
-[q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.DetailedDownloadProgress"], [q="BottomBarContainer.ProgressBarWrapper"]) {
+:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) [q="BottomBarContainer.BottomBar"] :is([q="BottomBarContainer.DetailedDownloadProgress"], [q="BottomBarContainer.ProgressBarWrapper"]) {
   position: static;
   width: auto;
   min-width: 0;
   gap: 0;
 }
 
-[q="BottomBarContainer.BottomBar"] [q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.ProgressBar"][q="BottomBarContainer.ProgressBar"] {
+:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) [q="BottomBarContainer.BottomBar"] [q="BottomBarContainer.ProgressBarWrapper"] [q="BottomBarContainer.ProgressBar"][q="BottomBarContainer.ProgressBar"] {
   position: absolute;
   inset: auto 8px 0;
   width: auto;

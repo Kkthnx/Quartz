@@ -4,10 +4,10 @@
    and top inline from fixed numbers in its script, so CSS padding cannot make
    rows shorter without leaving gaps. Density only tightens the header area. */
 
-/* Column. One sunken surface from the home button to the last row, with a
-   subtle edge where it meets the page. */
+/* Column. The window's base from the home button to the last row, like the
+   nav pane, with a subtle edge where it meets the page. */
 [q="GameListHomeAndSearch.Container"] {
-  background: var(--q-bg-sunken);
+  background: var(--q-bg-base);
   box-shadow: inset -1px 0 0 var(--q-stroke-subtle);
 }
 
@@ -97,7 +97,7 @@
 }
 
 [q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"]:hover {
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
 }
 
 /* The filter icons keep their own shapes and lose Steam's gray and blue.
@@ -142,7 +142,7 @@
    column color while the list is scrolled. */
 [q="ViewFiltersBar.Bar"] [q="ViewFiltersBar.HeaderListFadeTop"],
 [q="AdvancedSearchContainer.Container"] [q="AdvancedSearchContainer.HeaderListFadeTop"] {
-  background: linear-gradient(var(--q-bg-sunken), transparent);
+  background: linear-gradient(var(--q-bg-base), transparent);
 }
 
 /* Search box, drawn as a Windows text box. A strong bottom edge at rest and
@@ -195,7 +195,8 @@
 }
 
 /* Collection headers. Sentence case like the top nav, with the count a
-   weight lighter than the name. */
+   weight lighter than the name. Hover and selection use the subtle fills,
+   with no edge, the way a Windows list does. */
 [q="SectionHeaderContent.Container"] {
   color: var(--q-text-tertiary);
   background: transparent;
@@ -204,13 +205,14 @@
 }
 
 [q="SectionHeaderContent.Container"]:is(:hover, [q="SectionHeaderContent.HoverOverlay"], [q="SectionHeaderContent.Selected"]) {
-  background: var(--q-surface-hover);
+  background: var(--q-fill-subtle-hover);
   box-shadow: none;
 }
 
+[q="SectionHeaderContent.Container"][q="SectionHeaderContent.Selected"]:is(:hover, [q="SectionHeaderContent.HoverOverlay"]),
 [q="SectionHeaderContent.Container"][q="SectionHeaderContent.HasContextMenuOpen"] {
-  background-color: var(--q-surface-pressed);
-  border-color: var(--q-stroke-control);
+  background: var(--q-fill-subtle-pressed);
+  border-color: transparent;
 }
 
 [q="SectionHeaderContent.Container"] [q="SectionHeaderContent"] {
@@ -251,13 +253,13 @@
 }
 
 [q="GameListEntryContainer.Container"]:is(:hover, [q="GameListEntryContainer.HoverOverlay"]) {
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
 }
 
 /* The hover form matches Steam's context menu hover rule. */
 [q="GameListEntryContainer.Container"][q="GameListEntryContainer.HasContextMenuOpen"],
 [q="GameListEntryContainer.Container"][q="GameListEntryContainer.HasContextMenuOpen"]:is(:hover, [q="GameListEntryContainer.HoverOverlay"]) {
-  background-color: var(--q-surface-pressed);
+  background-color: var(--q-fill-subtle-pressed);
 }
 
 [q="GameListEntryContainer.Container"]:is([q="GameListEntryContainer.Installed"], [q="GameListEntryContainer.InstalledRemotely"]),
@@ -307,11 +309,17 @@
 
 /* Selected row. The doubled state class outweighs Steam's per-state
    selected colors and its selected hover fill. The accent bar is a pseudo
-   element, not a box shadow, because keyboard focus clears box shadows. */
+   element, not a box shadow, because keyboard focus clears box shadows.
+   As in a Windows list, a selected row under the pointer steps down to the
+   pressed fill, so it still answers the pointer. */
 [q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"][q="GameListEntryContainer.Selected"] {
   color: var(--q-text-primary);
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
   box-shadow: none;
+}
+
+[q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"][q="GameListEntryContainer.Selected"]:is(:hover, [q="GameListEntryContainer.HoverOverlay"]) {
+  background-color: var(--q-fill-subtle-pressed);
 }
 
 [q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"][q="GameListEntryContainer.Selected"] span {
@@ -338,9 +346,14 @@
 }
 
 /* High contrast mode drops box shadows and replaces background colors, which
-   would hide the search focus edge and the selected row marker. System colors
-   survive, so both are redrawn with them. */
+   would hide the search focus edge, the selected row marker and the hover
+   fills. System colors survive, so they are redrawn with them. */
 @media (forced-colors: active) {
+  :is([q="GameListEntryContainer.Container"], [q="SectionHeaderContent.Container"], [q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"]):hover {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
   [q="AdvancedSearchContainer.Container"]:focus-within {
     outline: 2px solid Highlight;
     outline-offset: -2px;

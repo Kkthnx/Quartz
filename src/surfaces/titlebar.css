@@ -44,7 +44,7 @@
 
 [q="RootMenuButton"]:hover:not([q="StatusEntry.Disabled"]) {
   color: var(--q-text-primary);
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
 }
 
 [q="RootMenuButton"][q="StatusEntry.Disabled"] {
@@ -69,12 +69,12 @@
 }
 
 .windowControlButton.title-area-icon:hover {
-  background: var(--q-surface-hover);
+  background: var(--q-fill-subtle-hover);
   color: var(--q-text-primary);
 }
 
 .windowControlButton.title-area-icon:active {
-  background: var(--q-surface-pressed);
+  background: var(--q-fill-subtle-pressed);
 }
 
 /* Close keeps the Windows red in every preset, pressed included. */
@@ -257,7 +257,9 @@
 @media (forced-colors: active) {
   [q="SuperNav"] [q="SuperNavMenu.Arrow"][q="SuperNavMenu.Enabled"]:hover,
   [q="BranchBar.TitleBarControls"] [q="BranchBar.Button"]:hover,
-  [q="BranchBar.AccountMenu"]:hover {
+  [q="BranchBar.AccountMenu"]:hover,
+  [q="RootMenuButton"]:hover:not([q="StatusEntry.Disabled"]),
+  .windowControlButton.title-area-icon:hover {
     outline: 1px solid Highlight;
   }
 

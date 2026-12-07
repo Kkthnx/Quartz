@@ -54,7 +54,7 @@
 
 [q="PageClickContainer"] :is([q="HeaderPageControls.PageLeft"], [q="HeaderPageControls.PageRight"]):not([q="HeaderPageControls.Disabled"]):hover,
 [q="PageButtons"] :is([q="ShowcaseHeader.PageLeft"], [q="ShowcaseHeader.PageRight"]):not([q="ShowcaseHeader.Disabled"]):hover {
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
 }
 
 /* What's New tiles. The date above, the title and the game chip below. */
@@ -152,7 +152,7 @@
 
 [q="AddShowcaseRow"][q="ButtonHovered"] [q="AddShowcase"] {
   color: var(--q-text-primary);
-  background-color: var(--q-surface-hover);
+  background-color: var(--q-fill-subtle-hover);
 }
 
 [q="AddShowcaseRow"] [q="AddShowcase"][q="ShowcaseHeader.Disabled"] {
@@ -267,4 +267,15 @@
    step replaces it, as on the library home and the game page. */
 [q="Container.OuterContainer"][q="Container.OuterContainer"] {
   background: var(--q-bg-base);
+}
+
+/* High contrast mode drops the subtle hover fills of the flat page arrows
+   and the Add shelf button, so they get an edge instead. */
+@media (forced-colors: active) {
+  [q="PageClickContainer"] :is([q="HeaderPageControls.PageLeft"], [q="HeaderPageControls.PageRight"]):not([q="HeaderPageControls.Disabled"]):hover,
+  [q="PageButtons"] :is([q="ShowcaseHeader.PageLeft"], [q="ShowcaseHeader.PageRight"]):not([q="ShowcaseHeader.Disabled"]):hover,
+  [q="AddShowcaseRow"][q="ButtonHovered"] [q="AddShowcase"]:not([q="ShowcaseHeader.Disabled"]) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
 }
