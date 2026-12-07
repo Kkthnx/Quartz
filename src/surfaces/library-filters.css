@@ -32,11 +32,29 @@
   color: var(--q-text-primary);
 }
 
-/* The controls themselves come from controls.css. In this panel the fields
-   sit on the 12px step of the labels around them. The same weight as the
-   shared painter, and loaded after it. */
-[q="AdvancedSearchPane"] :is(.DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase) {
-  font-size: 12px;
+/* The controls themselves come from controls.css, at the Windows sizes.
+   Steam sizes this panel's checkboxes at six classes, so the box is set again
+   one class higher. Its dropdowns carry their padding on the inner display,
+   so the button drops its own and stays 32 tall. The rotated chevron and the
+   collection icon sit on the text baseline and stretch their buttons, so
+   they align to the top of the line, and the buttons do not stretch to the
+   taller save row beside them. */
+[q="AdvancedSearchPane"] .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
+  width: 20px;
+  height: 20px;
+}
+
+[q="AdvancedSearchPane"] .DialogDropDown.DialogDropDown.DialogDropDown {
+  padding: 0;
+}
+
+[q="AdvancedSearchPane"] .DialogButton {
+  align-self: center;
+}
+
+[q="AdvancedSearchPane"] .DialogButton::after,
+[q="AdvancedSearchPane"] .DialogButton svg {
+  vertical-align: top;
 }
 
 /* High contrast mode drops the panel's box shadow edge. */

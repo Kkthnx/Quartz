@@ -236,9 +236,54 @@
   transition: background-color 100ms ease-out;
 }
 
-/* Radio buttons are the native control, so the accent color paints the dot. */
+/* Radio buttons. The Windows radio, a 20px circle with the strong edge, and
+   when checked an accent ring around a 12px dark dot that grows to 14 on
+   hover and shrinks to 10 when pressed. The ring is the border, so the dot
+   size is the border width and high contrast mode keeps both. */
 .ModalDialogPopup input[type="radio"] {
-  accent-color: var(--q-accent-fill);
+  appearance: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--q-stroke-strong);
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 83ms linear, border-color 83ms linear;
+}
+
+.ModalDialogPopup input[type="radio"]:not(:disabled):hover {
+  background: var(--q-fill-subtle-hover);
+}
+
+.ModalDialogPopup input[type="radio"]:not(:disabled):active {
+  background: var(--q-fill-subtle-pressed);
+  border-color: var(--q-stroke-control);
+}
+
+.ModalDialogPopup input[type="radio"]:checked {
+  border: 4px solid var(--q-accent-fill);
+  background: var(--q-on-accent);
+}
+
+.ModalDialogPopup input[type="radio"]:checked:not(:disabled):hover {
+  border-width: 3px;
+  border-color: var(--q-accent-fill-hover);
+  background: var(--q-on-accent);
+}
+
+.ModalDialogPopup input[type="radio"]:checked:not(:disabled):active {
+  border-width: 5px;
+  border-color: var(--q-accent-fill-pressed);
+  background: var(--q-on-accent);
+}
+
+.ModalDialogPopup input[type="radio"]:disabled {
+  border-color: var(--q-stroke-control);
+}
+
+.ModalDialogPopup input[type="radio"]:checked:disabled {
+  border-color: var(--q-stroke-control);
+  background: var(--q-on-accent);
 }
 
 /* Account card. Steam tints the name and the status line by online state, so
@@ -322,10 +367,26 @@
 
 /* High contrast mode drops box shadows and replaces background colors, so the
    select box and the drive menu button keep an edge as an outline unless they
-   hold focus, and the focus ring stays. The level bar gets an outline and its
+   hold focus, and the focus ring stays. A checked radio uses the selection
+   pair. The level bar gets an outline and its
    fill, which Steam sets inline through a variable, becomes the selection
    color. */
 @media (forced-colors: active) {
+  .ModalDialogPopup input[type="radio"] {
+    border-color: ButtonText;
+  }
+
+  .ModalDialogPopup input[type="radio"]:checked,
+  .ModalDialogPopup input[type="radio"]:checked:not(:disabled):is(:hover, :active) {
+    border-color: Highlight;
+    background: HighlightText;
+  }
+
+  .ModalDialogPopup input[type="radio"]:disabled,
+  .ModalDialogPopup input[type="radio"]:checked:disabled {
+    border-color: GrayText;
+  }
+
   .ModalDialogPopup :is([q="ControlBox"][q="Variant-inset.Variant-basic"][q="Variant-inset.Variant-basic"], [q="DriveSettingsButton"][q="DriveSettingsButton"]):not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;

@@ -17,15 +17,17 @@
 }
 
 /* Surface. Steam paints a radial gradient on the popup and a flat blue on the
-   inner list, so the background shorthand clears the gradient. The stroke is
+   inner list, so the background shorthand clears the gradient. The edge is
+   the Windows 1px flyout stroke with no shadow, because most menus are their
+   own window sized to the menu and a shadow would be cut off. The stroke is
    an inset outline so it adds no size to a window that Steam measured. The
    popup is tabindex 0 and holds focus, so the base ring would box the whole
    menu. The focus-visible rule keeps the stroke instead. */
 [q="ContextMenuPopup.contextMenu"][q="ContextMenuPopup.ContextMenuPosition"] {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
-  box-shadow: var(--q-shadow-overlay);
-  outline: 1px solid var(--q-stroke-control);
+  box-shadow: none;
+  outline: 1px solid var(--q-stroke-subtle);
   outline-offset: -1px;
   color: var(--q-text-primary);
   font-family: var(--q-font-text);
@@ -34,7 +36,7 @@
 }
 
 [q="ContextMenuPopup.contextMenu"][q="ContextMenuPopup.ContextMenuPosition"]:focus-visible {
-  outline: 1px solid var(--q-stroke-control);
+  outline: 1px solid var(--q-stroke-subtle);
   outline-offset: -1px;
 }
 
@@ -161,8 +163,8 @@
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.PopoutSubMenu"] [q="ContextMenuPopup.PopoutSubMenuItems"] {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
-  box-shadow: var(--q-shadow-overlay);
-  outline: 1px solid var(--q-stroke-control);
+  box-shadow: none;
+  outline: 1px solid var(--q-stroke-subtle);
   outline-offset: -1px;
 }
 
@@ -216,8 +218,15 @@
 }
 
 /* High contrast mode replaces background colors, so the checked marker is
-   redrawn with a system color and the item under the pointer gets an edge. */
+   redrawn with a system color, the item under the pointer gets an edge and
+   the menu edge is the text color. */
 @media (forced-colors: active) {
+  [q="ContextMenuPopup.contextMenu"][q="ContextMenuPopup.ContextMenuPosition"],
+  [q="ContextMenuPopup.contextMenu"][q="ContextMenuPopup.ContextMenuPosition"]:focus-visible,
+  [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.PopoutSubMenu"] [q="ContextMenuPopup.PopoutSubMenuItems"] {
+    outline-color: CanvasText;
+  }
+
   [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"]:is(:hover, [q="ContextMenuPopup.active"]):not(.disabled, [q="MenuWrapper.Disabled"], [q="ContextMenuPopup.MenuSectionHeader"]) {
     outline: 1px solid Highlight;
     outline-offset: -1px;

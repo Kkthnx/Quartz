@@ -143,24 +143,38 @@
   color: var(--q-accent-text);
 }
 
-/* Toggle. Off is an empty track with a strong edge and a light knob. On is
-   the accent track with a dark knob. Steam slides a blue layer under a 22px
-   knob, so the layer here only fades and the knob is smaller, which keeps a
-   even 4px gap on both ends. Disabled dims the whole toggle. */
+/* Toggle. The Windows switch, a 40 by 20 track with a 12px knob 4px in
+   from the end. Hover grows the knob to 14 and pressing stretches it to 17
+   by 14, both 3px in. Off is an empty track with the strong edge and a light
+   knob, and on is the accent track with a dark knob. Steam slides a blue
+   layer under a 22px knob, so the layer here only fades. Disabled takes the
+   Windows disabled steps instead of a dimmed copy. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Toggle"] {
+  width: 40px;
+  height: 20px;
+  border-radius: 10px;
   box-shadow: none;
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
   background: none;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+  transition: background-color 83ms linear;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"]:not([q="GamepadDialogContent.Disabled"]):hover [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
+  background: var(--q-fill-subtle-hover);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"]:not([q="GamepadDialogContent.Disabled"]):active [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
+  background: var(--q-fill-subtle-pressed);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
   background: var(--q-accent-fill);
   transform: none;
   opacity: 0;
-  transition: opacity 100ms ease-out;
+  transition: opacity 83ms linear, background-color 83ms linear;
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
@@ -171,26 +185,66 @@
   opacity: 1;
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: 14px;
-  background: var(--q-text-secondary);
-  box-shadow: none;
-  transition: transform 100ms ease-out, background-color 100ms ease-out;
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"]:not([q="GamepadDialogContent.Disabled"]):hover [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+  background: var(--q-accent-fill-hover);
 }
 
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"]:hover [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
-  background: var(--q-text-primary);
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"]:not([q="GamepadDialogContent.Disabled"]):active [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+  background: var(--q-accent-fill-pressed);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+  top: 4px;
+  bottom: auto;
+  left: 4px;
+  width: 12px;
+  height: 12px;
+  background: var(--q-text-secondary);
+  box-shadow: none;
+  transition: transform 167ms cubic-bezier(0, 0, 0, 1), background-color 83ms linear;
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
   background: var(--q-on-accent);
+  transform: translateX(20px);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"]:not([q="GamepadDialogContent.Disabled"]):hover [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"]:not([q="GamepadDialogContent.Disabled"]):active [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+  top: 3px;
+  left: 3px;
+  width: 17px;
+  height: 14px;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"]:not([q="GamepadDialogContent.Disabled"]):active [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+  transform: translateX(17px);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Disabled"] {
-  opacity: 0.5;
+  opacity: 1;
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Disabled"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Disabled"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+  background: var(--q-text-disabled);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"][q="GamepadDialogContent.Disabled"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+  background: var(--q-stroke-control);
+}
+
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"][q="GamepadDialogContent.Disabled"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+  background: var(--q-text-tertiary);
 }
 
 /* Segmented choice, such as the library display size. Selection is the
@@ -235,9 +289,8 @@
 /* High contrast mode replaces backgrounds and drops box shadows, which left the
    toggle track, its knob and the active page bar with nothing to draw. Each one
    is redrawn from system colors. The knob and bar are system color fills, which
-   the mode keeps, and the track gets an outline. The off knob has a hover copy
-   because the hover rule above carries one more pseudo class than the plain
-   knob, and without it a hovered off knob would lose its fill and vanish. */
+   the mode keeps, and the track gets an outline. A disabled toggle draws its
+   track and knob in the disabled text color. */
 @media (forced-colors: active) {
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
     outline: 1px solid ButtonText;
@@ -248,16 +301,26 @@
     background: ButtonText;
   }
 
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"]:hover [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
-    background: ButtonText;
-  }
-
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before,
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"]:not([q="GamepadDialogContent.Disabled"]):is(:hover, :active) [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
     background: Highlight;
   }
 
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
     background: HighlightText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Disabled"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
+    outline-color: GrayText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Disabled"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"],
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"][q="GamepadDialogContent.Disabled"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"]::before {
+    background: GrayText;
+  }
+
+  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"][q="GamepadDialogContent.Disabled"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
+    background: Canvas;
   }
 
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"]::before {

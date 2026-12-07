@@ -5,7 +5,9 @@
    blue gradient for Primary and a lifted shadow on hover. One painter at six
    classes reads three custom properties, and the states below only change
    those properties. Secondary is the card style with the control edge and
-   Primary is the accent fill. */
+   Primary is the accent fill. Text is 14 on 20 and the padding is the
+   Windows 11,5,11,6, except on the tall account buttons that hold an icon
+   and two lines and on the square gear button of the download graph. */
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton {
   --q-btn-fg: var(--q-text-primary);
   --q-btn-bg: var(--q-surface-card);
@@ -20,8 +22,13 @@
   font-family: var(--q-font-text);
   font-size: 14px;
   font-weight: 400;
+  line-height: 20px;
   text-shadow: none;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color 83ms linear, background-color 83ms linear;
+}
+
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"]) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton:not([q="FatButton"]) {
+  padding: 5px 11px 6px;
 }
 
 /* Steam lifts a hovered button with a shadow drawn on a pseudo element. */
@@ -58,35 +65,43 @@
 }
 
 /* Text fields. Steam sets a translucent fill, a dark inner shadow on focus
-   and removes the outline, so a focused field shows no ring at all. The
-   field takes the card fill with the control edge, and focus adds a 2px
-   accent edge along the bottom. The edge is a box shadow, which the base
-   focus rule clears on focus-visible, so the painter outweighs that rule. */
+   and removes the outline. The field is 32 tall on the control fill with a
+   1px control edge, and focus moves it to the layer fill with a 2px accent
+   bottom edge. The edges are borders, not box shadows, so high contrast mode
+   keeps them and the base focus rule cannot clear them. The rest state holds
+   1px of bottom padding that the thicker focused edge takes, so the text
+   does not move. */
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
+  box-sizing: border-box;
+  height: 32px;
+  padding-block: 0 1px;
+  padding-inline: 10px 6px;
   color: var(--q-text-primary);
-  background: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  background: var(--q-surface-raised);
+  border: 1px solid var(--q-stroke-control);
+  box-shadow: none;
   border-radius: var(--q-radius-control);
   font-family: var(--q-font-text);
   font-size: 14px;
   font-weight: 400;
-  padding-inline-start: 10px;
-  transition: background-color 100ms ease-out;
+  line-height: 20px;
+  transition: background-color 83ms linear, border-color 83ms linear;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:hover {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:not(:disabled):hover {
   background: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus,
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus-visible {
-  background: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
+  background: var(--q-bg-layer);
+  border-bottom: 2px solid var(--q-accent-fill);
+  padding-block-end: 0;
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled,
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
   color: var(--q-text-disabled);
+  border-color: var(--q-stroke-subtle);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="AdvancedSearchContainer.SearchInput"]) .DialogInputPlaceholder::placeholder {
@@ -94,53 +109,75 @@
   font-style: normal;
 }
 
-/* Dropdown button. The same card fill and edge. Steam draws its arrow in
-   blue and lifts the button with a shadow on hover. Focus keeps the base
-   ring and adds the accent bottom edge. */
+/* Dropdown button. A Windows combo box, 32 tall at 14 on 20 with the
+   12,5,0,7 padding. The end padding keeps room for the arrow. It takes the
+   control fill and edge of the text field. Steam draws its arrow in blue and
+   lifts the button with a shadow on hover. Keyboard focus keeps the base
+   ring, as a Windows combo box does. */
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown {
+  min-height: 32px;
+  padding: 5px 11px 7px 12px;
   color: var(--q-text-primary);
-  background: var(--q-surface-card);
+  background: var(--q-surface-raised);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
   font-family: var(--q-font-text);
   font-size: 14px;
   font-weight: 400;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  line-height: 20px;
+  transition: color 83ms linear, background-color 83ms linear;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:hover {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled):hover {
   background: var(--q-surface-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:active {
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled):active {
   background: var(--q-surface-pressed);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:focus-visible {
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control), inset 0 -2px 0 var(--q-accent-fill);
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:disabled {
+  color: var(--q-text-disabled);
+  background: var(--q-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
   fill: var(--q-text-secondary);
 }
 
-/* Checkbox. A 1px strong edge when off and the accent fill with a dark check
-   when on. Steam draws the check with a blue gradient stroke and a blurred
-   copy, so the stroke is replaced and the copy hidden. Its own stroke
-   animation is turned off so only the allowed properties move. */
+/* Checkbox. A Windows 20px box with a 12px check. Off is an empty box
+   with the strong edge, and on is the accent fill with a dark check. Hover
+   and pressed take the subtle fills when off and the accent steps when on,
+   and pressing an empty box drops its edge to the control step. Steam draws
+   the check with a blue gradient stroke and a blurred copy, so the stroke is
+   replaced and the copy hidden. Its own stroke animation is turned off so
+   only the allowed properties move. */
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color 83ms linear;
+}
+
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck {
+  width: 12px;
+  height: 12px;
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover):not(.Disabled) {
-  background: var(--q-surface-hover);
+  background: var(--q-fill-subtle-hover);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active):not(.Disabled) {
-  background: var(--q-surface-pressed);
+  background: var(--q-fill-subtle-pressed);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
@@ -154,18 +191,30 @@
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active).Active:not(.Disabled) {
   background: var(--q-accent-fill-pressed);
+  box-shadow: none;
 }
 
-/* Disabled. Steam already dims the whole box, so a checked one only has to
-   drop the accent fill, which would read as available. */
+/* Disabled. Steam dims the whole box, which is undone so the Windows
+   disabled steps read on their own. An empty box keeps a control edge and a
+   checked one takes the control step with a mid grey check, so neither reads
+   as available. */
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled {
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
-  background: var(--q-text-disabled);
+  background: var(--q-stroke-control);
   box-shadow: none;
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path {
   stroke: var(--q-on-accent);
   transition: none;
+}
+
+:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
+  stroke: var(--q-text-tertiary);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
@@ -213,14 +262,16 @@
 /* High contrast mode drops box shadows and replaces background colors, so the
    edges of every control are redrawn as outlines in system colors and the
    checked box and its mark use the selection pair. The outlines skip focused
-   controls so the focus ring stays. */
+   controls so the focus ring stays. The text field edge is a border, which
+   the mode keeps, so it only needs its focused edge in the selection color. */
 @media (forced-colors: active) {
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
 
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active,
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:is(:hover, :active) .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:is(:hover, :active)).Active:not(.Disabled) {
     background: Highlight;
   }
 
@@ -230,6 +281,18 @@
 
   :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
     background: GrayText;
+  }
+
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled:not(:focus-visible) {
+    outline-color: GrayText;
+  }
+
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
+    stroke: Canvas;
+  }
+
+  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
+    border-bottom-color: Highlight;
   }
 
   :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton:is(:disabled, .Disabled) {
