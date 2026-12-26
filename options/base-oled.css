@@ -1,18 +1,18 @@
-/* Quartz 0.1.0, built for Steam changelist 11229305. Do not edit, built from src/. */
+/* Quartz 0.1.0, built for Steam changelist 11362878. Do not edit, built from src/. */
 
 :root:root {
   --q-bg-sunken: #000000;
   --q-bg-base: #000000;
   --q-bg-layer: #0B0B0B;
-  --q-surface-card: #121212;
+  --q-surface-card: #181818;
   --q-surface-raised: #1A1A1A;
   --q-surface-hover: #222222;
-  --q-surface-pressed: #161616;
-  --q-stroke-subtle: #1F1F1F;
-  --q-stroke-control: #333333;
+  --q-surface-pressed: #141414;
+  --q-stroke-subtle: #242424;
+  --q-stroke-control: #363636;
   --q-stroke-strong: #8A8A8A;
   --q-text-primary: #FFFFFF;
   --q-text-secondary: #C4C4C4;
-  --q-text-tertiary: #8F8F8F;
+  --q-text-tertiary: #949494;
   --q-text-disabled: #5C5C5C;
 }

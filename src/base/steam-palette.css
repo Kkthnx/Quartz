@@ -1,0 +1,78 @@
+/* Steam's own design variables. Its newer parts, such as progress bars,
+   switches, spinners, dropdowns, notifications and the store pages it draws
+   itself, take every color from two twelve step scales, a blue grey and a
+   blue, and every size from one type scale. Pointing those at the Quartz
+   roles restyles all of them at once, in windows that have no rules of their
+   own too. The root is doubled to outweigh Steam's definitions whichever
+   order the files load in. */
+:root:root {
+  --color-greyneutral-1: var(--q-bg-sunken);
+  --color-greyneutral-2: var(--q-bg-base);
+  --color-greyneutral-3: var(--q-surface-card);
+  --color-greyneutral-4: var(--q-bg-layer);
+  --color-greyneutral-5: var(--q-surface-card);
+  --color-greyneutral-6: var(--q-surface-raised);
+  --color-greyneutral-7: var(--q-surface-hover);
+  --color-greyneutral-8: var(--q-stroke-control);
+  --color-greyneutral-9: color-mix(in srgb, var(--q-stroke-control) 85%, var(--q-text-primary));
+  --color-greyneutral-10: var(--q-text-disabled);
+  --color-greyneutral-11: var(--q-text-tertiary);
+  --color-greyneutral-12: var(--q-text-secondary);
+
+  --color-blue-1: color-mix(in srgb, var(--q-accent-fill) 8%, var(--q-bg-base));
+  --color-blue-2: color-mix(in srgb, var(--q-accent-fill) 12%, var(--q-bg-base));
+  --color-blue-3: color-mix(in srgb, var(--q-accent-fill) 20%, var(--q-bg-base));
+  --color-blue-4: color-mix(in srgb, var(--q-accent-fill) 28%, var(--q-bg-base));
+  --color-blue-5: color-mix(in srgb, var(--q-accent-fill) 36%, var(--q-bg-base));
+  --color-blue-6: color-mix(in srgb, var(--q-accent-fill) 45%, var(--q-bg-base));
+  --color-blue-7: color-mix(in srgb, var(--q-accent-fill) 65%, var(--q-bg-base));
+  --color-blue-8: var(--q-accent-fill);
+  --color-blue-9: var(--q-accent-fill-hover);
+  --color-blue-10: var(--q-accent-fill-hover);
+  --color-blue-11: var(--q-accent-text);
+  --color-blue-12: var(--q-accent-text);
+
+  --color-text-light-title: var(--q-text-primary);
+  --color-text-light-subtitle: var(--q-text-secondary);
+  --color-text-light-body: var(--q-text-secondary);
+  --color-text-light-description: var(--q-text-tertiary);
+  --color-text-light-note: var(--q-text-tertiary);
+  --color-placeholder-text: var(--q-text-tertiary);
+  --color-progress-bar-foreground: var(--q-accent-fill);
+  --color-progress-bar-background: var(--q-stroke-control);
+
+  --font-family: var(--q-font-text);
+  --font-weight-light: 400;
+  --font-weight-medium: 400;
+  --font-weight-heavy: 600;
+  --text-size-1: 12px;
+  --text-size-3: 14px;
+  --text-size-4: 14px;
+  --text-size-6: 20px;
+  --text-size-7: 20px;
+  --text-size-9: 40px;
+  --line-height-1: 16px;
+  --line-height-3: 20px;
+  --line-height-5: 24px;
+  --line-height-6: 28px;
+  --line-height-7: 28px;
+  --line-height-9: 52px;
+}
+
+/* Steam's filled buttons put white text on the accent. The Windows accent is
+   light in dark mode and takes black. Red, green and other buttons name their
+   own color and keep the white. */
+[q="Kit.Button"]:is([q="Kit.ButtonBasic"], [q="Kit.ButtonVibrant"]):not([data-accent-color]) {
+  color: var(--q-on-accent);
+}
+
+/* The achievement bars set their own track, in the darkest grey. */
+[q="Kit.AchievementBar"][q="Kit.AchievementBar"],
+[q="Kit.GroupBar"][q="Kit.GroupBar"] {
+  --achievement-progress-bar-background: var(--q-stroke-control);
+  --progress-bar-size: 3px;
+}
+
+[q="Kit.ProgressRow"][q="Kit.ProgressRow"] [style*="--background"] {
+  background-color: var(--q-stroke-control);
+}

@@ -7,14 +7,14 @@
    from controls.css and text and surfaces that only the two Steam windows use
    are in dialogs.css, which the main entry does not load.
 
-   Hierarchy. The window and the page list sit on the layer step, the page on
-   the base step, and the rows on the card step, so each level reads as one
-   solid step above the one behind it. */
+   Hierarchy, as in Windows Settings. The page list sits on the base step, the
+   page on the layer step and the rows on the card step, so each level reads as
+   one step above the one behind it. */
 
 /* Page list. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListColumn"] {
-  background: var(--q-bg-layer);
-  box-shadow: inset -1px 0 0 var(--q-stroke-control);
+  background: var(--q-bg-base);
+  box-shadow: inset -1px 0 0 var(--q-stroke-subtle);
 }
 
 /* The title is the game name in properties, so it wraps instead of cutting. */
@@ -34,8 +34,8 @@
    markup. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"] {
   position: relative;
-  margin-inline: 8px;
-  padding-block: calc(10px * var(--q-density));
+  margin-inline: 4px;
+  padding-block: calc(8px * var(--q-density));
   padding-inline: 12px 8px;
   border-radius: var(--q-radius-control);
   background: none;
@@ -46,7 +46,7 @@
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"]:hover,
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.Active"][q="ResponsivePageList.Active"] {
-  background: var(--q-surface-hover);
+  background: var(--q-fill-subtle-hover);
   color: var(--q-text-primary);
 }
 
@@ -74,7 +74,7 @@
 /* Page. Steam paints a gradient behind the column and a blue-grey fill on the
    page itself. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingDialog_ContentColumn"] {
-  background: var(--q-bg-base);
+  background: var(--q-bg-layer);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageContent"] {
@@ -138,7 +138,7 @@
 }
 
 /* Links and highlighted values. */
-:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SettingsLink,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="SettingsLink"],
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="BlueHighlight"][q="BlueHighlight"][q="BlueHighlight"] {
   color: var(--q-accent-text);
 }

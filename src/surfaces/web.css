@@ -1,0 +1,195 @@
+/* Store, community and support pages. skin.json loads this by address, so
+   sign-in and checkout stay as Steam ships them. Only names that Steam writes
+   by hand are used here. The short generated ones differ from page to page and
+   Millennium does not translate them on the web. Game art, sale art, discount
+   green and the color of review scores carry meaning and stay. */
+:root {
+  --q-font-text: "Segoe UI Variable Text", "Segoe UI", "Motiva Sans", sans-serif;
+}
+
+:root:root {
+  /* The web's own names for the two scales in steam-palette.css. */
+  --color-dull-1: var(--q-bg-sunken);
+  --color-dull-2: var(--q-bg-base);
+  --color-dull-3: var(--q-surface-card);
+  --color-dull-4: var(--q-bg-layer);
+  --color-dull-5: var(--q-surface-card);
+  --color-dull-6: var(--q-surface-raised);
+  --color-dull-7: var(--q-surface-hover);
+  --color-dull-8: var(--q-stroke-control);
+  --color-dull-10: var(--q-text-disabled);
+  --color-dull-11: var(--q-text-tertiary);
+  --color-dull-12: var(--q-text-secondary);
+  --color-accent-8: var(--q-accent-fill);
+  --color-accent-9: var(--q-accent-fill-hover);
+  --color-accent-10: var(--q-accent-fill-hover);
+  --color-accent-11: var(--q-accent-text);
+  --color-text-body-title: var(--q-text-primary);
+  --color-text-body-subtitle: var(--q-text-secondary);
+  --color-text-body-body: var(--q-text-secondary);
+  --color-text-body-description: var(--q-text-tertiary);
+  --color-text-body-note: var(--q-text-tertiary);
+}
+
+/* The page. A sale paints its art as an image on top of this color. */
+body[class][class][class] {
+  background-color: var(--q-bg-layer);
+}
+
+body[class][class]:not(.seasonal_sale, .has_profile_background, .profile_page) {
+  background-image: none;
+}
+
+body[class],
+body[class] :is(p, a, span, div, td, li, h1, h2, h3, h4, input, textarea, button, label):not([style*="font-family"], .fa, svg *) {
+  font-family: var(--q-font-text);
+}
+
+.game_page_background_ctn.game,
+.game_background_lighten.game_background_lighten,
+.game_background_glow.game_background_glow {
+  background-image: none;
+}
+
+/* Store bar. */
+.Panel.Focusable:has(> [role="navigation"]) {
+  background: var(--q-bg-base);
+  border-bottom: 1px solid var(--q-stroke-subtle);
+}
+
+[role="navigation"] form[role="search"] {
+  border: 1px solid var(--q-stroke-control);
+  border-bottom-color: var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+  overflow: hidden;
+}
+
+[role="navigation"] form[role="search"] input {
+  font-style: normal;
+}
+
+/* Buttons. Steam colors the link and a span inside it. The fill goes on the
+   link and the span is left clear. The light blue one sets its dark text with
+   an important rule, so the text color has to be important too. */
+:is(.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class] {
+  background: var(--q-fill-control);
+  color: var(--q-text-primary) !important;
+  border: 0;
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  text-shadow: none;
+}
+
+:is(.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class] > span {
+  background: none;
+  color: inherit;
+}
+
+:is(.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class]:hover:not(.btn_disabled) {
+  background: var(--q-fill-control-hover);
+  color: var(--q-text-primary);
+}
+
+/* Buy, install and add to cart. The green is the Play color of the client. */
+:is(.btn_green_white_innerfade, .btnv6_green_white_innerfade, .btn_green_steamui)[class][class][class] {
+  background: var(--q-play-face);
+  color: var(--q-on-play);
+  border-radius: var(--q-radius-control);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+:is(.btn_green_white_innerfade, .btnv6_green_white_innerfade, .btn_green_steamui)[class][class][class] > span {
+  background: none;
+  color: inherit;
+}
+
+:is(.btn_green_white_innerfade, .btnv6_green_white_innerfade, .btn_green_steamui)[class][class][class]:hover {
+  background: var(--q-play-face-hover);
+}
+
+/* Cards on a game's page. */
+:is(.game_area_play_stats, .game_area_already_owned, .game_area_purchase_game, .game_area_dlc_section .gameDlcBlocks, .queue_ctn, .block.responsive_apppage_details_right, .block.responsive_apppage_details_left, .game_area_details_specs_ctn, .already_owned_actions, .review_box, .reviews_info_ctn, .user_reviews_summary_bar)[class][class] {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: none;
+}
+
+.game_area_already_owned[class][class] {
+  color: var(--q-status-ingame);
+}
+
+.game_area_dlc_row[class] {
+  background: none;
+}
+
+.game_area_dlc_row[class]:hover {
+  background: var(--q-fill-subtle-hover);
+}
+
+.app_tag[class] {
+  background: var(--q-fill-control);
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+  box-shadow: none;
+}
+
+.app_tag[class]:hover {
+  background: var(--q-fill-control-hover);
+  color: var(--q-text-primary);
+}
+
+/* Lists on the store front and search. */
+:is(.ctn_background, .tab_item, .search_result_row, .tab_preview_container, .home_tabs_content)[class] {
+  background-image: none;
+  background-color: var(--q-surface-card);
+}
+
+:is(.tab_item, .search_result_row)[class]:is(:hover, .focus) {
+  background-color: var(--q-surface-hover);
+}
+
+.home_section_title_text[class] {
+  text-transform: none;
+}
+
+.tab_filter_control_row[class].checked {
+  background: var(--q-accent-fill);
+}
+
+.tab_filter_control_row[class].checked :is(.tab_filter_control, .tab_filter_control *) {
+  color: var(--q-on-accent);
+}
+
+/* Text boxes. */
+:is(#term, #game_recommendation, .input_box, .forum_search_input)[id][id] {
+  background: var(--q-fill-control);
+  color: var(--q-text-primary);
+  border: 1px solid var(--q-stroke-control);
+  border-bottom-color: var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+  box-shadow: none;
+}
+
+/* Community hubs and discussions. */
+:is(.forum_topic, .rightbox, .forum_paging)[class][class] {
+  background: var(--q-surface-card);
+  border-color: var(--q-stroke-subtle);
+}
+
+/* Steam greys the text in these cards for a dark card, so they go down a step. */
+.apphub_Card[class][class] {
+  background: var(--q-bg-base);
+}
+
+.apphub_Card .gradient[class][class] {
+  background: linear-gradient(transparent 5%, var(--q-bg-base) 95%);
+}
+
+.forum_topic[class][class]:hover {
+  background: var(--q-surface-hover);
+}
+
+#footer[class] {
+  background: var(--q-bg-base);
+}

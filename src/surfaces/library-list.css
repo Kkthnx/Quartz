@@ -5,10 +5,10 @@
    rows shorter without leaving gaps. Density only tightens the header area. */
 
 /* Column. The window's base from the home button to the last row, like the
-   nav pane, with a subtle edge where it meets the page. */
+   nav pane. The drag handle beside it draws the edge. */
 [q="GameListHomeAndSearch.Container"] {
   background: var(--q-bg-base);
-  box-shadow: inset -1px 0 0 var(--q-stroke-subtle);
+  box-shadow: none;
 }
 
 [q="GameListHomeAndSearch"] {
@@ -42,6 +42,41 @@
 [q="CollectionBar.Bar"][q="CollectionBar.Selected"] {
   color: var(--q-text-primary);
   background-color: var(--q-surface-hover);
+}
+
+/* Home is a row of the list, not a boxed button. It has the pane's icon, the
+   subtle fills and the selection pill of a Windows navigation row, in place of
+   Steam's logo watermark. */
+[q="HomeBox"] [q="CollectionBar.Bar"] {
+  position: relative;
+  padding-inline-start: 36px;
+  color: var(--q-text-primary);
+  background: svg("home") 11px center / 16px 16px no-repeat;
+  border-color: transparent;
+}
+
+[q="HomeBox"] [q="CollectionBar.Bar"] :is([q="CollectionBar.Icon"], [q="CollectionBar.Icon"] *) {
+  display: none;
+}
+
+[q="HomeBox"] [q="CollectionBar.Bar"] [q="CollectionBar.Label"] {
+  color: inherit;
+}
+
+[q="HomeBox"] [q="CollectionBar.Bar"]:is(:hover, [q="CollectionBar.Selected"]) {
+  background-color: var(--q-fill-subtle-hover);
+}
+
+[q="HomeBox"] [q="CollectionBar.Bar"][q="CollectionBar.Selected"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: var(--q-accent-fill);
 }
 
 /* The four squares on the collections button. Steam fills them grey and
@@ -142,7 +177,7 @@
 
 /* Drag handle between the list and the page. */
 [q="AppDetailsOverlayTransitionGroup.LibraryWindowDivider"] {
-  background-color: var(--q-stroke-subtle);
+  background: linear-gradient(to right, var(--q-stroke-subtle) 50%, transparent 50%);
 }
 
 /* The fades under the header and the search box blend rows into the

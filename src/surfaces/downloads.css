@@ -6,7 +6,7 @@
    gradient across the graph strip. Both become flat steps, the strip on the
    layer step and the page on the base step. */
 [q="DownloadsPage"] {
-  background: var(--q-bg-base);
+  background: var(--q-bg-layer);
   font-family: var(--q-font-text);
 }
 
@@ -94,7 +94,8 @@
 }
 
 /* Section headings. */
-[q="DownloadsPage.SectionTitle"] {
+[q="DownloadsPage.SectionTitle"][q="DownloadsPage.SectionTitle"] {
+  letter-spacing: normal;
   font-family: var(--q-font-text);
 }
 

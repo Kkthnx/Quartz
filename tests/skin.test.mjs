@@ -9,7 +9,10 @@ const skin = JSON.parse(readFileSync(join(root, "skin.json"), "utf8"));
 
 // The windows Quartz is allowed to style. A condition must target the same set
 // as the patches, or an option would apply in some windows and not others.
-const ALLOWED = ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"];
+const ALLOWED = ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"];
+// Steam's own web pages, matched by full address. The look options follow there.
+const WEB = skin.Patches.find((p) => p.TargetCss === "quartz.web.css").MatchRegexString;
+const ON_WEB = ["Base", "Font"];
 const asList = (v) => (Array.isArray(v) ? v : [v]);
 
 test("identity fields", () => {
@@ -33,7 +36,25 @@ test("no scripts and no default patches", () => {
 test("patch regexes stay in the allowed set", () => {
   assert.ok(skin.Patches.length > 0);
   for (const patch of skin.Patches) {
-    assert.ok(ALLOWED.includes(patch.MatchRegexString), patch.MatchRegexString);
+    assert.ok([...ALLOWED, WEB].includes(patch.MatchRegexString), patch.MatchRegexString);
+  }
+});
+
+test("the web sheet loads on Steam's pages and never on sign-in or payment", () => {
+  const re = new RegExp(WEB);
+  for (const url of ["https://store.steampowered.com/", "https://store.steampowered.com/app/440/", "https://steamcommunity.com/app/440", "https://help.steampowered.com/en/"]) {
+    assert.ok(re.test(url), url);
+  }
+  for (const url of [
+    "https://store.steampowered.com/login/",
+    "https://store.steampowered.com/account/",
+    "https://steamcommunity.com/login/home/",
+    "https://checkout.steampowered.com/checkout/",
+    "https://login.steampowered.com/",
+    "https://www.example.com/?u=https://store.steampowered.com/",
+    "https://store.steampowered.com.example.com/",
+  ]) {
+    assert.ok(!re.test(url), url);
   }
 });
 
@@ -55,7 +76,7 @@ test("conditions have valid defaults and the allowed affects list", () => {
   for (const [name, cond] of Object.entries(skin.Conditions)) {
     assert.ok(Object.hasOwn(cond.values, cond.default), `${name} default`);
     for (const value of Object.values(cond.values)) {
-      if (value.TargetCss) assert.deepEqual(value.TargetCss.affects, ALLOWED, name);
+      if (value.TargetCss) assert.deepEqual(value.TargetCss.affects, ON_WEB.includes(name) ? [...ALLOWED, WEB] : ALLOWED, name);
     }
   }
 });

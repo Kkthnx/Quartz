@@ -44,7 +44,7 @@
 
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuContents"] {
   background: none;
-  padding: 4px;
+  padding: 2px 4px;
 }
 
 /* The root and supernav lists reuse the inner element as a list with
@@ -52,15 +52,15 @@
    from the edge, so these two keep their inset the same way. */
 [q="ContextMenuPopup.contextMenu"] [q="MenuWrapper.MenuPopup"],
 [q="ContextMenuPopup.contextMenu"] [q="SuperNavMenu.MenuPopup"] {
-  padding: 4px !important;
+  padding: 2px 4px !important;
 }
 
 /* Items. Steam sets padding and size on three different classes by window,
    and a border above an item that follows a separator. */
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"] {
   box-sizing: border-box;
-  margin: 0;
-  padding: calc(6px * var(--q-density)) 12px;
+  margin: 2px 0;
+  padding: calc(4px * var(--q-density)) 11px calc(5px * var(--q-density));
   border: 0;
   border-radius: var(--q-radius-control);
   background: none;
@@ -72,7 +72,7 @@
   transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
-[q="ContextMenuPopup.ContextMenuSeparator"] + [q="ContextMenuPopup.contextMenuItem"] {
+[q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.ContextMenuSeparator"][q="ContextMenuPopup.ContextMenuSeparator"] + [q="ContextMenuPopup.contextMenuItem"] {
   border-top: 0;
 }
 
@@ -100,12 +100,11 @@
 }
 
 /* Checked items. Steam colors the text blue and has a 4px bar that its own
-   selector never reveals. Accent text plus a 3px accent marker at the start
+   selector never reveals. Windows keeps the text as it is, so a 3px accent marker at the start
    edge shows the state without color alone. The marker is positioned out of
    flow, so checked and unchecked rows keep the same size. */
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"].menuChecked {
   position: relative;
-  color: var(--q-accent-text);
 }
 
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"].menuChecked::before {
@@ -145,7 +144,7 @@
   box-sizing: border-box;
   width: auto;
   height: 1px;
-  margin: 4px 0;
+  margin: 1px -4px;
   padding: 0;
   border: 0;
   background: var(--q-stroke-control);
@@ -155,7 +154,7 @@
    background, which only an important rule can replace. */
 [q="ContextMenuPopup.contextMenu"] [data-restart-steam-root-item="separator"] {
   height: 1px !important;
-  margin: 4px 0 !important;
+  margin: 1px -4px !important;
   background: var(--q-stroke-control) !important;
 }
 

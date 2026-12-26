@@ -1,0 +1,265 @@
+/* Chat windows. The tab strip is the base surface, the open tab and the
+   conversation share the layer step, so the tab reads as part of its page
+   the way a Windows 11 tab does. */
+.friendsui-container .titleBarContainer.ChatTabs {
+  background: var(--q-bg-base);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.friendsui-container [q="ChatTab"] {
+  border-radius: var(--q-radius-overlay) var(--q-radius-overlay) 0 0;
+  transition: background-color var(--q-motion-fade);
+}
+
+.friendsui-container [q="ChatTab"]:hover {
+  background: var(--q-fill-subtle-hover);
+}
+
+.friendsui-container [q="ChatTab"][q="ChatTab.Active"][q="ChatTab.Active"] {
+  background: var(--q-bg-layer);
+}
+
+.friendsui-container [q="ChatTab"]::before,
+.friendsui-container [q="ChatTab"]:last-of-type::after {
+  background: var(--q-stroke-control);
+}
+
+.friendsui-container [q="ChatTab"] .friend.friend:hover {
+  background: none;
+}
+
+.friendsui-container [q="ChatTab"] [q="avatarHolder"] [q="avatarHolder.avatarStatus"][q="avatarHolder.avatarStatus"] {
+  border-color: var(--q-bg-layer);
+}
+
+.friendsui-container [q="ChatTab.CloseButton"] {
+  border-radius: var(--q-radius-control);
+}
+
+.friendsui-container [q="ChatTab.CloseButton"]:hover {
+  background: var(--q-fill-subtle-hover);
+}
+
+.friendsui-container [q="ChatTab"] [q="ChatTab.CloseButton"] svg {
+  color: var(--q-text-secondary);
+}
+
+.friendsui-container :is(.chatDialogs, .chatWindow.chatWindow, .chatWindow .chatEntry) {
+  background: var(--q-bg-layer);
+}
+
+.friendsui-container .chatWindow .chatHeader {
+  background: none;
+}
+
+.friendsui-container .chatWindow {
+  color: var(--q-text-primary);
+  font-family: var(--q-font-text);
+}
+
+/* Messages. The speaker's name is neutral and the status bar beside it is
+   hidden, as the avatar already shows presence. It keeps its space, which
+   holds the name clear of the avatar. */
+.friendsui-container .ChatSpeaker .speakerStatus.speakerStatus {
+  visibility: hidden;
+}
+
+.friendsui-container .ChatSpeaker [q="statusAndName.playerName"][q="statusAndName.playerName"],
+.friendsui-container .ChatSpeaker.ChatRoomSpeaker .speaker .speakerName.speakerName {
+  color: var(--q-text-primary);
+  font-weight: 600;
+}
+
+.friendsui-container .ChatSpeaker.isCurrentUser [q="statusAndName.playerName"][q="statusAndName.playerName"],
+.friendsui-container .ChatSpeaker.ChatRoomSpeaker.isCurrentUser .speaker .speakerName.speakerName {
+  color: var(--q-accent-text);
+}
+
+.friendsui-container .chatWindow .msg.msg .msgText {
+  color: var(--q-text-primary);
+}
+
+.friendsui-container .LoadingOlderMessages span,
+.friendsui-container .chatWindow .msg.serverMsg.serverMsg .msgText,
+.friendsui-container :is(.speakerTimeStamp, .msg .FriendChatTimeStamp),
+.friendsui-container .chatWindow .msg.timeDivision {
+  color: var(--q-text-tertiary);
+  font-size: 12px;
+}
+
+.friendsui-container .ChatMessageBlock.SingletonMsg .FriendChatTimeStamp {
+  background: var(--q-bg-layer);
+}
+
+.friendsui-container .msg .FriendChatTimeStamp {
+  border-top-color: var(--q-stroke-control);
+}
+
+.friendsui-container .timeDivision :is(.horizDivider, .preHorizDivider) {
+  background: var(--q-stroke-control);
+}
+
+.friendsui-container .chatWindow .msg.timeDivision.new_messages {
+  color: var(--q-accent-text);
+}
+
+.friendsui-container .msg .msgText a,
+.friendsui-container .msg .msgText a:hover {
+  color: var(--q-accent-text);
+  border-bottom-color: currentColor;
+}
+
+/* Cards for links, invites and trades. */
+.friendsui-container .msg.msg :is(.ChatMessageOpenGraph, .SteamPublishedFile, .CommunityBroadcastWatch, .TradeOfferInvite),
+.friendsui-container .chatRoomInviteInline.msg,
+.friendsui-container .ChatMessageInvite.ChatMessageInvite.ChatMessageInvite {
+  color: var(--q-text-secondary);
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+.friendsui-container .msg.msg .ChatMessageOpenGraph_Title {
+  color: var(--q-accent-text);
+}
+
+.friendsui-container .msg.msg .OpenGraphMessageURL {
+  color: var(--q-text-tertiary);
+  background: none;
+}
+
+.friendsui-container .ChatMessageInvite.ChatMessageInvite .groupName {
+  color: var(--q-text-primary);
+}
+
+.friendsui-container .ChatMessageErrorSendingAlert,
+.friendsui-container .chatWindow .msg.isCurrentUser.ChatMessageErrorSending .msgText {
+  color: var(--q-critical);
+}
+
+/* Entry row. A Windows text box with flat buttons beside it. */
+.friendsui-container [q="chatEntryControls"] {
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-control);
+  border-bottom-color: var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.friendsui-container [q="chatEntryControls"]:focus-within {
+  background: var(--q-bg-sunken);
+  border-bottom-color: var(--q-accent-fill);
+}
+
+.friendsui-container [q="chatEntryControls"] [q="chatTextarea"] {
+  color: var(--q-text-primary);
+  font-family: var(--q-font-text);
+}
+
+/* The box around the text shows focus, so the text area draws no ring. */
+.friendsui-container [q="chatEntryControls"] [q="chatTextarea"][q="chatTextarea"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.friendsui-container [q="chatEntryControls"] [q="chatTextarea"]::placeholder {
+  color: var(--q-text-tertiary);
+}
+
+.friendsui-container [q="chatEntryActionsGroup"],
+.friendsui-container .ChatMessageEntryVoice.ChatMessageEntryVoice {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.friendsui-container [q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.chatSubmitButton"],
+.friendsui-container .VoiceToggle.VoiceToggle {
+  color: var(--q-text-secondary);
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--q-radius-control);
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+}
+
+.friendsui-container [q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.chatSubmitButton"] svg {
+  color: inherit;
+}
+
+.friendsui-container [q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.chatSubmitButton"]:hover,
+.friendsui-container .VoiceToggle.VoiceToggle:hover {
+  color: var(--q-text-primary);
+  background: var(--q-fill-subtle-hover);
+}
+
+.friendsui-container [q="chatEntryControls"] [q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.chatSubmitButton"]:not([q="chatEntryControls.disabled"]) {
+  color: var(--q-accent-text);
+}
+
+.friendsui-container [q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.chatSubmitButton"][q="chatEntryControls.disabled"] {
+  color: var(--q-text-disabled);
+  background: transparent;
+}
+
+.friendsui-container .ChatMessageEntryVoice.ChatMessageEntryVoice :is(.VoiceToggle, .buttonsContainer) {
+  border-color: transparent;
+}
+
+/* New emoticons. A plain accent dot, no amber glow. */
+.friendsui-container [q="NewEmoticonIndicator"] {
+  background: none;
+}
+
+.friendsui-container [q="NewEmoticonIndicator"] [q="NewEmoticonCircle"] {
+  background: var(--q-accent-fill);
+  animation: none;
+}
+
+.friendsui-container .inviteAnotherFriendButton svg {
+  color: var(--q-text-secondary);
+}
+
+.friendsui-container .inviteAnotherFriendButton {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+.friendsui-container .inviteAnotherFriendButton:hover {
+  background: var(--q-surface-hover);
+}
+
+.friendsui-container .FriendChatTypingNotification {
+  color: var(--q-text-tertiary);
+  background: var(--q-bg-layer);
+}
+
+.friendsui-container .ScrollToBottomButton > span {
+  color: var(--q-text-primary);
+  background: var(--q-surface-raised);
+  box-shadow: var(--q-shadow-overlay);
+}
+
+/* Group chats. The channel column sits on the base surface. */
+.friendsui-container :is(.chatRoomGroupHeader, .chatRoomGroupNavColumn, .chatRoomMembers, .MemberListColumn) {
+  background: var(--q-bg-base);
+  border-color: var(--q-stroke-subtle);
+}
+
+.friendsui-container :is(.chatRoomTextChannel, .chatRoomVoiceChannel) {
+  border-radius: var(--q-radius-control);
+}
+
+.friendsui-container .chatRoomTextChannel.chatRoomTextChannel:hover {
+  background: var(--q-fill-subtle-hover);
+}
+
+.friendsui-container .chatRoomTextChannel.chatRoomTextChannel.ActiveTextChannel {
+  color: var(--q-text-primary);
+  background: var(--q-surface-hover);
+}
+
+.friendsui-container .chatRoomGroupHeaderName {
+  color: var(--q-text-primary);
+}

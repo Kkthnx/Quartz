@@ -1,6 +1,6 @@
 /* Library home. The What's New row, the Add shelf row and the shelves below
-   it with their game capsules. Capsule art is left in Steam's own shape and
-   size, so only text, rules and the small controls around the art change. */
+   it with their game capsules. Capsule art keeps Steam's size, so only its corners, the
+   text, the rules and the small controls around the art change. */
 
 /* The empty strip Steam keeps above library pages, where browser pages show
    the URL bar. The title bar already separates the content layer, so the
@@ -12,7 +12,7 @@
 /* Background. One flat base surface down to the last shelf, in place of
    Steam's blue gradients. */
 [q="LibraryHome.Container"] {
-  background: var(--q-bg-base);
+  background: var(--q-bg-layer);
 }
 
 [q="UpdatesContainer"],
@@ -244,12 +244,102 @@
   color: var(--q-text-tertiary);
 }
 
-/* Capsules keep Steam's art, shape, shadow and hover tilt. Keyboard focus
+/* Capsules get the corners Windows gives art and cards. Steam clips the art to
+   its own box, so the box, its image and the hover light share the radius. */
+[q="LibraryItemBox"][q="LibraryItemBox"],
+[q="LibraryItemBox"] [q="LibraryItem.Image"] {
+  border-radius: var(--q-radius-overlay);
+}
+
+[q="LibraryItemBox"] [q="LibraryItem.Image"] {
+  overflow: hidden;
+}
+
+/* Steam's art, shadow and hover tilt stay. Keyboard focus
    gets the shared ring, which Steam only draws in its Big Picture mode. */
-[q="Sortable"] [q="LibraryItemBox"]:focus-visible {
+[q="LibraryItemBox"][q="LibraryItemBox"]:focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 1px;
   box-shadow: 0 0 0 1px var(--q-focus-inner);
+}
+
+/* Banner on a capsule, such as New to Library. A Windows badge, so sentence
+   case on the accent fill. Coming soon and the like are neutral. */
+[q="LibraryItem.Banner"][q="LibraryItem.Banner"] {
+  color: var(--q-on-accent);
+  background-color: var(--q-accent-fill);
+  border-radius: var(--q-radius-control);
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[q="LibraryItem.Banner"][q="LibraryItem.ComingSoon"][q="LibraryItem.ComingSoon"] {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-raised);
+}
+
+/* The wide tile of the last played game. Its footer is a card in place of
+   the blurred art, which made the text hard to read. */
+[q="LibraryItem.Footer"][q="LibraryItem.Footer"] {
+  background-color: var(--q-surface-raised);
+}
+
+[q="LibraryItem.Footer"] [q="LibraryItem.FooterArt"] {
+  display: none;
+}
+
+[q="LibraryItem.Footer"] [q="LibraryItem.Playtime"][q="LibraryItem.Playtime"] {
+  font-family: var(--q-font-text);
+  line-height: 16px;
+  color: var(--q-text-secondary);
+}
+
+[q="LibraryItem.Footer"] [q="LibraryItem.Playtime"][q="LibraryItem.PlaytimeHeader"] {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--q-text-primary);
+}
+
+/* The button on a tile is the accent button, or the Play button when the
+   game can start, with the colors of the game page. Steam draws a second
+   lit edge around it on hover. */
+[q="LibraryItemBox"][q="LibraryItemBox"][q="LibraryItemBox"] [q="LibraryItem.Action"]:not([q="LibraryItem.Disabled"]) {
+  --q-tile-fg: var(--q-on-accent);
+  --q-tile-bg: var(--q-accent-fill);
+  background: var(--q-tile-bg);
+  border-radius: var(--q-radius-control);
+  box-shadow: none;
+}
+
+[q="LibraryItemBox"][q="LibraryItemBox"][q="LibraryItemBox"] [q="LibraryItem.Action"]:not([q="LibraryItem.Disabled"]):hover {
+  --q-tile-bg: var(--q-accent-fill-hover);
+  background: var(--q-tile-bg);
+}
+
+[q="LibraryItemBox"][q="LibraryItemBox"][q="LibraryItemBox"] [q="LibraryItem.Action"][q="LibraryItem.Play"]:not([q="LibraryItem.Disabled"]) {
+  --q-tile-fg: var(--q-on-play);
+  --q-tile-bg: var(--q-play-face);
+}
+
+[q="LibraryItemBox"][q="LibraryItemBox"][q="LibraryItemBox"] [q="LibraryItem.Action"][q="LibraryItem.Play"]:not([q="LibraryItem.Disabled"]):hover {
+  --q-tile-bg: var(--q-play-face-hover);
+}
+
+[q="LibraryItem.Action"][q="LibraryItem.Action"]::after {
+  display: none;
+}
+
+[q="LibraryItem.Action"]:not([q="LibraryItem.Disabled"]) .SVGIcon_Play.SVGIcon_Play.SVGIcon_Play.SVGIcon_Play.SVGIcon_Play {
+  fill: var(--q-tile-fg);
+}
+
+[q="LibraryItem.Action"]:not([q="LibraryItem.Disabled"]) .SVGIcon_Download :is(line, polyline, path) {
+  stroke: var(--q-tile-fg);
 }
 
 /* The What's New row clips above its tiles and each tile clips its game
@@ -269,7 +359,7 @@
 /* Collection page background. Steam paints a blue radial glow. The base
    step replaces it, as on the library home and the game page. */
 [q="Container.OuterContainer"][q="Container.OuterContainer"] {
-  background: var(--q-bg-base);
+  background: var(--q-bg-layer);
 }
 
 /* High contrast mode drops the subtle hover fills of the flat page arrows

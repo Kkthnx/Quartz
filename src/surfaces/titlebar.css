@@ -58,39 +58,7 @@
   flex-basis: 138px;
 }
 
-/* The button carries the glyph color, so each state only sets color. */
-.windowControlButton.title-area-icon {
-  width: 46px;
-  height: 32px;
-  border-radius: 0;
-  background: transparent;
-  color: var(--q-text-secondary);
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
-}
-
-.windowControlButton.title-area-icon:hover {
-  background: var(--q-fill-subtle-hover);
-  color: var(--q-text-primary);
-}
-
-.windowControlButton.title-area-icon:active {
-  background: var(--q-fill-subtle-pressed);
-}
-
-/* Close keeps the Windows red in every preset, pressed included. */
-.windowControlButton.title-area-icon.closeButton:hover,
-.windowControlButton.title-area-icon.closeButton:active {
-  background: var(--q-close-hover);
-  color: var(--q-on-close);
-}
-
-/* Steam sets stroke on the glyph shapes themselves, as an attribute and in a
-   hover rule two classes deep, so inheritance cannot reach them. The shapes
-   follow the button color instead. The doubled class matches the weight of
-   Steam's hover rule so this one wins by coming later. */
-.windowControlButton.windowControlButton.title-area-icon :is(line, rect, polyline) {
-  stroke: currentColor;
-}
+@import "window-controls.css";
 
 /* Title bar buttons (announcements, notifications, Big Picture). Neutral ones
    are flat like Windows title bar buttons and only fill under the pointer.
@@ -269,4 +237,9 @@
     border-color: Canvas;
     outline: 1px solid CanvasText;
   }
+}
+
+/* Steam's blue glow along the top edge of a focused window. */
+[q="FocusBar"][q="FocusBar"] {
+  display: none;
 }

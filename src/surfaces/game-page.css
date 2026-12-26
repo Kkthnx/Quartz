@@ -6,11 +6,11 @@
    mirrored copy of the hero under the play bar. The base step replaces both,
    matching the library home. */
 [q="PreventScrolling.Glassy"][q="PreventScrolling.ScrollContainer"] {
-  background: var(--q-bg-base);
+  background: var(--q-bg-layer);
 }
 
 [q="Backdrop.Container"][q="Backdrop.Glassy"] {
-  background-color: var(--q-bg-base);
+  background-color: var(--q-bg-layer);
 }
 
 [q="Backdrop.Glassy"] [q="BackdropGlass"] {
@@ -419,6 +419,38 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   font-size: 14px;
   line-height: 20px;
   color: var(--q-text-secondary);
+}
+
+/* Remaining text. Steam mixes 11px and 13px sizes, light weights, capitals
+   and its own typeface on this page. All of it goes to the 12 and 14 steps. */
+:is([q="AppDetailsSection.Highlight"], [q="AppActivityDay.Event"], [q="AppInfo.Container"], [q="ViewLastNews"])[class],
+[q="AppDetailsSectionContainer"] :is([q="AchievementList.Label"], [q="ScreenshotsSection.NoneTaken"], [q="ScreenshotsSection.InstructionText"]) {
+  font-size: 14px;
+}
+
+[q="ViewLastNews"] * {
+  font-family: var(--q-font-text);
+}
+
+[q="AppActivityDay.Event"] [q="AppActivityDay.EventType"],
+[q="AppActivityDay.Event"] [q="AppActivityDay.EventType"] [q="AppActivityDay.DayPosted"] {
+  font-size: 12px;
+  text-transform: none;
+  color: var(--q-text-tertiary);
+}
+
+[q="AppActivityDay.Event"] [q="PartnerEventMediumImage_Title"] {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+[q="AppDetailsOverviewPanel"] :is([q="AchievementFeatured.Name"], [q="AchievementFeatured.Desc"])[class] {
+  font-weight: 400;
+}
+
+[q="AppDetailsOverviewPanel"] [q="AchievementFeatured.Desc"][class],
+[q="AppDetailsOverviewPanel"] [q="AppFeature.Label"][class] {
+  font-size: 12px;
 }
 
 /* Community content. Steam's tiles are slate with a soft shadow, and the

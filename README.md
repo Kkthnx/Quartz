@@ -1,10 +1,10 @@
 # Quartz
 
-Quartz is a skin for the Steam desktop client that gives it a clean, flat Windows 11 look. It restyles the title bar, library, game pages, downloads, menus, dialogs and the settings window. It runs as plain CSS with no scripts.
+Quartz is a skin for the Steam desktop client that gives it a clean, flat Windows 11 look. It restyles the title bar, library, game pages, downloads, menus, dialogs, the settings window, Friends & Chat, and the store and community pages. It runs as plain CSS with no scripts. Sign-in, account and checkout pages are left as Steam ships them.
 
 ## Install
 
-Quartz needs Millennium 3.6.3 or newer.
+Quartz needs Millennium 3.7 or newer and is tested on 3.10.0.
 
 1. Copy the Quartz folder into `Steam/millennium/themes`, or link it there. On Windows, `tools/link.ps1` makes a junction.
 2. Open the Millennium settings in Steam, go to Themes and select Quartz.
@@ -31,7 +31,19 @@ The Play button and status colors can be changed in the theme color settings.
 
 ## Compatibility
 
-Built for Steam client changelist 11229305. Steam renames its internal class names from time to time, so a later client update can break parts of the skin until it is rebuilt.
+Built for Steam client changelist 11362878. Steam renames its internal class names with most updates. Quartz ships the long lasting names and Millennium translates them, so most updates need no change. When Steam rebuilds a window from scratch, that part can lose its styling until Quartz is updated.
+
+## Development
+
+The CSS files in the main folder are built, so edit `src/` instead. It needs Node 22 and an installed Steam, and no packages.
+
+- `npm run build` checks every class name against the installed Steam and writes the CSS files
+- `npm test` runs the tests
+- `npm run contrast` checks the text contrast of every color set
+
+## Credits
+
+The colored icons are from Microsoft's Fluent UI System Icons, under the MIT license in `src/icons/LICENSE`.
 
 ## License
 

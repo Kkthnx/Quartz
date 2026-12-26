@@ -117,3 +117,25 @@
   width: auto;
   height: 2px;
 }
+
+/* Address row above store and community pages. It belongs to the page below
+   it, so it takes the page color and one divider in place of Steam's blue. */
+[q="URLBar"][q="URLBar"] {
+  background: var(--q-bg-layer);
+  border-bottom: 1px solid var(--q-stroke-subtle);
+  box-shadow: none;
+}
+
+[q="URLBar"] [q="URLBar.URL"][q="URLBar.URL"] {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  color: var(--q-text-secondary);
+}
+
+[q="URLBar"] [q="URLBar.StatusIcon"][q="URLBar.StatusIcon"] {
+  color: var(--q-text-secondary);
+}
+
+[q="URLBar"] [q="URLBar.Reload"][q="URLBar.Reload"]:hover {
+  color: var(--q-text-primary);
+}

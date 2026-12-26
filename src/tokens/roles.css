@@ -13,8 +13,8 @@
   /* Millennium can hand over a dark or #000 shade for a custom accent, so the
      lightness is floored to keep black labels and 3:1 edges readable. */
   --q-accent-fill: oklch(from var(--SystemAccentColorLight2, #4CC2FF) max(l, 0.75) c h);
-  --q-accent-fill-hover: oklch(from var(--q-accent-fill) calc(l + 0.05) c h);
-  --q-accent-fill-pressed: oklch(from var(--q-accent-fill) calc(l - 0.06) c h);
+  --q-accent-fill-hover: color-mix(in srgb, var(--q-accent-fill) 90%, var(--q-bg-base));
+  --q-accent-fill-pressed: color-mix(in srgb, var(--q-accent-fill) 80%, var(--q-bg-base));
   --q-accent-text: oklch(from var(--SystemAccentColorLight3, #99EBFF) max(l, 0.82) c h);
   --q-on-accent: #000000;
 
@@ -22,10 +22,10 @@
   --q-focus-inner: #000000;
 
   /* A custom Play color can be dark or red, so the fill under the dark label
-     is floored in lightness. Hover and pressed shift from that floored fill. */
+     is floored in lightness. Hover and pressed fade that floored fill. */
   --q-play-face: oklch(from var(--q-play-fill) max(l, 0.7) c h);
-  --q-play-face-hover: oklch(from var(--q-play-face) calc(l + 0.05) c h);
-  --q-play-face-pressed: oklch(from var(--q-play-face) calc(l - 0.06) c h);
+  --q-play-face-hover: color-mix(in srgb, var(--q-play-face) 90%, var(--q-bg-base));
+  --q-play-face-pressed: color-mix(in srgb, var(--q-play-face) 88%, var(--q-bg-base));
   --q-on-play: #0B1F08;
 
   --q-success: #6CCB5F;
@@ -57,6 +57,12 @@
      values read on every preset's base. */
   --q-fill-subtle-hover: rgba(255, 255, 255, 0.0605);
   --q-fill-subtle-pressed: rgba(255, 255, 255, 0.0419);
+
+  /* Fills of buttons, text boxes and dropdowns. Also translucent in Windows,
+     so a control stands out by the same step on a page, a card or a menu. */
+  --q-fill-control: rgba(255, 255, 255, 0.061);
+  --q-fill-control-hover: rgba(255, 255, 255, 0.0837);
+  --q-fill-control-pressed: rgba(255, 255, 255, 0.0326);
 
   /* The nav pane is a compact rail until the window is wide enough to keep
      the game page usable beside the expanded pane. */

@@ -1,6 +1,9 @@
 /* Shared form controls. Buttons, text fields, dropdown buttons and checkboxes
-   look the same in every popup window and in the Library Filters panel in the
-   main window, so one set of rules serves both. Both entries import this file. */
+   look the same in every popup window and in the main window, so one set of
+   rules serves both. Both entries import this file. Fields, dropdowns and
+   checkboxes are limited to the Library Filters panel in the main window,
+   where shelf names are dropdowns too. */
+
 /* Buttons. Steam paints a button at up to five classes of weight, with a
    blue gradient for Primary and a lifted shadow on hover. One painter at six
    classes reads three custom properties, and the states below only change
@@ -8,13 +11,13 @@
    Primary is the accent fill. Text is 14 on 20 and the padding is the
    Windows 11,5,11,6, except on the tall account buttons that hold an icon
    and two lines and on the square gear button of the download graph. */
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton {
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton {
   --q-btn-fg: var(--q-text-primary);
-  --q-btn-bg: var(--q-surface-card);
+  --q-btn-bg: var(--q-fill-control);
   --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
   color: var(--q-btn-fg);
   background: var(--q-btn-bg);
   box-shadow: var(--q-btn-edge);
@@ -27,40 +30,43 @@
   transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"]) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton:not([q="FatButton"]) {
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton:not([q="FatButton"], [q="GraphAndStats.SettingsButton"] *) {
+  box-sizing: border-box;
+  min-height: 32px;
+  height: auto;
   padding: 5px 11px 6px;
 }
 
 /* Steam lifts a hovered button with a shadow drawn on a pseudo element. */
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.DialogButton::before {
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.DialogButton::before {
   box-shadow: none;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton:hover {
-  --q-btn-bg: var(--q-surface-hover);
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton:hover {
+  --q-btn-bg: var(--q-fill-control-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton:active {
-  --q-btn-bg: var(--q-surface-pressed);
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton:active {
+  --q-btn-bg: var(--q-fill-control-pressed);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.Primary {
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.Primary {
   --q-btn-fg: var(--q-on-accent);
   --q-btn-bg: var(--q-accent-fill);
   --q-btn-edge: none;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.Primary:not(:disabled, .Disabled):hover {
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.Primary:not(:disabled, .Disabled):hover {
   --q-btn-bg: var(--q-accent-fill-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton.Primary:not(:disabled, .Disabled):active {
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.Primary:not(:disabled, .Disabled):active {
   --q-btn-bg: var(--q-accent-fill-pressed);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton:is(:disabled, .Disabled) {
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton:is(:disabled, .Disabled) {
   --q-btn-fg: var(--q-text-disabled);
-  --q-btn-bg: var(--q-surface-card);
+  --q-btn-bg: var(--q-fill-control);
   --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
 }
 
@@ -78,7 +84,7 @@
   padding-block: 0 1px;
   padding-inline: 10px 6px;
   color: var(--q-text-primary);
-  background: var(--q-surface-raised);
+  background: var(--q-fill-control);
   border: 1px solid var(--q-stroke-control);
   box-shadow: none;
   border-radius: var(--q-radius-control);
@@ -90,7 +96,7 @@
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:not(:disabled):hover {
-  background: var(--q-surface-hover);
+  background: var(--q-fill-control-hover);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
@@ -123,7 +129,7 @@
   min-height: 32px;
   padding: 5px 11px 7px 12px;
   color: var(--q-text-primary);
-  background: var(--q-surface-raised);
+  background: var(--q-fill-control);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
   font-family: var(--q-font-text);
@@ -134,11 +140,11 @@
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):hover {
-  background: var(--q-surface-hover);
+  background: var(--q-fill-control-hover);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):active {
-  background: var(--q-surface-pressed);
+  background: var(--q-fill-control-pressed);
 }
 
 /* Steam also halves a disabled dropdown's opacity, which is undone so the
@@ -146,7 +152,7 @@
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:is(:disabled, .Disabled) {
   opacity: 1;
   color: var(--q-text-disabled);
-  background: var(--q-surface-raised);
+  background: var(--q-fill-control);
   box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
 }
 
@@ -250,7 +256,8 @@
 
 [q="TextToolTip"][q="TextToolTip"] {
   font-size: 12px;
-  padding: 6px 8px;
+  padding: 6px 9px 8px;
+  border-radius: var(--q-radius-control);
 }
 
 [q="ListItemTooltipBase"] [q="ListItemTooltipBase.TitleRow"] [q="ListItemTooltipBase.Title"][q="ListItemTooltipBase.Title"] {
@@ -273,7 +280,7 @@
    controls so the focus ring stays. The text field edge is a border, which
    the mode keeps, so it only needs its focused edge in the selection color. */
 @media (forced-colors: active) {
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
+  :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
@@ -303,7 +310,7 @@
     border-bottom-color: Highlight;
   }
 
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="DownloadsPage.SectionTitle"], [q="GraphAndStats.SettingsButton"]) .DialogButton:is(:disabled, .Disabled) {
+  :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton:is(:disabled, .Disabled) {
     color: GrayText;
   }
 }

@@ -10,7 +10,9 @@
     { "MatchRegexString": "Menu$", "TargetCss": "quartz.menu.css" },
     { "MatchRegexString": "Supernav$", "TargetCss": "quartz.menu.css" },
     { "MatchRegexString": ".ModalDialogPopup", "TargetCss": "quartz.popup.css" },
-    { "MatchRegexString": ".FullModalOverlay", "TargetCss": "quartz.popup.css" }
+    { "MatchRegexString": ".FullModalOverlay", "TargetCss": "quartz.popup.css" },
+    { "MatchRegexString": ".friendsui-container", "TargetCss": "quartz.friends.css" },
+    { "MatchRegexString": "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*", "TargetCss": "quartz.web.css" }
   ],
   "Conditions": {
     "Base": {
@@ -19,8 +21,8 @@
       "description": "Choose the color set for backgrounds and text.",
       "values": {
         "Graphite": {},
-        "Slate": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/base-slate.css" } },
-        "OLED": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/base-oled.css" } }
+        "Slate": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-slate.css" } },
+        "OLED": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-oled.css" } }
       }
     },
     "Font": {
@@ -29,7 +31,7 @@
       "description": "Choose the typeface used across Steam.",
       "values": {
         "Segoe UI Variable": {},
-        "Steam default": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/font-steam-default.css" } }
+        "Steam default": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/font-steam-default.css" } }
       }
     },
     "Density": {
@@ -38,7 +40,7 @@
       "description": "Compact trims the spacing around library sections, game page sections, downloads and dropdown items. Game list rows keep their height.",
       "values": {
         "Comfortable": {},
-        "Compact": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/density-compact.css" } }
+        "Compact": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/density-compact.css" } }
       }
     },
     "Game page header": {
@@ -47,7 +49,7 @@
       "description": "Short makes the header art on a game page less tall.",
       "values": {
         "Full": {},
-        "Short": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/game-page-header-short.css" } }
+        "Short": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/game-page-header-short.css" } }
       }
     },
     "What's New shelf": {
@@ -56,7 +58,7 @@
       "description": "Hide the What's New shelf on the library home.",
       "values": {
         "Show": {},
-        "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/whats-new-shelf-hide.css" } }
+        "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/whats-new-shelf-hide.css" } }
       }
     },
     "Add Shelf button": {
@@ -65,7 +67,7 @@
       "description": "Hide the Add Shelf button on the library home.",
       "values": {
         "Show": {},
-        "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/add-shelf-button-hide.css" } }
+        "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/add-shelf-button-hide.css" } }
       }
     },
     "Wallet balance": {
@@ -74,7 +76,7 @@
       "description": "Hide the wallet balance in the title bar.",
       "values": {
         "Show": {},
-        "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay"], "src": "options/wallet-balance-hide.css" } }
+        "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/wallet-balance-hide.css" } }
       }
     }
   }
