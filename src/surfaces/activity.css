@@ -1,0 +1,75 @@
+/* The game page below the buttons: its info panel, activity comments and the review form. */
+[q="GameInfo.Panel"][q="GameInfo.Panel"]:not([q="GameInfo.Glassy"]) {
+  background: var(--q-surface-card);
+}
+
+[q="GameSide.Groups"][q="GameSide.Groups"] > div:not([class]) {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}
+
+[q="Comments.Thread"][q="Comments.Thread"] {
+  background: var(--q-bg-base);
+  border-radius: var(--q-radius-control);
+}
+
+[q="Comments.Thread"] [q="Comments.Comment"][q="Comments.Comment"] {
+  color: var(--q-text-secondary);
+}
+
+[q="Comments.Thread"] [q="Comments.Show"][q="Comments.Show"],
+[q="Comments.Small"] [q="Comments.Delete"][q="Comments.Delete"],
+[q="Feed.Container"] [q="Feed.More"][q="Feed.More"] {
+  background: var(--q-fill-control);
+  color: var(--q-text-secondary);
+  border-radius: var(--q-radius-control);
+}
+
+[q="Comments.Thread"] [q="Comments.Show"][q="Comments.Show"]:hover,
+[q="Comments.Small"] [q="Comments.Delete"][q="Comments.Delete"]:hover,
+[q="Feed.Container"] [q="Feed.More"][q="Feed.More"]:hover {
+  background: var(--q-fill-control-hover);
+  color: var(--q-text-primary);
+}
+
+[q="Comments.Thread"] [q="Comments.Show"][q="Comments.Show"] :hover {
+  background: none;
+}
+
+[q="Comments.Thread"] [q="Comments.Comment"] [q="Comments.Body"] [q="Comments.Controls"] :is([q="Comments.Delete"], [q="Comments.Rate"])[class]:hover {
+  background: var(--q-fill-subtle-hover);
+  border-radius: var(--q-radius-control);
+}
+
+[q="Review.Options"][q="Review.Options"] {
+  background: var(--q-surface-card);
+}
+
+[q="Review.Form"] [q="Review.Text"][q="Review.Text"] {
+  background: var(--q-fill-control);
+  color: var(--q-text-primary);
+  font-family: var(--q-font-text);
+  border: 1px solid var(--q-stroke-control);
+  border-bottom-color: var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+}
+
+[q="Review.Options"] [q="Review.Button"][q="Review.Button"] {
+  background: var(--q-accent-fill);
+  color: var(--q-on-accent);
+  border-radius: var(--q-radius-control);
+}
+
+[q="Review.Options"] [q="Review.Button"][q="Review.Button"]:hover {
+  background: var(--q-accent-fill-hover);
+}
+
+[q="Review.Reminder"][q="Review.Reminder"] {
+  border: 1px solid var(--q-stroke-subtle);
+  border-radius: var(--q-radius-overlay);
+}
+
+[q="Compare.Box"][q="Compare.Box"],
+[q="Compare.Summary"][q="Compare.Summary"] {
+  background: var(--q-surface-card);
+}

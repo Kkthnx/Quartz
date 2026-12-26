@@ -13,7 +13,12 @@
 @import "../surfaces/bottom-bar.css";
 @import "../surfaces/controls.css";
 @import "../surfaces/library-filters.css";
+@import "../surfaces/collections.css";
 @import "../surfaces/game-page.css";
+@import "../surfaces/activity.css";
+@import "../surfaces/inner-dialogs.css";
+@import "../surfaces/game-dialogs.css";
+@import "../surfaces/notifications.css";
 @import "../surfaces/downloads.css";
 @import "../surfaces/menus.css";
 @import "../surfaces/settings.css";

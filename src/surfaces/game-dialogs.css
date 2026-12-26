@@ -1,0 +1,101 @@
+/* Lists inside a game's properties, and the install, launch and license dialogs. */
+[q="Props.Window"] .DialogBody [q="Props.DlcGrid"][q="Props.DlcGrid"],
+[q="Props.Window"] .DialogBody [q="Props.WorkshopList"] [q="Props.WorkshopScroll"][q="Props.WorkshopScroll"] {
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-subtle);
+  border-radius: var(--q-radius-control);
+  box-shadow: none;
+}
+
+[q="Props.Window"] .DialogBody [q="Props.DlcGrid"] [q="Props.DlcHeader"][q="Props.DlcHeader"],
+[q="Props.Window"] .DialogBody [q="Props.WorkshopList"] [q="Props.WorkshopRow"] [q="Props.WorkshopHeader"][q="Props.WorkshopHeader"] {
+  background: var(--q-surface-raised);
+  color: var(--q-text-secondary);
+  text-transform: none;
+}
+
+[q="Props.Window"] .DialogBody [q="Props.DlcGrid"] [q="Props.DlcHeader"][q="Props.DlcHeader"]:hover {
+  background: var(--q-surface-hover);
+  color: var(--q-text-primary);
+}
+
+[q="Props.Window"] .DialogBody [q="Props.WorkshopList"] [q="Props.WorkshopRow"][q="Props.WorkshopRow"] {
+  background: var(--q-surface-card);
+}
+
+[q="Install.Header"][q="Install.Header"][q="Install.Header"] {
+  color: var(--q-text-primary);
+  font-family: var(--q-font-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* A 30px button. The padding of a text button would push its icon out. */
+[q="Install.Header"] .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
+  padding: 5px;
+}
+
+[q="Install.DiskSpace"][q="Install.DiskSpace"] {
+  text-transform: none;
+}
+
+[q="Install.Folder"][q="Install.Folder"][q="Install.Folder"] {
+  background: var(--q-fill-control);
+  color: var(--q-text-primary);
+  font-family: var(--q-font-text);
+  border-radius: var(--q-radius-control);
+}
+
+[q="Install.Folder"][q="Install.Folder"][q="Install.Folder"]:hover {
+  background: var(--q-fill-control-hover);
+}
+
+[q="Install.Folder"][q="Install.Folder"][q="Install.Folder"][q="Install.Active"] {
+  background: var(--q-accent-fill);
+  color: var(--q-on-accent);
+}
+
+[q="Launch.Dialog"][q="Launch.Dialog"] {
+  background: var(--q-surface-raised);
+}
+
+[q="Launch.Dialog"] [q="Launch.Options"] [q="Launch.ListHeader"][q="Launch.ListHeader"] {
+  color: var(--q-text-secondary);
+  letter-spacing: normal;
+}
+
+[q="Launch.Dialog"] [q="Launch.Options"] [q="Launch.List"][q="Launch.List"] {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+[q="Launch.Dialog"] [q="Launch.Options"] [q="Launch.List"] [q="Launch.Item"][q="Launch.Item"] {
+  background: var(--q-fill-control);
+  border-radius: var(--q-radius-control);
+}
+
+[q="Launch.Dialog"] [q="Launch.Options"] [q="Launch.List"] [q="Launch.Item"][q="Launch.Item"]:hover {
+  background: var(--q-fill-control-hover);
+}
+
+[q="Launch.Dialog"] [q="Launch.Buttons"] [q="Launch.Play"][q="Launch.Play"] {
+  background: var(--q-play-face);
+  color: var(--q-on-play);
+  letter-spacing: normal;
+  border-radius: var(--q-radius-control);
+}
+
+[q="Launch.Dialog"] [q="Launch.Buttons"] [q="Launch.Play"][q="Launch.Play"]:hover {
+  background: var(--q-play-face-hover);
+}
+
+[q="Launch.Dialog"] [q="Launch.Buttons"] [q="Launch.Play"][q="Launch.Play"]:active {
+  background: var(--q-play-face-pressed);
+}
+
+[q="Eula.Text"][q="Eula.Text"],
+[q="Eula.Error"][q="Eula.Error"] {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+}

@@ -1,0 +1,70 @@
+/* The in-game overlay itself, the bar along the top and the toolbar. The dimmed game behind it
+   stays as Steam draws it. */
+[q="Overlay.TopSection"] [q="Overlay.BackToGame"] [q="Overlay.GameName"],
+[q="Overlay.TopSection"] [q="Overlay.TimeStats"] [q="Overlay.Time"] {
+  font-family: var(--q-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+[q="Overlay.TopSection"] [q="Overlay.BackToGame"] [q="Overlay.Shortcut"][q="Overlay.Shortcut"],
+[q="Overlay.TopSection"] [q="Overlay.TimeStats"] :is([q="Overlay.Session"], [q="Overlay.Total"]),
+[q="Overlay.Network"] {
+  font-family: var(--q-font-text);
+  color: var(--q-text-secondary);
+}
+
+/* Back to game, and the toolbar's buttons. Active windows are marked with the accent. */
+[q="Overlay.TopSection"] [q="Overlay.BackToGame"] [q="Overlay.BackButton"][q="Overlay.BackButton"],
+[q="Overlay.ToolbarContainer"] [q="Overlay.Toolbar"] [q="Overlay.ToolbarButton"] {
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  transition: background-color var(--q-motion-fade);
+}
+
+[q="Overlay.TopSection"] [q="Overlay.BackToGame"] [q="Overlay.BackButton"][q="Overlay.BackButton"]:hover,
+[q="Overlay.ToolbarContainer"] [q="Overlay.Toolbar"] [q="Overlay.ToolbarButton"]:hover {
+  background-color: var(--q-surface-hover);
+}
+
+[q="Overlay.ToolbarContainer"] [q="Overlay.Toolbar"] [q="Overlay.ToolbarButton"][q="Overlay.ToolbarOn"] {
+  color: var(--q-on-accent);
+  background-color: var(--q-accent-fill);
+}
+
+[q="Overlay.ToolbarContainer"] [q="Overlay.Toolbar"] [q="Overlay.ToolbarButton"][q="Overlay.ToolbarOn"]:hover {
+  background-color: var(--q-accent-fill-hover);
+}
+
+[q="Overlay.ToolTip"] {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Exit game. Quiet until the pointer is on it, then the Windows close red. */
+[q="Overlay.TopSection"] [q="Overlay.ExitButton"][q="Overlay.ExitButton"] {
+  filter: none;
+  font: 400 14px/32px var(--q-font-text);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+[q="Overlay.TopSection"] [q="Overlay.ExitButton"][q="Overlay.ExitButton"]:hover {
+  color: var(--q-on-close);
+  background-color: var(--q-close-hover);
+}
+
+@media (forced-colors: active) {
+  [q="Overlay.ToolbarContainer"] [q="Overlay.Toolbar"] [q="Overlay.ToolbarButton"]:not(:focus-visible) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+}

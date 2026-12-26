@@ -1,0 +1,5 @@
+/* Quartz 0.1.0, built for Steam changelist 11362878. Do not edit, built from src/. */
+:root:root {
+--q-play-face: var(--q-accent-fill);
+--q-on-play: var(--q-on-accent);
+}

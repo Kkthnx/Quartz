@@ -1,1328 +1,1247 @@
 /* Quartz 0.1.0, built for Steam changelist 11362878. Do not edit, built from src/. */
-
 :root {
-  --q-bg-sunken: #1C1C1C;
-  --q-bg-base: #202020;
-  --q-bg-layer: #282828;
-  --q-surface-card: #323232;
-  --q-surface-raised: #2C2C2C;
-  --q-surface-hover: #383838;
-  --q-surface-pressed: #2D2D2D;
-  --q-stroke-subtle: #393939;
-  --q-stroke-control: #454545;
-  --q-stroke-strong: #9A9A9A;
-  --q-text-primary: #FFFFFF;
-  --q-text-secondary: #CFCFCF;
-  --q-text-tertiary: #A3A3A3;
-  --q-text-disabled: #6E6E6E;
+--q-bg-sunken: #1C1C1C;
+--q-bg-base: #202020;
+--q-bg-layer: #282828;
+--q-surface-card: #323232;
+--q-surface-raised: #2C2C2C;
+--q-surface-hover: #383838;
+--q-surface-pressed: #2D2D2D;
+--q-stroke-subtle: #393939;
+--q-stroke-control: #454545;
+--q-stroke-strong: #9A9A9A;
+--q-text-primary: #FFFFFF;
+--q-text-secondary: #CFCFCF;
+--q-text-tertiary: #A3A3A3;
+--q-text-disabled: #6E6E6E;
 }
-
 :where(:root) {
-  --q-play-fill: #6CCB5F;
-  --q-status-online: #5DB9F5;
-  --q-status-ingame: #9BD45A;
-  --q-status-away: #7E9BB0;
-  --q-status-offline: #9C9C9C;
+--q-play-fill: #6CCB5F;
+--q-status-online: #5DB9F5;
+--q-status-ingame: #9BD45A;
+--q-status-away: #7E9BB0;
+--q-status-offline: #9C9C9C;
 }
-
 :root {
-
-  --q-accent-fill: oklch(from var(--SystemAccentColorLight2, #4CC2FF) max(l, 0.75) c h);
-  --q-accent-fill-hover: color-mix(in srgb, var(--q-accent-fill) 90%, var(--q-bg-base));
-  --q-accent-fill-pressed: color-mix(in srgb, var(--q-accent-fill) 80%, var(--q-bg-base));
-  --q-accent-text: oklch(from var(--SystemAccentColorLight3, #99EBFF) max(l, 0.82) c h);
-  --q-on-accent: #000000;
-
-  --q-focus-outer: #FFFFFF;
-  --q-focus-inner: #000000;
-
-  --q-play-face: oklch(from var(--q-play-fill) max(l, 0.7) c h);
-  --q-play-face-hover: color-mix(in srgb, var(--q-play-face) 90%, var(--q-bg-base));
-  --q-play-face-pressed: color-mix(in srgb, var(--q-play-face) 88%, var(--q-bg-base));
-  --q-on-play: #0B1F08;
-
-  --q-success: #6CCB5F;
-  --q-caution: #FCE100;
-  --q-critical: #FF99A4;
-
-  --q-download: #4CC2FF;
-  --q-download-paused: #9E9E9E;
-
-  --q-close-hover: #C42B1C;
-  --q-on-close: #FFFFFF;
-
-  --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
-
-  --q-motion-fade: 83ms linear;
-  --q-motion-move: 167ms cubic-bezier(0, 0, 0, 1);
-
-  --q-radius-control: 4px;
-  --q-radius-overlay: 8px;
-
-  --q-fill-subtle-hover: rgba(255, 255, 255, 0.0605);
-  --q-fill-subtle-pressed: rgba(255, 255, 255, 0.0419);
-
-  --q-fill-control: rgba(255, 255, 255, 0.061);
-  --q-fill-control-hover: rgba(255, 255, 255, 0.0837);
-  --q-fill-control-pressed: rgba(255, 255, 255, 0.0326);
-
-  --q-nav-pane-expanded: 220px;
-  --q-nav-pane-compact: 48px;
-  --q-nav-pane: var(--q-nav-pane-compact);
+--q-accent-fill: oklch(from var(--SystemAccentColorLight2, #4CC2FF) max(l, 0.75) c h);
+--q-accent-fill-hover: color-mix(in srgb, var(--q-accent-fill) 90%, var(--q-bg-base));
+--q-accent-fill-pressed: color-mix(in srgb, var(--q-accent-fill) 80%, var(--q-bg-base));
+--q-accent-text: oklch(from var(--SystemAccentColorLight3, #99EBFF) max(l, 0.82) c h);
+--q-on-accent: #000000;
+--q-focus-outer: #FFFFFF;
+--q-focus-inner: #000000;
+--q-play-face: oklch(from var(--q-play-fill) max(l, 0.7) c h);
+--q-play-face-hover: color-mix(in srgb, var(--q-play-face) 90%, var(--q-bg-base));
+--q-play-face-pressed: color-mix(in srgb, var(--q-play-face) 88%, var(--q-bg-base));
+--q-on-play: #0B1F08;
+--q-success: #6CCB5F;
+--q-caution: #FCE100;
+--q-critical: #FF99A4;
+--q-download: #4CC2FF;
+--q-download-paused: #9E9E9E;
+--q-close-hover: #C42B1C;
+--q-on-close: #FFFFFF;
+--q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
+--q-motion-fade: 83ms linear;
+--q-motion-move: 167ms cubic-bezier(0, 0, 0, 1);
+--q-radius-control: 4px;
+--q-radius-overlay: 8px;
+--q-fill-subtle-hover: rgba(255, 255, 255, 0.0605);
+--q-fill-subtle-pressed: rgba(255, 255, 255, 0.0419);
+--q-fill-control: rgba(255, 255, 255, 0.061);
+--q-fill-control-hover: rgba(255, 255, 255, 0.0837);
+--q-fill-control-pressed: rgba(255, 255, 255, 0.0326);
+--q-nav-pane-expanded: 220px;
+--q-nav-pane-compact: 48px;
+--q-nav-pane: var(--q-nav-pane-compact);
+--q-nav-label: 0px;
+--q-nav-end: 0px;
 }
-
 @media (min-width: 1400px) {
-  :root {
-    --q-nav-pane: var(--q-nav-pane-expanded);
-  }
-}
-
 :root {
-  --q-font-text: "Segoe UI Variable Text", "Segoe UI", "Motiva Sans", sans-serif;
-  --q-font-display: "Segoe UI Variable Display", "Segoe UI", "Motiva Sans", sans-serif;
-
-  --q-density: 1;
-  font-size: 14px;
+--q-nav-pane: var(--q-nav-pane-expanded);
+--q-nav-label: 14px;
+--q-nav-end: 12px;
 }
-
+}
+:root[data-quartz-pane="open"] {
+--q-nav-pane: var(--q-nav-pane-expanded);
+--q-nav-label: 14px;
+--q-nav-end: 12px;
+}
+:root[data-quartz-pane="closed"] {
+--q-nav-pane: var(--q-nav-pane-compact);
+--q-nav-label: 0px;
+--q-nav-end: 0px;
+}
+:root {
+--q-font-text: "Segoe UI Variable Text", "Segoe UI", "Motiva Sans", sans-serif;
+--q-font-display: "Segoe UI Variable Display", "Segoe UI", "Motiva Sans", sans-serif;
+--q-density: 1;
+font-size: 14px;
+}
 html,
 body {
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  color: var(--q-text-primary);
-  background-color: var(--q-bg-base);
+font-family: var(--q-font-text);
+font-size: 14px;
+color: var(--q-text-primary);
+background-color: var(--q-bg-base);
 }
-
 :is(h1, h2):not([class]),
 ._1zgdCPTGowHjI64yMQ0SIX {
-  font-family: var(--q-font-display);
+font-family: var(--q-font-display);
 }
-
 ::selection {
-  background-color: var(--q-accent-fill);
-  color: var(--q-on-accent);
+background-color: var(--q-accent-fill);
+color: var(--q-on-accent);
 }
-
 :root:root {
-  --color-greyneutral-1: var(--q-bg-sunken);
-  --color-greyneutral-2: var(--q-bg-base);
-  --color-greyneutral-3: var(--q-surface-card);
-  --color-greyneutral-4: var(--q-bg-layer);
-  --color-greyneutral-5: var(--q-surface-card);
-  --color-greyneutral-6: var(--q-surface-raised);
-  --color-greyneutral-7: var(--q-surface-hover);
-  --color-greyneutral-8: var(--q-stroke-control);
-  --color-greyneutral-9: color-mix(in srgb, var(--q-stroke-control) 85%, var(--q-text-primary));
-  --color-greyneutral-10: var(--q-text-disabled);
-  --color-greyneutral-11: var(--q-text-tertiary);
-  --color-greyneutral-12: var(--q-text-secondary);
-
-  --color-blue-1: color-mix(in srgb, var(--q-accent-fill) 8%, var(--q-bg-base));
-  --color-blue-2: color-mix(in srgb, var(--q-accent-fill) 12%, var(--q-bg-base));
-  --color-blue-3: color-mix(in srgb, var(--q-accent-fill) 20%, var(--q-bg-base));
-  --color-blue-4: color-mix(in srgb, var(--q-accent-fill) 28%, var(--q-bg-base));
-  --color-blue-5: color-mix(in srgb, var(--q-accent-fill) 36%, var(--q-bg-base));
-  --color-blue-6: color-mix(in srgb, var(--q-accent-fill) 45%, var(--q-bg-base));
-  --color-blue-7: color-mix(in srgb, var(--q-accent-fill) 65%, var(--q-bg-base));
-  --color-blue-8: var(--q-accent-fill);
-  --color-blue-9: var(--q-accent-fill-hover);
-  --color-blue-10: var(--q-accent-fill-hover);
-  --color-blue-11: var(--q-accent-text);
-  --color-blue-12: var(--q-accent-text);
-
-  --color-text-light-title: var(--q-text-primary);
-  --color-text-light-subtitle: var(--q-text-secondary);
-  --color-text-light-body: var(--q-text-secondary);
-  --color-text-light-description: var(--q-text-tertiary);
-  --color-text-light-note: var(--q-text-tertiary);
-  --color-placeholder-text: var(--q-text-tertiary);
-  --color-progress-bar-foreground: var(--q-accent-fill);
-  --color-progress-bar-background: var(--q-stroke-control);
-
-  --font-family: var(--q-font-text);
-  --font-weight-light: 400;
-  --font-weight-medium: 400;
-  --font-weight-heavy: 600;
-  --text-size-1: 12px;
-  --text-size-3: 14px;
-  --text-size-4: 14px;
-  --text-size-6: 20px;
-  --text-size-7: 20px;
-  --text-size-9: 40px;
-  --line-height-1: 16px;
-  --line-height-3: 20px;
-  --line-height-5: 24px;
-  --line-height-6: 28px;
-  --line-height-7: 28px;
-  --line-height-9: 52px;
+--color-greyneutral-1: var(--q-bg-sunken);
+--color-greyneutral-2: var(--q-bg-base);
+--color-greyneutral-3: var(--q-surface-card);
+--color-greyneutral-4: var(--q-bg-layer);
+--color-greyneutral-5: var(--q-surface-card);
+--color-greyneutral-6: var(--q-surface-raised);
+--color-greyneutral-7: var(--q-surface-hover);
+--color-greyneutral-8: var(--q-stroke-control);
+--color-greyneutral-9: color-mix(in srgb, var(--q-stroke-control) 85%, var(--q-text-primary));
+--color-greyneutral-10: var(--q-text-disabled);
+--color-greyneutral-11: var(--q-text-tertiary);
+--color-greyneutral-12: var(--q-text-secondary);
+--color-blue-1: color-mix(in srgb, var(--q-accent-fill) 8%, var(--q-bg-base));
+--color-blue-2: color-mix(in srgb, var(--q-accent-fill) 12%, var(--q-bg-base));
+--color-blue-3: color-mix(in srgb, var(--q-accent-fill) 20%, var(--q-bg-base));
+--color-blue-4: color-mix(in srgb, var(--q-accent-fill) 28%, var(--q-bg-base));
+--color-blue-5: color-mix(in srgb, var(--q-accent-fill) 36%, var(--q-bg-base));
+--color-blue-6: color-mix(in srgb, var(--q-accent-fill) 45%, var(--q-bg-base));
+--color-blue-7: color-mix(in srgb, var(--q-accent-fill) 65%, var(--q-bg-base));
+--color-blue-8: var(--q-accent-fill);
+--color-blue-9: var(--q-accent-fill-hover);
+--color-blue-10: var(--q-accent-fill-hover);
+--color-blue-11: var(--q-accent-text);
+--color-blue-12: var(--q-accent-text);
+--color-text-light-title: var(--q-text-primary);
+--color-text-light-subtitle: var(--q-text-secondary);
+--color-text-light-body: var(--q-text-secondary);
+--color-text-light-description: var(--q-text-tertiary);
+--color-text-light-note: var(--q-text-tertiary);
+--color-placeholder-text: var(--q-text-tertiary);
+--color-progress-bar-foreground: var(--q-accent-fill);
+--color-progress-bar-background: var(--q-stroke-control);
+--font-family: var(--q-font-text);
+--font-weight-light: 400;
+--font-weight-medium: 400;
+--font-weight-heavy: 600;
+--text-size-1: 12px;
+--text-size-3: 14px;
+--text-size-4: 14px;
+--text-size-6: 20px;
+--text-size-7: 20px;
+--text-size-9: 40px;
+--line-height-1: 16px;
+--line-height-3: 20px;
+--line-height-5: 24px;
+--line-height-6: 28px;
+--line-height-7: 28px;
+--line-height-9: 52px;
 }
-
 ._0BH1ydyFmSnUvoVK2hIc:is(.AjHMNGqS56A5oRpfyYhEz, .HpR1uGt2MH6wMkWZz8XTQ):not([data-accent-color]) {
-  color: var(--q-on-accent);
+color: var(--q-on-accent);
 }
-
 .Fur8xECXK4OVuhm8aWu3K.Fur8xECXK4OVuhm8aWu3K,
 ._3Q-2vGhBjiRG6f3OJ1ZBuB._3Q-2vGhBjiRG6f3OJ1ZBuB {
-  --achievement-progress-bar-background: var(--q-stroke-control);
-  --progress-bar-size: 3px;
+--achievement-progress-bar-background: var(--q-stroke-control);
+--progress-bar-size: 3px;
 }
-
 ._1SYKvWwSL8VCFp-KXZyjXf._1SYKvWwSL8VCFp-KXZyjXf [style*="--background"] {
-  background-color: var(--q-stroke-control);
+background-color: var(--q-stroke-control);
 }
-
 :focus-visible {
-  outline: 2px solid var(--q-focus-outer);
-  outline-offset: 1px;
-  box-shadow: 0 0 0 1px var(--q-focus-inner);
+outline: 2px solid var(--q-focus-outer);
+outline-offset: 1px;
+box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
-
 html :is(div, a, span, button, img):focus:focus-visible {
-  outline: 2px solid var(--q-focus-outer);
-  outline-offset: 1px;
-  box-shadow: 0 0 0 1px var(--q-focus-inner);
+outline: 2px solid var(--q-focus-outer);
+outline-offset: 1px;
+box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
-
 :focus-visible:is(a, button, input, select, textarea, [role="button"], [tabindex]) {
-  box-shadow: 0 0 0 1px var(--q-focus-inner);
+box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
-
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+width: 12px;
+height: 12px;
 }
-
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
-  background: transparent;
+background: transparent;
 }
-
 :root:root :not(.ChatTabs *)::-webkit-scrollbar-thumb {
-  min-height: 30px;
-  background-color: var(--q-text-disabled);
-  background-clip: padding-box;
-  border: 3px solid transparent;
-  border-radius: 6px;
-  box-shadow: none;
+min-height: 30px;
+background-color: var(--q-text-disabled);
+background-clip: padding-box;
+border: 3px solid transparent;
+border-radius: 6px;
+box-shadow: none;
 }
-
 :root:root :not(.ChatTabs *)::-webkit-scrollbar-thumb:hover {
-  background-color: var(--q-stroke-strong);
+background-color: var(--q-stroke-strong);
 }
-
 a,
 button,
 [role="button"],
 input,
 select {
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade), border-color var(--q-motion-fade), opacity var(--q-motion-fade), transform var(--q-motion-move);
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade), border-color var(--q-motion-fade), opacity var(--q-motion-fade), transform var(--q-motion-move);
 }
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-  }
+*,
+*::before,
+*::after {
+transition: none !important;
+animation: none !important;
 }
-
+}
 .ModalDialogPopup .ModalDialogBody {
-  background: var(--q-bg-layer);
+background: var(--q-bg-layer);
 }
-
 .ModalDialogPopup .ModalOverlayContent {
-  background: var(--q-bg-layer);
+background: var(--q-bg-layer);
 }
-
 .ModalDialogPopup .DialogContent,
 .ModalDialogPopup .DialogContentTransition {
-  background: var(--q-bg-layer);
-  font-family: var(--q-font-text);
+background: var(--q-bg-layer);
+font-family: var(--q-font-text);
 }
-
 .ModalDialogPopup .DialogHeader.DialogHeader.DialogHeader {
-  font-family: var(--q-font-display);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 28px;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--q-text-primary);
+font-family: var(--q-font-display);
+font-size: 20px;
+font-weight: 600;
+line-height: 28px;
+letter-spacing: 0;
+text-transform: none;
+color: var(--q-text-primary);
 }
-
 .ModalDialogPopup .DialogBodyText.DialogBodyText {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  color: var(--q-text-secondary);
+font-size: 14px;
+font-weight: 400;
+line-height: 20px;
+color: var(--q-text-secondary);
 }
-
 .ModalDialogPopup .DialogBodyText a,
 .ModalDialogPopup .DialogBodyText p a {
-  color: var(--q-accent-text);
+color: var(--q-accent-text);
 }
-
 .ModalDialogPopup ._30wJO3MC4x-I1OWpy1TAeE._30wJO3MC4x-I1OWpy1TAeE {
-  color: var(--q-text-primary);
-  background: var(--q-surface-raised);
-  border-radius: var(--q-radius-overlay);
-  box-shadow: var(--q-shadow-overlay);
-  outline: 1px solid var(--q-stroke-control);
-  outline-offset: -1px;
-  padding: 4px;
-  font-family: var(--q-font-text);
-  font-size: 14px;
+color: var(--q-text-primary);
+background: var(--q-surface-raised);
+border-radius: var(--q-radius-overlay);
+box-shadow: var(--q-shadow-overlay);
+outline: 1px solid var(--q-stroke-control);
+outline-offset: -1px;
+padding: 4px;
+font-family: var(--q-font-text);
+font-size: 14px;
 }
-
 .ModalDialogPopup ._30wJO3MC4x-I1OWpy1TAeE ._2oAiZidGyUxL-hfupFDQ2m {
-  position: relative;
-  padding: calc(6px * var(--q-density)) 12px;
-  border-radius: var(--q-radius-control);
-  line-height: 20px;
-  color: var(--q-text-primary);
-  transition: background-color var(--q-motion-fade);
+position: relative;
+padding: calc(6px * var(--q-density)) 12px;
+border-radius: var(--q-radius-control);
+line-height: 20px;
+color: var(--q-text-primary);
+transition: background-color var(--q-motion-fade);
 }
-
 .ModalDialogPopup ._30wJO3MC4x-I1OWpy1TAeE ._2oAiZidGyUxL-hfupFDQ2m:is(:hover, :focus) {
-  background: var(--q-surface-hover);
+background: var(--q-surface-hover);
 }
-
 .ModalDialogPopup ._30wJO3MC4x-I1OWpy1TAeE ._2oAiZidGyUxL-hfupFDQ2m:active {
-  background: var(--q-surface-pressed);
+background: var(--q-surface-pressed);
 }
-
 .ModalDialogPopup ._30wJO3MC4x-I1OWpy1TAeE ._2oAiZidGyUxL-hfupFDQ2m[aria-selected="true"]::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 50%;
-  width: 3px;
-  height: 16px;
-  margin-top: -8px;
-  border-radius: 2px;
-  background: var(--q-accent-fill);
+content: "";
+position: absolute;
+inset-inline-start: 0;
+top: 50%;
+width: 3px;
+height: 16px;
+margin-top: -8px;
+border-radius: 2px;
+background: var(--q-accent-fill);
 }
-
 .ModalDialogPopup ._3m0MnUo45wjLOfNLpZ-3KH._3m0MnUo45wjLOfNLpZ-3KH {
-  background: var(--q-surface-card);
-  color: var(--q-text-secondary);
-  letter-spacing: 0;
-  text-transform: none;
+background: var(--q-surface-card);
+color: var(--q-text-secondary);
+letter-spacing: 0;
+text-transform: none;
 }
-
 .ModalDialogPopup ._1e6tjguQEHdYIehM9aRmO5._1e6tjguQEHdYIehM9aRmO5 {
-  background: var(--q-bg-base);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+background: var(--q-bg-base);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
-
 .ModalDialogPopup ._1cXzMrhKqoTeIK_bPpNLIC._1cXzMrhKqoTeIK_bPpNLIC:hover {
-  background: var(--q-surface-hover);
+background: var(--q-surface-hover);
 }
-
 .ModalDialogPopup ._1LM_TWL_05e13S1LS9wHao {
-  color: var(--q-text-tertiary);
+color: var(--q-text-tertiary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogBody.DialogBody {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 .ModalDialogPopup ._3w92Ej5Kq7nbt5WACQ6jwI._3w92Ej5Kq7nbt5WACQ6jwI,
 .ModalDialogPopup :is(._3qIXY674NedSZNa-CXtNlt, ._1PBuyc38k9xkUt4KB_lXh-, .chISoWq9a8Rx4u5cMNMCd, ._2Dfy8vuNMdABIKGO2KHbVF, ._3sCkhDJ57IT9iI8VuF4bSe, ._3FgV6oQH8JCN-J9BPCCs14, .cbinvNOoQE045ZV5gCk_N, .TlSg5YiFT0KKv6hj9YlKm, .t4XYbyKAM5Yz-nmWNHSLB.t4XYbyKAM5Yz-nmWNHSLB, ._3HOm6KmoXLktGGI2qrr6bu._3HOm6KmoXLktGGI2qrr6bu._3HOm6KmoXLktGGI2qrr6bu._3HOm6KmoXLktGGI2qrr6bu) {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 .ModalDialogPopup ._1RCWDLVLFja1TdD1P53BMq._1RCWDLVLFja1TdD1P53BMq,
 .ModalDialogPopup :is(._3H9mJurCFIkAqvWpYfEaDM, ._3g-QHB82IGz91Hsk1Hw4lh, ._181OY9APZJDARykJ_KOFPE) {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 .ModalDialogPopup :is(._33vTXbnDrHUQCTEKwJC3Eh._33vTXbnDrHUQCTEKwJC3Eh._33vTXbnDrHUQCTEKwJC3Eh, ._3lj3-GDYOlcoIFB3fFo1ko ._2H4LypEOvoKY3pHtDIpt5l._2H4LypEOvoKY3pHtDIpt5l._2H4LypEOvoKY3pHtDIpt5l) {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 .ModalDialogPopup ._2n6FNLKyb6al_YPk13xS7S :is(._1G9v2mshuM0YQNG51iX5fH._1G9v2mshuM0YQNG51iX5fH._1G9v2mshuM0YQNG51iX5fH, ._2B8djgiwv5XCyvzl7GxWBA._2B8djgiwv5XCyvzl7GxWBA._2B8djgiwv5XCyvzl7GxWBA),
 .ModalDialogPopup ._2n6FNLKyb6al_YPk13xS7S ._3X3BBs3tVxzpy2wDfRoHwC._3X3BBs3tVxzpy2wDfRoHwC,
 .ModalDialogPopup ._1LvKJs5FKB30xbur_XL2DL ._1rihlgVMF4Q_fFZDnXeVt5._1rihlgVMF4Q_fFZDnXeVt5 {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 .ModalDialogPopup ._2n6FNLKyb6al_YPk13xS7S .d9dlNsZ74TUTz3j0b1Syi ._g4ceYb5tVuSmXg0aNEdR ._3HOm6KmoXLktGGI2qrr6bu:hover {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 .ModalDialogPopup ._2n6FNLKyb6al_YPk13xS7S ._3_uaa39SNrhTAYH7hF9tbE ._2iZ4o1LliFQ93guDcyj81Q._2iZ4o1LliFQ93guDcyj81Q {
-  background-color: var(--q-stroke-subtle);
+background-color: var(--q-stroke-subtle);
 }
-
 .ModalDialogPopup ._1WKUOT3FdB9-48MMP0Tz9l._1WKUOT3FdB9-48MMP0Tz9l {
-  background-color: var(--q-surface-card);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  border-radius: var(--q-radius-control);
-  color: var(--q-text-primary);
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+background-color: var(--q-surface-card);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+color: var(--q-text-primary);
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
 .ModalDialogPopup ._1WKUOT3FdB9-48MMP0Tz9l._1WKUOT3FdB9-48MMP0Tz9l:hover {
-  background-color: var(--q-surface-hover);
+background-color: var(--q-surface-hover);
 }
-
 .ModalDialogPopup button.TEWmsM70ZLEOxLAjDMpcv.TEWmsM70ZLEOxLAjDMpcv:not(._2rd6kyE9QIMeIPPOJ19fOq) ._3Wb9yDmYPUJksCr7HmaT9H._3Wb9yDmYPUJksCr7HmaT9H {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .fy_T9oPtxbR-D7zn8uhXg, ._1ApAAvLebqhw20EWJ8lPQD, ._3yThygN5Ps_AkPwAlNxpvA) {
-  color: var(--q-accent-text);
+color: var(--q-accent-text);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) :is(.DialogBody, .DialogContent) :is(a:not(.DialogButton), .fy_T9oPtxbR-D7zn8uhXg, ._1ApAAvLebqhw20EWJ8lPQD, ._3yThygN5Ps_AkPwAlNxpvA):hover {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 .ModalDialogPopup ._3Vl2zkYPoCpw1q_1n28D3z._3Vl2zkYPoCpw1q_1n28D3z {
-  background-color: var(--q-surface-card);
-  border-radius: var(--q-radius-control);
+background-color: var(--q-surface-card);
+border-radius: var(--q-radius-control);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-nHjRywUoX7Mpyc6JOPaQ._1-nHjRywUoX7Mpyc6JOPaQ {
-  --gpColor-Blue: var(--q-accent-fill);
-  background: var(--q-stroke-control);
-  border-radius: var(--q-radius-control);
+--gpColor-Blue: var(--q-accent-fill);
+background: var(--q-stroke-control);
+border-radius: var(--q-radius-control);
 }
-
 .ModalDialogPopup .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko._3lj3-GDYOlcoIFB3fFo1ko {
-  background-color: var(--q-surface-card);
-  border-radius: var(--q-radius-control);
+background-color: var(--q-surface-card);
+border-radius: var(--q-radius-control);
 }
-
 .ModalDialogPopup ._3lj3-GDYOlcoIFB3fFo1ko ._3QVsc21O3y-P2jJiD5t6-s._3QVsc21O3y-P2jJiD5t6-s._11Gq_4A3cMXdDfUnoeM14v {
-  background-color: var(--q-accent-fill);
-  filter: none;
+background-color: var(--q-accent-fill);
+filter: none;
 }
-
 .ModalDialogPopup .r3hOLjghfVd2FkvKjlsrO.r3hOLjghfVd2FkvKjlsrO.r3hOLjghfVd2FkvKjlsrO {
-  border-top-color: var(--q-stroke-subtle);
+border-top-color: var(--q-stroke-subtle);
 }
-
 .ModalDialogPopup ._2gL71Yq-HzVI9oOGyWu3jH.xqG5GdDEeYauX2ots2DLl.xqG5GdDEeYauX2ots2DLl {
-  --bg-color: var(--q-surface-card);
-  --bg-color-hover: var(--q-surface-hover);
-  --bg-color-focus: var(--q-surface-hover);
-  --bg-color-active: var(--q-surface-pressed);
-  --text-color: var(--q-text-primary);
-  --color-text-body-title: var(--q-text-primary);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  border-radius: var(--q-radius-control);
-  transition: background-color var(--q-motion-fade);
+--bg-color: var(--q-surface-card);
+--bg-color-hover: var(--q-surface-hover);
+--bg-color-focus: var(--q-surface-hover);
+--bg-color-active: var(--q-surface-pressed);
+--text-color: var(--q-text-primary);
+--color-text-body-title: var(--q-text-primary);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+transition: background-color var(--q-motion-fade);
 }
-
 .ModalDialogPopup input[type="radio"] {
-  appearance: none;
-  box-sizing: border-box;
-  width: 20px;
-  height: 20px;
-  border: 1px solid var(--q-stroke-strong);
-  border-radius: 50%;
-  background: transparent;
-  transition: background-color var(--q-motion-fade), border-color var(--q-motion-fade);
+appearance: none;
+box-sizing: border-box;
+width: 20px;
+height: 20px;
+border: 1px solid var(--q-stroke-strong);
+border-radius: 50%;
+background: transparent;
+transition: background-color var(--q-motion-fade), border-color var(--q-motion-fade);
 }
-
 .ModalDialogPopup input[type="radio"]:not(:disabled):hover {
-  background: var(--q-fill-subtle-hover);
+background: var(--q-fill-subtle-hover);
 }
-
 .ModalDialogPopup input[type="radio"]:not(:disabled):active {
-  background: var(--q-fill-subtle-pressed);
-  border-color: var(--q-stroke-control);
+background: var(--q-fill-subtle-pressed);
+border-color: var(--q-stroke-control);
 }
-
 .ModalDialogPopup input[type="radio"]:checked {
-  border: 4px solid var(--q-accent-fill);
-  background: var(--q-on-accent);
+border: 4px solid var(--q-accent-fill);
+background: var(--q-on-accent);
 }
-
 .ModalDialogPopup input[type="radio"]:checked:not(:disabled):hover {
-  border-width: 3px;
-  border-color: var(--q-accent-fill-hover);
-  background: var(--q-on-accent);
+border-width: 3px;
+border-color: var(--q-accent-fill-hover);
+background: var(--q-on-accent);
 }
-
 .ModalDialogPopup input[type="radio"]:checked:not(:disabled):active {
-  border-width: 5px;
-  border-color: var(--q-accent-fill-pressed);
-  background: var(--q-on-accent);
+border-width: 5px;
+border-color: var(--q-accent-fill-pressed);
+background: var(--q-on-accent);
 }
-
 .ModalDialogPopup input[type="radio"]:disabled {
-  border-color: var(--q-stroke-control);
+border-color: var(--q-stroke-control);
 }
-
 .ModalDialogPopup input[type="radio"]:checked:disabled {
-  border-color: var(--q-stroke-control);
-  background: var(--q-on-accent);
+border-color: var(--q-stroke-control);
+background: var(--q-on-accent);
 }
-
 .MillenniumWindow_Settings .online .nOdcT-MoOaXGePXLyPe0H,
 .MillenniumWindow_Settings .online ._1cB0qtF0paHWWyj1XNcnbG._1cB0qtF0paHWWyj1XNcnbG {
-  color: var(--q-status-online);
+color: var(--q-status-online);
 }
-
 .MillenniumWindow_Settings .online.awayOrSnooze .nOdcT-MoOaXGePXLyPe0H,
 .MillenniumWindow_Settings .online.awayOrSnooze ._1cB0qtF0paHWWyj1XNcnbG._1cB0qtF0paHWWyj1XNcnbG {
-  color: var(--q-status-away);
+color: var(--q-status-away);
 }
-
 .MillenniumWindow_Settings .offline .nOdcT-MoOaXGePXLyPe0H,
 .MillenniumWindow_Settings .offline ._1cB0qtF0paHWWyj1XNcnbG._1cB0qtF0paHWWyj1XNcnbG {
-  color: var(--q-status-offline);
+color: var(--q-status-offline);
 }
-
 .MillenniumWindow_Settings .ingame .nOdcT-MoOaXGePXLyPe0H,
 .MillenniumWindow_Settings .ingame ._1cB0qtF0paHWWyj1XNcnbG._1cB0qtF0paHWWyj1XNcnbG {
-  color: var(--q-status-ingame);
+color: var(--q-status-ingame);
 }
-
 .MillenniumWindow_Settings ._2saJTAocZ9TnYXTGvnqUMC._2saJTAocZ9TnYXTGvnqUMC {
-  color: var(--q-text-tertiary);
+color: var(--q-text-tertiary);
 }
-
 .ModalDialogPopup .ModalPosition:focus-visible {
-  outline: none;
-  box-shadow: none;
+outline: none;
+box-shadow: none;
 }
-
 .ModalDialogPopup .ModalPosition:focus-visible::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  outline: 2px solid var(--q-focus-outer);
-  outline-offset: -2px;
-  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
+content: "";
+position: fixed;
+inset: 0;
+z-index: 1;
+pointer-events: none;
+outline: 2px solid var(--q-focus-outer);
+outline-offset: -2px;
+box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
-
 .MillenniumWindow_GameProperties .X3pN_ESh0aoxmm2nK65Hu.X3pN_ESh0aoxmm2nK65Hu.X3pN_ESh0aoxmm2nK65Hu {
-  background: var(--q-surface-card);
-  color: var(--q-text-secondary);
-  text-transform: none;
-  letter-spacing: 0;
+background: var(--q-surface-card);
+color: var(--q-text-secondary);
+text-transform: none;
+letter-spacing: 0;
 }
-
 .MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG._2fy9Xqi70es7wkqy4iOvBE._2fy9Xqi70es7wkqy4iOvBE._2fy9Xqi70es7wkqy4iOvBE {
-  background: var(--q-bg-base);
+background: var(--q-bg-base);
 }
-
 .MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG._231y-BrqpRH85PNLgfseSR._231y-BrqpRH85PNLgfseSR._231y-BrqpRH85PNLgfseSR {
-  background: var(--q-surface-card);
+background: var(--q-surface-card);
 }
-
 .MillenniumWindow_GameProperties ._3jWpi0kJp_piNEvdMufMmy._3jWpi0kJp_piNEvdMufMmy._3jWpi0kJp_piNEvdMufMmy {
-  border-color: var(--q-stroke-control);
-  box-shadow: none;
+border-color: var(--q-stroke-control);
+box-shadow: none;
 }
-
 .MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG._1LCoWsUrJmZHr7SVX0luaG._1LCoWsUrJmZHr7SVX0luaG:hover {
-  background: var(--q-surface-hover);
+background: var(--q-surface-hover);
 }
-
 .MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG.dB7T-kfL2b2b0jd9Zg9fa ._2d_FE9TOpHt1FsYhLEpjCp._2d_FE9TOpHt1FsYhLEpjCp._2d_FE9TOpHt1FsYhLEpjCp {
-  border-inline-start-color: var(--q-accent-fill);
+border-inline-start-color: var(--q-accent-fill);
 }
-
 @media (forced-colors: active) {
-  .ModalDialogPopup input[type="radio"] {
-    border-color: ButtonText;
-  }
-
-  .ModalDialogPopup input[type="radio"]:checked,
-  .ModalDialogPopup input[type="radio"]:checked:not(:disabled):is(:hover, :active) {
-    border-color: Highlight;
-    background: HighlightText;
-  }
-
-  .ModalDialogPopup input[type="radio"]:disabled,
-  .ModalDialogPopup input[type="radio"]:checked:disabled {
-    border-color: GrayText;
-  }
-
-  .ModalDialogPopup :is(._2gL71Yq-HzVI9oOGyWu3jH.xqG5GdDEeYauX2ots2DLl.xqG5GdDEeYauX2ots2DLl, ._1WKUOT3FdB9-48MMP0Tz9l._1WKUOT3FdB9-48MMP0Tz9l):not(:focus-visible) {
-    outline: 1px solid ButtonText;
-    outline-offset: -1px;
-  }
-
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-nHjRywUoX7Mpyc6JOPaQ._1-nHjRywUoX7Mpyc6JOPaQ {
-    --gpColor-Blue: Highlight;
-    outline: 1px solid ButtonText;
-    outline-offset: -1px;
-  }
+.ModalDialogPopup input[type="radio"] {
+border-color: ButtonText;
 }
-
+.ModalDialogPopup input[type="radio"]:checked,
+.ModalDialogPopup input[type="radio"]:checked:not(:disabled):is(:hover, :active) {
+border-color: Highlight;
+background: HighlightText;
+}
+.ModalDialogPopup input[type="radio"]:disabled,
+.ModalDialogPopup input[type="radio"]:checked:disabled {
+border-color: GrayText;
+}
+.ModalDialogPopup :is(._2gL71Yq-HzVI9oOGyWu3jH.xqG5GdDEeYauX2ots2DLl.xqG5GdDEeYauX2ots2DLl, ._1WKUOT3FdB9-48MMP0Tz9l._1WKUOT3FdB9-48MMP0Tz9l):not(:focus-visible) {
+outline: 1px solid ButtonText;
+outline-offset: -1px;
+}
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) ._1-nHjRywUoX7Mpyc6JOPaQ._1-nHjRywUoX7Mpyc6JOPaQ {
+--gpColor-Blue: Highlight;
+outline: 1px solid ButtonText;
+outline-offset: -1px;
+}
+}
 .ModalDialogPopup :is(.ModalPosition_TopBar, .title-area-highlight) {
-  display: none;
+display: none;
 }
-
 .MillenniumWindow_Settings :is(._1rihlgVMF4Q_fFZDnXeVt5, ._5bG9Iwr014pu3H1SPRwYh, ._1DFCGL1HyqZkIjEaoNLdjf, ._181OY9APZJDARykJ_KOFPE, ._3_uaa39SNrhTAYH7hF9tbE, ._3X3BBs3tVxzpy2wDfRoHwC, ._17SQWViInfB-hmYYLoK4Yw, .YxhO6W2VNKG69k4WqIrip, ._1G9v2mshuM0YQNG51iX5fH, ._2B8djgiwv5XCyvzl7GxWBA, .mohK9opGjpCsWNdUuJuFE)[class] {
-  font-family: var(--q-font-text);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
+font-family: var(--q-font-text);
+font-size: 12px;
+font-weight: 400;
+letter-spacing: normal;
+text-transform: none;
 }
-
 .MillenniumWindow_Settings :is(._1rihlgVMF4Q_fFZDnXeVt5, ._3_uaa39SNrhTAYH7hF9tbE, .YxhO6W2VNKG69k4WqIrip)[class] {
-  font-size: 14px;
-  font-weight: 600;
+font-size: 14px;
+font-weight: 600;
 }
-
 .ModalDialogPopup .LYPXtQ-MbXCeitc8-tCDO.LYPXtQ-MbXCeitc8-tCDO * {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
+font-size: 12px;
+font-weight: 400;
+letter-spacing: normal;
+text-transform: none;
 }
-
 .ModalDialogPopup .Shared_Radio_Group .RadioButton.RadioButton {
-  font-weight: 400;
-  text-shadow: none;
+font-weight: 400;
+text-shadow: none;
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton {
-  --q-btn-fg: var(--q-text-primary);
-  --q-btn-bg: var(--q-fill-control);
-  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
+--q-btn-fg: var(--q-text-primary);
+--q-btn-bg: var(--q-fill-control);
+--q-btn-edge: inset 0 0 0 1px var(--q-stroke-control);
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
-  color: var(--q-btn-fg);
-  background: var(--q-btn-bg);
-  box-shadow: var(--q-btn-edge);
-  border-radius: var(--q-radius-control);
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  text-shadow: none;
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+color: var(--q-btn-fg);
+background: var(--q-btn-bg);
+box-shadow: var(--q-btn-edge);
+border-radius: var(--q-radius-control);
+font-family: var(--q-font-text);
+font-size: 14px;
+font-weight: 400;
+line-height: 20px;
+text-shadow: none;
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton:not(.TEWmsM70ZLEOxLAjDMpcv, .lzk4zNVWG2zPV5Mk_o5GL *) {
-  box-sizing: border-box;
-  min-height: 32px;
-  height: auto;
-  padding: 5px 11px 6px;
+box-sizing: border-box;
+min-height: 32px;
+height: auto;
+padding: 5px 11px 6px;
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.DialogButton::before {
-  box-shadow: none;
+box-shadow: none;
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton:hover {
-  --q-btn-bg: var(--q-fill-control-hover);
+--q-btn-bg: var(--q-fill-control-hover);
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton:active {
-  --q-btn-bg: var(--q-fill-control-pressed);
+--q-btn-bg: var(--q-fill-control-pressed);
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.Primary {
-  --q-btn-fg: var(--q-on-accent);
-  --q-btn-bg: var(--q-accent-fill);
-  --q-btn-edge: none;
+--q-btn-fg: var(--q-on-accent);
+--q-btn-bg: var(--q-accent-fill);
+--q-btn-edge: none;
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.Primary:not(:disabled, .Disabled):hover {
-  --q-btn-bg: var(--q-accent-fill-hover);
+--q-btn-bg: var(--q-accent-fill-hover);
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton.Primary:not(:disabled, .Disabled):active {
-  --q-btn-bg: var(--q-accent-fill-pressed);
+--q-btn-bg: var(--q-accent-fill-pressed);
 }
-
 :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton:is(:disabled, .Disabled) {
-  --q-btn-fg: var(--q-text-disabled);
-  --q-btn-bg: var(--q-fill-control);
-  --q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
+--q-btn-fg: var(--q-text-disabled);
+--q-btn-bg: var(--q-fill-control);
+--q-btn-edge: inset 0 0 0 1px var(--q-stroke-subtle);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
-  box-sizing: border-box;
-  min-height: 32px;
-  padding-block: 0 1px;
-  padding-inline: 10px 6px;
-  color: var(--q-text-primary);
-  background: var(--q-fill-control);
-  border: 1px solid var(--q-stroke-control);
-  box-shadow: none;
-  border-radius: var(--q-radius-control);
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  transition: background-color var(--q-motion-fade), border-color var(--q-motion-fade);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
+box-sizing: border-box;
+min-height: 32px;
+padding-block: 0 1px;
+padding-inline: 10px 6px;
+color: var(--q-text-primary);
+background: var(--q-fill-control);
+border: 1px solid var(--q-stroke-control);
+box-shadow: none;
+border-radius: var(--q-radius-control);
+font-family: var(--q-font-text);
+font-size: 14px;
+font-weight: 400;
+line-height: 20px;
+transition: background-color var(--q-motion-fade), border-color var(--q-motion-fade);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:not(:disabled):hover {
-  background: var(--q-fill-control-hover);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:not(:disabled):hover {
+background: var(--q-fill-control-hover);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
-  background: var(--q-bg-layer);
-  border-bottom: 2px solid var(--q-accent-fill);
-  padding-block-end: 0;
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
+background: var(--q-bg-layer);
+border-bottom: 2px solid var(--q-accent-fill);
+padding-block-end: 0;
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
-  color: var(--q-text-disabled);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
+color: var(--q-text-disabled);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled {
-  border-color: var(--q-stroke-subtle);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled {
+border-color: var(--q-stroke-subtle);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, ._12vo5L1hsNGdao6_ssuirS) .DialogInputPlaceholder::placeholder {
-  color: var(--q-text-tertiary);
-  font-style: normal;
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, ._12vo5L1hsNGdao6_ssuirS) .DialogInputPlaceholder::placeholder {
+color: var(--q-text-tertiary);
+font-style: normal;
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown {
-  min-height: 32px;
-  padding: 5px 11px 7px 12px;
-  color: var(--q-text-primary);
-  background: var(--q-fill-control);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  border-radius: var(--q-radius-control);
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown {
+min-height: 32px;
+padding: 5px 11px 7px 12px;
+color: var(--q-text-primary);
+background: var(--q-fill-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+font-family: var(--q-font-text);
+font-size: 14px;
+font-weight: 400;
+line-height: 20px;
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):hover {
-  background: var(--q-fill-control-hover);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):hover {
+background: var(--q-fill-control-hover);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):active {
-  background: var(--q-fill-control-pressed);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):active {
+background: var(--q-fill-control-pressed);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:is(:disabled, .Disabled) {
-  opacity: 1;
-  color: var(--q-text-disabled);
-  background: var(--q-fill-control);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:is(:disabled, .Disabled) {
+opacity: 1;
+color: var(--q-text-disabled);
+background: var(--q-fill-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
-  fill: var(--q-text-secondary);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+fill: var(--q-text-secondary);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
-  border-radius: var(--q-radius-control);
-  transition: background-color var(--q-motion-fade);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
+box-sizing: border-box;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 20px;
+height: 20px;
+background: transparent;
+box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+border-radius: var(--q-radius-control);
+transition: background-color var(--q-motion-fade);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck {
-  width: 12px;
-  height: 12px;
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck {
+width: 12px;
+height: 12px;
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover):not(.Disabled) {
-  background: var(--q-fill-subtle-hover);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover):not(.Disabled) {
+background: var(--q-fill-subtle-hover);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active):not(.Disabled) {
-  background: var(--q-fill-subtle-pressed);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active):not(.Disabled) {
+background: var(--q-fill-subtle-pressed);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
-  background: var(--q-accent-fill);
-  box-shadow: none;
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+background: var(--q-accent-fill);
+box-shadow: none;
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover).Active:not(.Disabled) {
-  background: var(--q-accent-fill-hover);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover).Active:not(.Disabled) {
+background: var(--q-accent-fill-hover);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active).Active:not(.Disabled) {
-  background: var(--q-accent-fill-pressed);
-  box-shadow: none;
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active).Active:not(.Disabled) {
+background: var(--q-accent-fill-pressed);
+box-shadow: none;
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled {
-  opacity: 1;
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled {
+opacity: 1;
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
-  background: var(--q-stroke-control);
-  box-shadow: none;
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+background: var(--q-stroke-control);
+box-shadow: none;
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
-  stroke: var(--q-on-accent);
-  transition: none;
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
+stroke: var(--q-on-accent);
+transition: none;
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
-  stroke: var(--q-text-tertiary);
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
+stroke: var(--q-text-tertiary);
 }
-
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
-  display: none;
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
+display: none;
 }
-
 ._2FxbHJzYoH024ko7zqcJOf._2FxbHJzYoH024ko7zqcJOf,
 ._1JVxK7k1dVGT-XnDTUFrIC._1JVxK7k1dVGT-XnDTUFrIC {
-  color: var(--q-text-primary);
-  background: var(--q-surface-raised);
-  border: 0;
-  border-radius: var(--q-radius-overlay);
-  outline: 1px solid var(--q-stroke-control);
-  outline-offset: -1px;
-  box-shadow: none;
-  font-family: var(--q-font-text);
-  text-shadow: none;
+color: var(--q-text-primary);
+background: var(--q-surface-raised);
+border: 0;
+border-radius: var(--q-radius-overlay);
+outline: 1px solid var(--q-stroke-control);
+outline-offset: -1px;
+box-shadow: none;
+font-family: var(--q-font-text);
+text-shadow: none;
 }
-
 ._2FxbHJzYoH024ko7zqcJOf._2FxbHJzYoH024ko7zqcJOf {
-  font-size: 12px;
-  padding: 6px 9px 8px;
-  border-radius: var(--q-radius-control);
+font-size: 12px;
+padding: 6px 9px 8px;
+border-radius: var(--q-radius-control);
 }
-
 ._1JVxK7k1dVGT-XnDTUFrIC ._14c4QmmVX6DYQDGfJNWRpp ._3gofIRJCg1EDHUFbiOdy9X._3gofIRJCg1EDHUFbiOdy9X {
-  font-weight: 600;
-  color: var(--q-text-primary);
+font-weight: 600;
+color: var(--q-text-primary);
 }
-
 ._1JVxK7k1dVGT-XnDTUFrIC ._2zd6wk4PWP9jThpnLBZS95 {
-  font-size: 12px;
-  color: var(--q-text-primary);
+font-size: 12px;
+color: var(--q-text-primary);
 }
-
 ._1JVxK7k1dVGT-XnDTUFrIC ._2zd6wk4PWP9jThpnLBZS95._1qlDylpYiPJqoFca2QMEld {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 @media (forced-colors: active) {
-  :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
-    outline: 1px solid ButtonText;
-    outline-offset: -1px;
-  }
-
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active,
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:is(:hover, :active) .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:is(:hover, :active)).Active:not(.Disabled) {
-    background: Highlight;
-  }
-
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
-    stroke: HighlightText;
-  }
-
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
-    background: GrayText;
-  }
-
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled:not(:focus-visible) {
-    outline-color: GrayText;
-  }
-
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
-    stroke: Canvas;
-  }
-
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
-    border-bottom-color: Highlight;
-  }
-
-  :is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton:is(:disabled, .Disabled) {
-    color: GrayText;
-  }
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) :is(.DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogDropDown.DialogDropDown.DialogDropDown, .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton):not(:focus-visible) {
+outline: 1px solid ButtonText;
+outline-offset: -1px;
 }
-
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active,
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) :is(.DialogCheckbox_Container:is(:hover, :active) .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:is(:hover, :active)).Active:not(.Disabled) {
+background: Highlight;
+}
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck path {
+stroke: HighlightText;
+}
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+background: GrayText;
+}
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled:not(:focus-visible) {
+outline-color: GrayText;
+}
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
+stroke: Canvas;
+}
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
+border-bottom-color: Highlight;
+}
+:is(.ModalDialogPopup, .MillenniumWindow_MainSteamWindow) .DialogButton:is(:disabled, .Disabled) {
+color: GrayText;
+}
+}
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._2kwFFHckg8jvnwJfg9-la8 {
-  background: var(--q-bg-base);
-  box-shadow: inset -1px 0 0 var(--q-stroke-subtle);
+background: var(--q-bg-base);
+box-shadow: inset -1px 0 0 var(--q-stroke-subtle);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._2rjVTGz8aLvqOdz5v2gq5C {
-  font-family: var(--q-font-display);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 24px;
-  text-transform: none;
-  color: var(--q-text-primary);
-  overflow-wrap: anywhere;
+font-family: var(--q-font-display);
+font-size: 18px;
+font-weight: 600;
+line-height: 24px;
+text-transform: none;
+color: var(--q-text-primary);
+overflow-wrap: anywhere;
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO {
-  position: relative;
-  margin-inline: 4px;
-  padding-block: calc(8px * var(--q-density));
-  padding-inline: 12px 8px;
-  border-radius: var(--q-radius-control);
-  background: none;
-  color: var(--q-text-secondary);
-  font-family: var(--q-font-text);
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+position: relative;
+margin-inline: 4px;
+padding-block: calc(8px * var(--q-density));
+padding-inline: 12px 8px;
+border-radius: var(--q-radius-control);
+background: none;
+color: var(--q-text-secondary);
+font-family: var(--q-font-text);
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO:hover,
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7._2DpXjzK3WWsOtUWUrcuOG7 {
-  background: var(--q-fill-subtle-hover);
-  color: var(--q-text-primary);
+background: var(--q-fill-subtle-hover);
+color: var(--q-text-primary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO:hover ._1rD8X96FdnksZLvRRlEiCR,
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 ._1rD8X96FdnksZLvRRlEiCR {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 50%;
-  width: 3px;
-  height: 16px;
-  margin-top: -8px;
-  border-radius: 2px;
-  background: var(--q-accent-fill);
+content: "";
+position: absolute;
+inset-inline-start: 0;
+top: 50%;
+width: 3px;
+height: 16px;
+margin-top: -8px;
+border-radius: 2px;
+background: var(--q-accent-fill);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1Hye7o1wYIfc9TE9QKRW4T {
-  background: var(--q-stroke-control);
+background: var(--q-stroke-control);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .OX7USkJ5dDP_icD00Gal6 {
-  background: var(--q-bg-layer);
+background: var(--q-bg-layer);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .CFTLX2wIKOK3hNV-fS7_V {
-  background: none;
+background: none;
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .DialogHeader.DialogHeader.DialogHeader.DialogHeader {
-  margin-block: 8px 16px;
-  font-family: var(--q-font-display);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 28px;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--q-text-primary);
+margin-block: 8px 16px;
+font-family: var(--q-font-display);
+font-size: 20px;
+font-weight: 600;
+line-height: 28px;
+letter-spacing: 0;
+text-transform: none;
+color: var(--q-text-primary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SettingsDialogSubHeader {
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  color: var(--q-text-primary);
+font-family: var(--q-font-text);
+font-size: 14px;
+font-weight: 600;
+line-height: 20px;
+color: var(--q-text-primary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .eKmEXJCm_lgme24Fp_HWt._2CCdODv0vfzOMrEBUzZwfI {
-  background: var(--q-surface-card);
-  border-radius: var(--q-radius-control);
-  padding-block: calc(12px * var(--q-density));
+background: var(--q-surface-card);
+border-radius: var(--q-radius-control);
+padding-block: calc(12px * var(--q-density));
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._3jMlJm4PQCA8SfNlUR99Fo {
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--q-text-primary);
+font-family: var(--q-font-text);
+font-size: 14px;
+line-height: 20px;
+color: var(--q-text-primary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1W1to_azoBRG95oNAFpf9Q {
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--q-text-secondary);
+font-size: 12px;
+line-height: 16px;
+color: var(--q-text-secondary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .eKmEXJCm_lgme24Fp_HWt.aIeh3X5T2M074RLW1qn6_ :is(._3jMlJm4PQCA8SfNlUR99Fo, ._1W1to_azoBRG95oNAFpf9Q) {
-  color: var(--q-text-disabled);
+color: var(--q-text-disabled);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .Detail {
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--q-text-secondary);
+font-size: 12px;
+line-height: 16px;
+color: var(--q-text-secondary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .RmxP90Yut4EIwychIEg51,
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1KmR8MOpvgQ9OO2AmwOCca._1KmR8MOpvgQ9OO2AmwOCca._1KmR8MOpvgQ9OO2AmwOCca {
-  color: var(--q-accent-text);
+color: var(--q-accent-text);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo._9Ql-oVe_j8E-vsDdyVdWo {
-  width: 40px;
-  height: 20px;
-  border-radius: 10px;
-  box-shadow: none;
+width: 40px;
+height: 20px;
+border-radius: 10px;
+box-shadow: none;
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
-  transition: background-color var(--q-motion-fade);
+background: none;
+box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+transition: background-color var(--q-motion-fade);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo:not(.aIeh3X5T2M074RLW1qn6_):hover ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
-  background: var(--q-fill-subtle-hover);
+background: var(--q-fill-subtle-hover);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo:not(.aIeh3X5T2M074RLW1qn6_):active ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
-  background: var(--q-fill-subtle-pressed);
+background: var(--q-fill-subtle-pressed);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
-  background: var(--q-accent-fill);
-  transform: none;
-  opacity: 0;
-  transition: opacity var(--q-motion-fade), background-color var(--q-motion-fade);
+background: var(--q-accent-fill);
+transform: none;
+opacity: 0;
+transition: opacity var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
-  box-shadow: none;
+box-shadow: none;
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
-  opacity: 1;
+opacity: 1;
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS:not(.aIeh3X5T2M074RLW1qn6_):hover ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
-  background: var(--q-accent-fill-hover);
+background: var(--q-accent-fill-hover);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS:not(.aIeh3X5T2M074RLW1qn6_):active ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
-  background: var(--q-accent-fill-pressed);
+background: var(--q-accent-fill-pressed);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-  top: 4px;
-  bottom: auto;
-  left: 4px;
-  width: 12px;
-  height: 12px;
-  background: var(--q-text-secondary);
-  box-shadow: none;
-  transition: transform var(--q-motion-move), background-color var(--q-motion-fade);
+top: 4px;
+bottom: auto;
+left: 4px;
+width: 12px;
+height: 12px;
+background: var(--q-text-secondary);
+box-shadow: none;
+transition: transform var(--q-motion-move), background-color var(--q-motion-fade);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-  background: var(--q-on-accent);
-  transform: translateX(20px);
+background: var(--q-on-accent);
+transform: translateX(20px);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo:not(.aIeh3X5T2M074RLW1qn6_):hover ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-  top: 3px;
-  left: 3px;
-  width: 14px;
-  height: 14px;
+top: 3px;
+left: 3px;
+width: 14px;
+height: 14px;
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo:not(.aIeh3X5T2M074RLW1qn6_):active ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-  top: 3px;
-  left: 3px;
-  width: 17px;
-  height: 14px;
+top: 3px;
+left: 3px;
+width: 17px;
+height: 14px;
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS:not(.aIeh3X5T2M074RLW1qn6_):active ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-  transform: translateX(17px);
+transform: translateX(17px);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ {
-  opacity: 1;
+opacity: 1;
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-  background: var(--q-text-disabled);
+background: var(--q-text-disabled);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS.aIeh3X5T2M074RLW1qn6_ ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
-  background: var(--q-stroke-control);
+background: var(--q-stroke-control);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS.aIeh3X5T2M074RLW1qn6_ ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-  background: var(--q-text-tertiary);
+background: var(--q-text-tertiary);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1ml4SNc3LIyBDHIf8ekVSw {
-  background: var(--q-surface-card);
-  border-radius: var(--q-radius-control);
+background: var(--q-surface-card);
+border-radius: var(--q-radius-control);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl {
-  color: var(--q-text-secondary);
-  background: none;
-  border-radius: var(--q-radius-control);
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+color: var(--q-text-secondary);
+background: none;
+border-radius: var(--q-radius-control);
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl:hover {
-  color: var(--q-text-primary);
-  background: var(--q-surface-hover);
+color: var(--q-text-primary);
+background: var(--q-surface-hover);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q._3-_jME_xsuvgT3Dvq4bw_q,
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q._3-_jME_xsuvgT3Dvq4bw_q:hover {
-  color: var(--q-on-accent);
-  background: var(--q-accent-fill);
+color: var(--q-on-accent);
+background: var(--q-accent-fill);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderTrack {
-  --left-track-color: var(--q-accent-fill);
-  background-color: var(--q-stroke-strong);
+--left-track-color: var(--q-accent-fill);
+background-color: var(--q-stroke-strong);
 }
-
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderHandle {
-  background: var(--q-text-primary);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+background: var(--q-text-primary);
+box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
-
 ._27r3CjIYhU20TsukVgm25C * {
-  text-transform: none;
+text-transform: none;
 }
-
 @media (forced-colors: active) {
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
-    outline: 1px solid ButtonText;
-    outline-offset: -1px;
-  }
-
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-    background: ButtonText;
-  }
-
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before,
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS:not(.aIeh3X5T2M074RLW1qn6_):is(:hover, :active) ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
-    background: Highlight;
-  }
-
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-    background: HighlightText;
-  }
-
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
-    outline-color: GrayText;
-  }
-
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-,
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS.aIeh3X5T2M074RLW1qn6_ ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
-    background: GrayText;
-  }
-
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS.aIeh3X5T2M074RLW1qn6_ ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
-    background: Canvas;
-  }
-
-  :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7::before {
-    background: Highlight;
-  }
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
+outline: 1px solid ButtonText;
+outline-offset: -1px;
 }
-
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+background: ButtonText;
+}
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS:not(.aIeh3X5T2M074RLW1qn6_):is(:hover, :active) ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
+background: Highlight;
+}
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+background: HighlightText;
+}
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
+outline-color: GrayText;
+}
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-,
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS.aIeh3X5T2M074RLW1qn6_ ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl::before {
+background: GrayText;
+}
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS.aIeh3X5T2M074RLW1qn6_ ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
+background: Canvas;
+}
+:is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7::before {
+background: Highlight;
+}
+}
 .ClipManager ._1f9_BgoyE1cjqyeKD8dh9u .YzIcpcz4oFx-nndxro5jE {
-  background: var(--q-bg-layer);
-  border-color: transparent;
-  border-bottom-color: var(--q-stroke-subtle);
-  border-image: none;
-  box-shadow: none;
+background: var(--q-bg-layer);
+border-color: transparent;
+border-bottom-color: var(--q-stroke-subtle);
+border-image: none;
+box-shadow: none;
 }
-
 .ClipManager ._1f9_BgoyE1cjqyeKD8dh9u ._162CJAH8jPwIYGGg5Q2YIc {
-  background: var(--q-bg-layer);
-  border-top-color: var(--q-stroke-subtle);
-  border-image: none;
-  box-shadow: none;
+background: var(--q-bg-layer);
+border-top-color: var(--q-stroke-subtle);
+border-image: none;
+box-shadow: none;
 }
-
 .ClipManager .YzIcpcz4oFx-nndxro5jE .hXJt8CFzzitOG3moJEGg-.hXJt8CFzzitOG3moJEGg- {
-  font-family: var(--q-font-display);
-  font-size: 20px;
-  font-weight: 600;
-  text-transform: none;
-  color: var(--q-text-primary);
+font-family: var(--q-font-display);
+font-size: 20px;
+font-weight: 600;
+text-transform: none;
+color: var(--q-text-primary);
 }
-
 .ClipManager ._28eIRmQ229ntDIyQXTn3Ub {
-  --q-bb-fg: var(--q-text-primary);
-  --q-bb-bg: var(--q-surface-card);
-  --q-bb-edge: inset 0 0 0 1px var(--q-stroke-control);
+--q-bb-fg: var(--q-text-primary);
+--q-bb-bg: var(--q-surface-card);
+--q-bb-edge: inset 0 0 0 1px var(--q-stroke-control);
 }
-
 .ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub {
-  color: var(--q-bb-fg);
-  background: var(--q-bb-bg);
-  box-shadow: var(--q-bb-edge);
-  border-radius: var(--q-radius-control);
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+color: var(--q-bb-fg);
+background: var(--q-bb-bg);
+box-shadow: var(--q-bb-edge);
+border-radius: var(--q-radius-control);
+font-family: var(--q-font-text);
+font-size: 14px;
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
 .ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub ._2X6Uf9dpYzWmrq3hGfefrI {
-  color: inherit;
+color: inherit;
 }
-
 .ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub svg {
-  color: inherit;
-  fill: currentColor;
+color: inherit;
+fill: currentColor;
 }
-
 .ClipManager ._32Lfwcdolc3ByZWItfR3ni:hover {
-  --q-bb-bg: var(--q-surface-hover);
+--q-bb-bg: var(--q-surface-hover);
 }
-
 .ClipManager ._32Lfwcdolc3ByZWItfR3ni:active {
-  --q-bb-bg: var(--q-surface-pressed);
+--q-bb-bg: var(--q-surface-pressed);
 }
-
 .ClipManager ._28eIRmQ229ntDIyQXTn3Ub._36CGU2t5Vavx0_9dwem6kb {
-  --q-bb-fg: var(--q-text-disabled);
-  --q-bb-bg: var(--q-surface-card);
-  --q-bb-edge: inset 0 0 0 1px var(--q-stroke-subtle);
-  opacity: 1;
+--q-bb-fg: var(--q-text-disabled);
+--q-bb-bg: var(--q-surface-card);
+--q-bb-edge: inset 0 0 0 1px var(--q-stroke-subtle);
+opacity: 1;
 }
-
 .ClipManager ._28eIRmQ229ntDIyQXTn3Ub.r9ItPneiW4k- {
-  --q-bb-fg: var(--q-on-accent);
-  --q-bb-bg: var(--q-accent-fill);
-  --q-bb-edge: none;
+--q-bb-fg: var(--q-on-accent);
+--q-bb-bg: var(--q-accent-fill);
+--q-bb-edge: none;
 }
-
 .ClipManager .r9ItPneiW4k-._32Lfwcdolc3ByZWItfR3ni:hover {
-  --q-bb-bg: var(--q-accent-fill-hover);
+--q-bb-bg: var(--q-accent-fill-hover);
 }
-
 .ClipManager .r9ItPneiW4k-._32Lfwcdolc3ByZWItfR3ni:active {
-  --q-bb-bg: var(--q-accent-fill-pressed);
+--q-bb-bg: var(--q-accent-fill-pressed);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 :is(.iLldOGWO4DAcPXfvvZtrU, .DialogCheckbox_Container) {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._1jEPp-_Fn1YtGfHenAZ7fT.L3t04yaV4NIy6qhVIquGp {
-  --q-btn-fg: var(--q-on-accent);
-  --q-btn-bg: var(--q-accent-fill);
-  --q-btn-edge: none;
+--q-btn-fg: var(--q-on-accent);
+--q-btn-bg: var(--q-accent-fill);
+--q-btn-edge: none;
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._1jEPp-_Fn1YtGfHenAZ7fT.L3t04yaV4NIy6qhVIquGp:hover {
-  --q-btn-bg: var(--q-accent-fill-hover);
+--q-btn-bg: var(--q-accent-fill-hover);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._1jEPp-_Fn1YtGfHenAZ7fT.L3t04yaV4NIy6qhVIquGp:active {
-  --q-btn-bg: var(--q-accent-fill-pressed);
+--q-btn-bg: var(--q-accent-fill-pressed);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._1jEPp-_Fn1YtGfHenAZ7fT._1jEPp-_Fn1YtGfHenAZ7fT svg {
-  color: inherit;
+color: inherit;
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76._2_4_nZy-T2C3pHa81tGH76 {
-  background: var(--q-surface-card);
-  border-color: var(--q-stroke-control);
-  border-radius: var(--q-radius-overlay);
-  box-shadow: none;
-  overflow: hidden;
+background: var(--q-surface-card);
+border-color: var(--q-stroke-control);
+border-radius: var(--q-radius-overlay);
+box-shadow: none;
+overflow: hidden;
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._2cIK-w-zexbpzoh8jWH-tn._2cIK-w-zexbpzoh8jWH-tn {
-  background: var(--q-bg-layer);
-  box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
+background: var(--q-bg-layer);
+box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3mOBJyckqa4Zt5FoB_dBhZ._3mOBJyckqa4Zt5FoB_dBhZ {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: none;
-  color: var(--q-text-secondary);
-  transition: color var(--q-motion-fade);
+font-size: 12px;
+font-weight: 600;
+text-transform: none;
+color: var(--q-text-secondary);
+transition: color var(--q-motion-fade);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3mOBJyckqa4Zt5FoB_dBhZ._3mOBJyckqa4Zt5FoB_dBhZ:hover,
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 .YqWIL4IWbXSsejmllz4iL ._3mOBJyckqa4Zt5FoB_dBhZ._3mOBJyckqa4Zt5FoB_dBhZ {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._1XAm7DWwrTa6XnYYJ5kxAK._1XAm7DWwrTa6XnYYJ5kxAK {
-  background: transparent;
+background: transparent;
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._1XAm7DWwrTa6XnYYJ5kxAK._1XAm7DWwrTa6XnYYJ5kxAK span {
-  border-left-color: var(--q-stroke-control);
+border-left-color: var(--q-stroke-control);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3mCrTKGesl-jD-k-buQ13_._3mCrTKGesl-jD-k-buQ13_ {
-  color: var(--q-text-secondary);
-  background: transparent;
-  border-radius: var(--q-radius-control);
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+color: var(--q-text-secondary);
+background: transparent;
+border-radius: var(--q-radius-control);
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3mCrTKGesl-jD-k-buQ13_._3mCrTKGesl-jD-k-buQ13_:hover {
-  color: var(--q-text-primary);
-  background: var(--q-surface-hover);
+color: var(--q-text-primary);
+background: var(--q-surface-hover);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 .c8HfPY9sQZdSZtTna_qYB.c8HfPY9sQZdSZtTna_qYB:hover {
-  background: var(--q-surface-hover);
+background: var(--q-surface-hover);
 }
-
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3vedM8he3cvXOGRug4HKZE._3vedM8he3cvXOGRug4HKZE,
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3vedM8he3cvXOGRug4HKZE._3vedM8he3cvXOGRug4HKZE:hover {
-  color: var(--q-text-primary);
-  background: var(--q-surface-hover);
-  box-shadow: inset 3px 0 0 var(--q-accent-fill);
+color: var(--q-text-primary);
+background: var(--q-surface-hover);
+box-shadow: inset 3px 0 0 var(--q-accent-fill);
 }
-
 @media (forced-colors: active) {
-  .ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub:not(:focus-visible) {
-    outline: 1px solid ButtonText;
-    outline-offset: -1px;
-  }
-
-  .ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._36CGU2t5Vavx0_9dwem6kb {
-    color: GrayText;
-    outline-color: GrayText;
-  }
-
-  .ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub.r9ItPneiW4k-,
-  ._2rxrVvbku0AC8Qbequ4-z9 .DialogButton._1jEPp-_Fn1YtGfHenAZ7fT.L3t04yaV4NIy6qhVIquGp.L3t04yaV4NIy6qhVIquGp.L3t04yaV4NIy6qhVIquGp.L3t04yaV4NIy6qhVIquGp,
-  ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3vedM8he3cvXOGRug4HKZE._3vedM8he3cvXOGRug4HKZE {
-    forced-color-adjust: none;
-    color: HighlightText;
-    background: Highlight;
-  }
-
-  ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3vedM8he3cvXOGRug4HKZE._3vedM8he3cvXOGRug4HKZE * {
-    color: inherit;
-  }
-
-  ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._2cIK-w-zexbpzoh8jWH-tn._2cIK-w-zexbpzoh8jWH-tn {
-    border-bottom: 1px solid CanvasText;
-  }
+.ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub:not(:focus-visible) {
+outline: 1px solid ButtonText;
+outline-offset: -1px;
+}
+.ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._36CGU2t5Vavx0_9dwem6kb {
+color: GrayText;
+outline-color: GrayText;
+}
+.ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub.r9ItPneiW4k-,
+._2rxrVvbku0AC8Qbequ4-z9 .DialogButton._1jEPp-_Fn1YtGfHenAZ7fT.L3t04yaV4NIy6qhVIquGp.L3t04yaV4NIy6qhVIquGp.L3t04yaV4NIy6qhVIquGp.L3t04yaV4NIy6qhVIquGp,
+._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3vedM8he3cvXOGRug4HKZE._3vedM8he3cvXOGRug4HKZE {
+forced-color-adjust: none;
+color: HighlightText;
+background: Highlight;
+}
+._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3vedM8he3cvXOGRug4HKZE._3vedM8he3cvXOGRug4HKZE * {
+color: inherit;
+}
+._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._2cIK-w-zexbpzoh8jWH-tn._2cIK-w-zexbpzoh8jWH-tn {
+border-bottom: 1px solid CanvasText;
+}
+}
+html:has(.C9tvuqqEXGcrkcAtHrQ_R, ._1xNredcxcE1iZp2rY7-d22),
+html:has(.C9tvuqqEXGcrkcAtHrQ_R, ._1xNredcxcE1iZp2rY7-d22) body {
+background-color: transparent;
+}
+.C9tvuqqEXGcrkcAtHrQ_R,
+._1xNredcxcE1iZp2rY7-d22 {
+background: var(--q-bg-layer);
+}
+.C9tvuqqEXGcrkcAtHrQ_R ._3EcEdRFCaMHk3xQ16qirtm {
+color: var(--q-text-secondary);
+}
+.C9tvuqqEXGcrkcAtHrQ_R ._3EcEdRFCaMHk3xQ16qirtm._1dJ6yrpvLYTTBOt2IhFPua {
+color: var(--q-accent-text);
+}
+._27m9Qbg4ShilOgwvYZWV8l {
+background: var(--q-bg-layer);
+}
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 {
+border-radius: var(--q-radius-overlay);
+overflow: hidden;
+}
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6.P46KVvNDqOUONCIHBwKgU {
+background-color: var(--q-surface-card);
+}
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2wBK7MqJSrj6QCxf3357yL {
+padding: 8px;
+font: 600 14px/20px var(--q-font-text);
+letter-spacing: normal;
+text-transform: none;
+color: var(--q-text-primary);
+background-color: var(--q-surface-raised);
+}
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._1g_TUEp_Z0N96bj-QwdYKO {
+color: var(--q-text-secondary);
+}
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2NLwfYHr9KUJZ7LD9nkyva._2NLwfYHr9KUJZ7LD9nkyva {
+color: var(--q-text-primary);
+background-color: var(--q-fill-control);
+border-radius: var(--q-radius-control);
+}
+._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2NLwfYHr9KUJZ7LD9nkyva._2NLwfYHr9KUJZ7LD9nkyva:hover {
+background-color: var(--q-fill-control-hover);
+}
+._2Kmn7fJOkLT4KyWl467a9M {
+background-color: var(--q-surface-card);
+border-radius: var(--q-radius-overlay);
+}
+._1xNredcxcE1iZp2rY7-d22 ._1ipUHE3x1jV4zebZsOKan7._1ipUHE3x1jV4zebZsOKan7,
+.C9tvuqqEXGcrkcAtHrQ_R ._1ipUHE3x1jV4zebZsOKan7._1ipUHE3x1jV4zebZsOKan7 {
+font-family: var(--q-font-display);
+font-weight: 600;
+}
+:is(.C9tvuqqEXGcrkcAtHrQ_R, ._1xNredcxcE1iZp2rY7-d22) .kjBAvLwkb1RetQQxFsPjM.kjBAvLwkb1RetQQxFsPjM:not(._1t6Sh3kadZDLPZggfcPWlh) {
+background-color: var(--q-fill-control);
+border-radius: var(--q-radius-control);
+}
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3sXdOJ9DEh5zdS54_ptwgW._3sXdOJ9DEh5zdS54_ptwgW,
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3ZhiKhciPyiGGxDFuGOYpc ._3SPlcoJKzx2TM4WVMW9Xpt._3SPlcoJKzx2TM4WVMW9Xpt {
+background: var(--q-surface-card);
+border: 1px solid var(--q-stroke-subtle);
+border-radius: var(--q-radius-control);
+box-shadow: none;
+}
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3sXdOJ9DEh5zdS54_ptwgW ._1SKB0Xc7OpWlOlr-wSi8ho._1SKB0Xc7OpWlOlr-wSi8ho,
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3ZhiKhciPyiGGxDFuGOYpc .pht3SaejGcAJEjNG8d6nd ._2TJyz1F52D-aTOe8RdwFIK._2TJyz1F52D-aTOe8RdwFIK {
+background: var(--q-surface-raised);
+color: var(--q-text-secondary);
+text-transform: none;
+}
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3sXdOJ9DEh5zdS54_ptwgW ._1SKB0Xc7OpWlOlr-wSi8ho._1SKB0Xc7OpWlOlr-wSi8ho:hover {
+background: var(--q-surface-hover);
+color: var(--q-text-primary);
+}
+._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody ._3ZhiKhciPyiGGxDFuGOYpc .pht3SaejGcAJEjNG8d6nd.pht3SaejGcAJEjNG8d6nd {
+background: var(--q-surface-card);
+}
+.NtxG7ioEuQKxrtXEy57H5.NtxG7ioEuQKxrtXEy57H5.NtxG7ioEuQKxrtXEy57H5 {
+color: var(--q-text-primary);
+font-family: var(--q-font-text);
+letter-spacing: normal;
+text-transform: none;
+}
+.NtxG7ioEuQKxrtXEy57H5 .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton.DialogButton {
+padding: 5px;
+}
+._3lAxXofku7q3P5FhXRfqH0._3lAxXofku7q3P5FhXRfqH0 {
+text-transform: none;
+}
+.Oo5JPcEk_erKEYAzYp2nY.Oo5JPcEk_erKEYAzYp2nY.Oo5JPcEk_erKEYAzYp2nY {
+background: var(--q-fill-control);
+color: var(--q-text-primary);
+font-family: var(--q-font-text);
+border-radius: var(--q-radius-control);
+}
+.Oo5JPcEk_erKEYAzYp2nY.Oo5JPcEk_erKEYAzYp2nY.Oo5JPcEk_erKEYAzYp2nY:hover {
+background: var(--q-fill-control-hover);
+}
+.Oo5JPcEk_erKEYAzYp2nY.Oo5JPcEk_erKEYAzYp2nY.Oo5JPcEk_erKEYAzYp2nY.gkgG-dWgjpwS_aqlcMNTM {
+background: var(--q-accent-fill);
+color: var(--q-on-accent);
+}
+.LclHwcOfHFpwObYMD1HLa.LclHwcOfHFpwObYMD1HLa {
+background: var(--q-surface-raised);
+}
+.LclHwcOfHFpwObYMD1HLa ._2aHnQT0gTQ5KIsi5omK93w .EvZ7kwlROeKkDzxBu2TfH.EvZ7kwlROeKkDzxBu2TfH {
+color: var(--q-text-secondary);
+letter-spacing: normal;
+}
+.LclHwcOfHFpwObYMD1HLa ._2aHnQT0gTQ5KIsi5omK93w ._134yW7SKfZYwmvwlUElGx-._134yW7SKfZYwmvwlUElGx- {
+background: none;
+border: 0;
+box-shadow: none;
+}
+.LclHwcOfHFpwObYMD1HLa ._2aHnQT0gTQ5KIsi5omK93w ._134yW7SKfZYwmvwlUElGx- ._3DEhfTvEKwgLd4smd6QdaU._3DEhfTvEKwgLd4smd6QdaU {
+background: var(--q-fill-control);
+border-radius: var(--q-radius-control);
+}
+.LclHwcOfHFpwObYMD1HLa ._2aHnQT0gTQ5KIsi5omK93w ._134yW7SKfZYwmvwlUElGx- ._3DEhfTvEKwgLd4smd6QdaU._3DEhfTvEKwgLd4smd6QdaU:hover {
+background: var(--q-fill-control-hover);
+}
+.LclHwcOfHFpwObYMD1HLa ._3H2GezG50hog8gSDj-qbx1 ._3EWVuoln1WAvpEaPNfpift._3EWVuoln1WAvpEaPNfpift {
+background: var(--q-play-face);
+color: var(--q-on-play);
+letter-spacing: normal;
+border-radius: var(--q-radius-control);
+}
+.LclHwcOfHFpwObYMD1HLa ._3H2GezG50hog8gSDj-qbx1 ._3EWVuoln1WAvpEaPNfpift._3EWVuoln1WAvpEaPNfpift:hover {
+background: var(--q-play-face-hover);
+}
+.LclHwcOfHFpwObYMD1HLa ._3H2GezG50hog8gSDj-qbx1 ._3EWVuoln1WAvpEaPNfpift._3EWVuoln1WAvpEaPNfpift:active {
+background: var(--q-play-face-pressed);
+}
+._1dbgUdk0xgEX7E4Db_r5mb._1dbgUdk0xgEX7E4Db_r5mb,
+._1BwVZqfM73ZtBVsNs3ZcMD._1BwVZqfM73ZtBVsNs3ZcMD {
+background: var(--q-surface-card);
+border-radius: var(--q-radius-control);
 }

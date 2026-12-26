@@ -146,3 +146,8 @@
 [q="URLBar"] [q="URLBar.Reload"][q="URLBar.Reload"]:hover {
   color: var(--q-text-primary);
 }
+
+/* Steam's half pixel blue line across the top of the library. */
+[q="GamePage.Main"][q="GamePage.Main"] {
+  border-top-color: transparent;
+}

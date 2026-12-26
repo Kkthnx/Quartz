@@ -1,0 +1,6 @@
+/* Quartz 0.1.0, built for Steam changelist 11362878. Do not edit, built from src/. */
+:root:root {
+--q-nav-pane: var(--q-nav-pane-compact);
+--q-nav-label: 0px;
+--q-nav-end: 0px;
+}

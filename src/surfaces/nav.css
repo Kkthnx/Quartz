@@ -21,10 +21,10 @@
   box-sizing: border-box;
   min-height: 36px;
   margin: 2px 4px;
-  padding: 8px 12px 8px 44px;
+  padding: 8px var(--q-nav-end) 8px calc(40px + var(--q-nav-end) / 3);
   border-radius: var(--q-radius-control);
   color: var(--q-text-primary);
-  font: 400 14px/20px var(--q-font-text);
+  font: 400 var(--q-nav-label)/20px var(--q-font-text);
   text-transform: none;
   text-shadow: none;
   white-space: nowrap;
@@ -150,25 +150,64 @@
 
 [q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"] > span::after {
   content: "Profile";
-  font-size: 14px;
+  font-size: var(--q-nav-label);
   line-height: 20px;
 }
 
-/* The rail shows icons only. The labels keep their text for assistive tech. */
-@media not all and (min-width: 1400px) {
-  :is([q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], :where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"])) {
-    padding-right: 0;
-    font-size: 0;
-  }
+/* The pane button from quartz.pane.js. It sits above the first row, which moves down for it.
+   Small Mode has no pane, so the button goes too. */
+#quartz-pane {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  top: 34px;
+  left: 5px;
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--q-radius-control);
+  color: var(--q-text-primary);
+  background: transparent;
+  -webkit-app-region: no-drag;
+}
 
-  [q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"] > span::after {
-    font-size: 0;
-  }
+body:has([q="SuperNavBar"]) > #quartz-pane {
+  display: block;
+}
+
+#quartz-pane::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: currentColor;
+  -webkit-mask: svg("menu") center / 16px no-repeat;
+}
+
+#quartz-pane:hover {
+  background: var(--q-fill-subtle-hover);
+}
+
+#quartz-pane:active {
+  background: var(--q-fill-subtle-pressed);
+}
+
+:root[data-quartz-pane] [q="SuperNavMenu"][q="SuperNavMenu"]:nth-child(1 of [q="SuperNavMenu"]) {
+  margin-top: 42px;
 }
 
 /* High contrast drops the fills. The pill takes the system highlight and
    hover draws an edge. */
 @media (forced-colors: active) {
+  #quartz-pane::before {
+    background: ButtonText;
+  }
+
+  #quartz-pane:hover {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
   [q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Selected"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::after {
     background: Highlight;
   }

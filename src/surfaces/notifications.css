@@ -1,0 +1,42 @@
+/* Rows of the bell menu and of the page with every notification. */
+[q="Notify.Menu"][q="Notify.Menu"] {
+  background: var(--q-surface-raised);
+  border-color: var(--q-stroke-subtle);
+  box-shadow: none;
+}
+
+:is([q="Notify.Row"], [q="Notify.PageRow"])[class][class] {
+  background: none;
+}
+
+:is([q="Notify.Row"], [q="Notify.PageRow"])[q="Notify.Unread"][class] {
+  background: var(--q-fill-control);
+}
+
+:is([q="Notify.Row"], [q="Notify.PageRow"])[class][class][class]:hover {
+  background: var(--q-fill-control-hover);
+}
+
+:is([q="Notify.Row"], [q="Notify.PageRow"]) [q="Notify.Title"][q="Notify.Title"] {
+  color: var(--q-text-secondary);
+  font-family: var(--q-font-text);
+}
+
+:is([q="Notify.Row"], [q="Notify.PageRow"]) [q="Notify.Text"][q="Notify.Text"] {
+  color: var(--q-text-primary);
+}
+
+:is([q="Notify.Row"], [q="Notify.PageRow"]) :is([q="Notify.SubText"], [q="Notify.Time"])[class] {
+  color: var(--q-text-tertiary);
+}
+
+:is([q="Notify.Row"], [q="Notify.PageRow"]) [q="Notify.Icon"][q="Notify.Icon"],
+:is([q="Notify.Row"], [q="Notify.PageRow"]) [q="Notify.Icon"][q="Notify.Icon"] svg {
+  color: var(--q-text-secondary);
+  fill: var(--q-text-secondary);
+}
+
+:is([q="Notify.Row"], [q="Notify.PageRow"]) [q="Notify.Count"][q="Notify.Count"] {
+  background: var(--q-accent-fill);
+  color: var(--q-on-accent);
+}

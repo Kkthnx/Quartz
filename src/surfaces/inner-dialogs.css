@@ -1,0 +1,29 @@
+/* Dialogs that open inside the library or a chat window. Those with a window of their own are
+   in dialogs.css. */
+.FullModalOverlay .DialogContent.DialogContent._DialogLayout {
+  background: var(--q-surface-raised);
+  border: 1px solid var(--q-stroke-subtle);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: var(--q-shadow-overlay);
+}
+
+.FullModalOverlay :is(.ModalPosition, .ModalPosition_Content) {
+  border-radius: var(--q-radius-overlay);
+  box-shadow: none;
+}
+
+.FullModalOverlay :is(.ModalPosition_TopBar, .title-area-highlight) {
+  display: none;
+}
+
+.FullModalOverlay .DialogHeader.DialogHeader.DialogHeader {
+  color: var(--q-text-primary);
+  font: 600 20px/28px var(--q-font-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.FullModalOverlay .DialogBodyText.DialogBodyText {
+  color: var(--q-text-secondary);
+  font: 400 14px/20px var(--q-font-text);
+}

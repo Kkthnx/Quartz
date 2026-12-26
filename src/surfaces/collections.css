@@ -1,0 +1,119 @@
+/* The collections page, the grid of one collection, and what lies on or over a cover. */
+[q="Collections.Page"][q="Collections.Page"],
+[q="AppGrid.StickyHeader"][q="AppGrid.StickyHeader"]::after {
+  background: var(--q-bg-layer);
+}
+
+[q="AppGrid.StickyHeader"][q="AppGrid.StickyHeader"]::after {
+  box-shadow: none;
+}
+
+[q="Collections.Page"] [q="Collections.Header"] [q="Collections.Label"][q="Collections.Label"],
+[q="AppGrid.Name"][q="AppGrid.Name"][q="AppGrid.Name"] {
+  color: var(--q-text-primary);
+  font: 600 20px/28px var(--q-font-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[q="Collections.Page"] [q="Collections.Header"] [q="Collections.Rule"][q="Collections.Rule"] {
+  background: var(--q-stroke-subtle);
+}
+
+[q="AppGrid.Count"][q="AppGrid.Count"][q="AppGrid.Count"] {
+  color: var(--q-text-tertiary);
+}
+
+[q="AppGrid.ReadyOnly"][q="AppGrid.ReadyOnly"][q="AppGrid.ReadyOnly"] {
+  color: var(--q-accent-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[q="Collections.Tile"][q="Collections.Tile"] {
+  background: var(--q-surface-card);
+  border: 1px solid var(--q-stroke-subtle);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: none;
+}
+
+[q="Collections.Tile"][q="Collections.Tile"]:is(:hover, :focus) {
+  background: var(--q-surface-hover);
+}
+
+[q="Collections.Tile"][q="Collections.New"][q="Collections.New"] {
+  background: none;
+  border: 1px dashed var(--q-stroke-strong);
+}
+
+[q="Collections.Tile"][q="Collections.New"][q="Collections.New"]:is(:hover, :focus) {
+  background: var(--q-fill-subtle-hover);
+}
+
+[q="Collections.Tile"][q="Collections.DropOption"][q="Collections.DropOption"] {
+  border: 1px dashed var(--q-accent-fill);
+}
+
+[q="Collections.Tile"][q="Collections.DropTarget"][q="Collections.DropTarget"] {
+  background: var(--q-surface-hover);
+  border: 1px solid var(--q-accent-fill);
+}
+
+/* The name lies on cover art, so it keeps Steam's shadow. */
+[q="Collections.Tile"][q="Collections.Tile"] [q="Collections.TileLabel"][q="Collections.TileLabel"] {
+  color: var(--q-text-primary);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[q="Collections.Tile"][q="Collections.New"] [q="Collections.TileLabel"][q="Collections.TileLabel"] {
+  text-shadow: none;
+}
+
+/* The card that opens beside a cover. */
+[q="HoverCard.Card"][q="HoverCard.Card"] {
+  background: var(--q-surface-raised);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: var(--q-shadow-overlay);
+}
+
+[q="HoverCard.Playtime"][q="HoverCard.Playtime"],
+[q="HoverCard.Friends"][q="HoverCard.Friends"] {
+  background: none;
+}
+
+[q="HoverCard.Playtime"] [q="HoverCard.PlaytimeText"][q="HoverCard.PlaytimeText"] {
+  color: var(--q-text-secondary);
+}
+
+[q="HoverCard.Playtime"] [q="HoverCard.PlaytimeText"] [q="HoverCard.PlaytimeValue"][q="HoverCard.PlaytimeValue"] {
+  color: var(--q-text-primary);
+}
+
+[q="HoverCard.Friends"] [q="HoverCard.FriendsLabel"][q="HoverCard.FriendsLabel"][q="HoverCard.FriendsLabel"] {
+  color: var(--q-status-ingame);
+  text-transform: none;
+}
+
+[q="HoverCard.Friends"] [q="HoverCard.FriendsDot"][q="HoverCard.FriendsDot"][q="HoverCard.FriendsDot"] {
+  background: var(--q-status-ingame);
+  box-shadow: none;
+}
+
+/* The value under a cover when the grid is sorted by it. Steam's red, amber and green ones
+   carry a score and stay. */
+:where([q="CoverBadge.Badge"]) {
+  background: var(--q-surface-raised);
+  color: var(--q-text-primary);
+}
+
+[q="CoverBadge.Badge"][q="CoverBadge.Badge"] {
+  font-family: var(--q-font-text);
+  border-radius: var(--q-radius-control);
+  box-shadow: none;
+}
+
+[q="CoverBadge.Badge"][q="CoverBadge.Badge"]:is([q="CoverBadge.Positive"], [q="CoverBadge.AllAchieved"]) {
+  background: var(--q-accent-fill);
+  color: var(--q-on-accent);
+}

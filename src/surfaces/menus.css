@@ -213,3 +213,10 @@
     background: Highlight;
   }
 }
+
+/* The menu that picks a collection for a shelf. Steam's fill is important, so ours has to be. */
+.DesktopUI [q="Library.PickerMenu"][q="Library.PickerMenu"][q="Library.PickerMenu"] ._DialogInputContainer {
+  background: var(--q-surface-raised) !important;
+  border: 1px solid var(--q-stroke-subtle);
+  border-radius: var(--q-radius-overlay);
+}

@@ -319,6 +319,12 @@
   width: 100%;
 }
 
+/* The list and the pane around it take focus before a row does. A ring around all of it is no help. */
+html :is([q="NoSearchResultsContainer.Container"], [q="GameListHomeAndSearch.Container"]):focus:focus-visible:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
 [q="GameListEntryContainer"] > span {
   min-width: 0;
   overflow: hidden;
@@ -377,4 +383,9 @@
   [q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"]::before {
     background-color: Highlight;
   }
+}
+
+[q="GameList.Syncing"][q="GameList.Syncing"][q="GameList.Syncing"][q="GameList.Syncing"] {
+  color: var(--q-text-tertiary);
+  text-transform: none;
 }

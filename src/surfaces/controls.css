@@ -65,7 +65,7 @@
 
 /* The edges are borders because high contrast mode and the focus rule both clear box shadows.
    1px of bottom padding makes room for the thicker focused edge. */
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase {
   box-sizing: border-box;
   min-height: 32px;
   padding-block: 0 1px;
@@ -82,11 +82,11 @@
   transition: background-color var(--q-motion-fade), border-color var(--q-motion-fade);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:not(:disabled):hover {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:not(:disabled):hover {
   background: var(--q-fill-control-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
   background: var(--q-bg-layer);
   border-bottom: 2px solid var(--q-accent-fill);
   padding-block-end: 0;
@@ -94,21 +94,21 @@
 
 /* A read-only field keeps its edge and its focus edge, as in Windows. Only
    a disabled one, which cannot take focus, drops to the subtle edge. */
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:read-only {
   color: var(--q-text-disabled);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:disabled {
   border-color: var(--q-stroke-subtle);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="AdvancedSearchContainer.SearchInput"]) .DialogInputPlaceholder::placeholder {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"], [q="AdvancedSearchContainer.SearchInput"]) .DialogInputPlaceholder::placeholder {
   color: var(--q-text-tertiary);
   font-style: normal;
 }
 
 /* Dropdown button, a Windows combo box. The end padding keeps room for the arrow. */
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown {
   min-height: 32px;
   padding: 5px 11px 7px 12px;
   color: var(--q-text-primary);
@@ -122,30 +122,30 @@
   transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):hover {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):hover {
   background: var(--q-fill-control-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):active {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):active {
   background: var(--q-fill-control-pressed);
 }
 
 /* Steam also halves a disabled dropdown's opacity, which is undone so the
    disabled text step reads as intended. */
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:is(:disabled, .Disabled) {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown.DialogDropDown.DialogDropDown:is(:disabled, .Disabled) {
   opacity: 1;
   color: var(--q-text-disabled);
   background: var(--q-fill-control);
   box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
   fill: var(--q-text-secondary);
 }
 
 /* Steam draws the check with a gradient stroke and a blurred copy, so the stroke is replaced
    and the copy hidden. */
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -158,55 +158,55 @@
   transition: background-color var(--q-motion-fade);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck {
   width: 12px;
   height: 12px;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover):not(.Disabled) {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover):not(.Disabled) {
   background: var(--q-fill-subtle-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active):not(.Disabled) {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active):not(.Disabled) {
   background: var(--q-fill-subtle-pressed);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active {
   background: var(--q-accent-fill);
   box-shadow: none;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover).Active:not(.Disabled) {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:hover .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:hover).Active:not(.Disabled) {
   background: var(--q-accent-fill-hover);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active).Active:not(.Disabled) {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:active .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:active).Active:not(.Disabled) {
   background: var(--q-accent-fill-pressed);
   box-shadow: none;
 }
 
 /* Steam dims the whole box. That is undone so the Windows disabled colors read on their own. */
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled {
   opacity: 1;
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
   background: var(--q-stroke-control);
   box-shadow: none;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path {
   stroke: var(--q-on-accent);
   transition: none;
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
   stroke: var(--q-text-tertiary);
 }
 
-:is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
+:is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path[filter] {
   display: none;
 }
 
@@ -253,28 +253,28 @@
     outline-offset: -1px;
   }
 
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active,
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:is(:hover, :active) .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:is(:hover, :active)).Active:not(.Disabled) {
+  :is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active,
+  :is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) :is(.DialogCheckbox_Container:is(:hover, :active) .DialogCheckbox.DialogCheckbox.DialogCheckbox, .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox:is(:hover, :active)).Active:not(.Disabled) {
     background: Highlight;
   }
 
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path {
+  :is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox .SVGIcon_DialogCheck path {
     stroke: HighlightText;
   }
 
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
+  :is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Active.Disabled {
     background: GrayText;
   }
 
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled:not(:focus-visible) {
+  :is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.DialogCheckbox.DialogCheckbox.DialogCheckbox.Disabled:not(:focus-visible) {
     outline-color: GrayText;
   }
 
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
+  :is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogCheckbox.Disabled .SVGIcon_DialogCheck path {
     stroke: Canvas;
   }
 
-  :is(.ModalDialogPopup, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
+  :is(.ModalDialogPopup, .FullModalOverlay, .MillenniumDesktopSidebar, [q="AdvancedSearchPane"]) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:focus {
     border-bottom-color: Highlight;
   }
 

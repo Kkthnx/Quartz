@@ -67,10 +67,27 @@
   --q-nav-pane-expanded: 220px;
   --q-nav-pane-compact: 48px;
   --q-nav-pane: var(--q-nav-pane-compact);
+  --q-nav-label: 0px;
+  --q-nav-end: 0px;
 }
 
 @media (min-width: 1400px) {
   :root {
     --q-nav-pane: var(--q-nav-pane-expanded);
+    --q-nav-label: 14px;
+    --q-nav-end: 12px;
   }
+}
+
+/* The pane button's choice, set by quartz.pane.js. */
+:root[data-quartz-pane="open"] {
+  --q-nav-pane: var(--q-nav-pane-expanded);
+  --q-nav-label: 14px;
+  --q-nav-end: 12px;
+}
+
+:root[data-quartz-pane="closed"] {
+  --q-nav-pane: var(--q-nav-pane-compact);
+  --q-nav-label: 0px;
+  --q-nav-end: 0px;
 }

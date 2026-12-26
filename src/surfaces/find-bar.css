@@ -1,0 +1,41 @@
+/* Find in page, the small window Ctrl+F opens over a store or community page. */
+[q="FindBar"] {
+  padding: 8px;
+  background-color: var(--q-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+[q="FindBar"] :is([q="FindBar.Input"], [q="FindBar.Results"]) {
+  font-family: var(--q-font-text);
+  font-size: 14px;
+  color: var(--q-text-primary);
+}
+
+[q="FindBar"] [q="FindBar.Input"][q="FindBar.Input"] {
+  background: var(--q-fill-control);
+  border: 1px solid var(--q-stroke-control);
+  border-bottom-color: var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+}
+
+[q="FindBar"] [q="FindBar.Input"][q="FindBar.Input"]:focus {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  border-bottom-color: var(--q-accent-fill);
+  box-shadow: inset 0 -1px 0 var(--q-accent-fill);
+}
+
+[q="FindBar"] [q="FindBar.Results"] {
+  color: var(--q-text-secondary);
+}
+
+[q="FindBar"] [q="FindBar.Button"][q="FindBar.Button"] {
+  color: var(--q-text-secondary);
+  background: transparent;
+  border-radius: var(--q-radius-control);
+}
+
+[q="FindBar"] [q="FindBar.Button"][q="FindBar.Button"]:hover {
+  color: var(--q-text-primary);
+  background: var(--q-fill-subtle-hover);
+}

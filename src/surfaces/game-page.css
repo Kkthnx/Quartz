@@ -448,18 +448,6 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   background: var(--q-fill-control-pressed);
 }
 
-/* Post-game summary. Steam sinks it into the page with a dark glow. */
-[q="BoxCarousel"][q="BoxCarousel"] {
-  background: var(--q-surface-card);
-  border-radius: var(--q-radius-overlay);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
-}
-
-[q="BoxCarousel"][q="BoxCarousel"]::before,
-[q="BoxCarousel"][q="BoxCarousel"]::after {
-  box-shadow: none;
-}
-
 /* Major update. Its text sits on a blurred copy of the art in Steam. */
 [q="LargeUpdate"] [q="LargeUpdate.Backdrop"] {
   display: none;
@@ -598,4 +586,13 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   [q="PlayButtonContainer.Disabled"] [q="PlayButtonContainer.ButtonChild"] svg :is(path, polygon) {
     fill: GrayText;
   }
+}
+
+[q="GamePage.ShowMore"][q="GamePage.ShowMore"][q="GamePage.ShowMore"] {
+  color: var(--q-text-secondary);
+  font-family: var(--q-font-text);
+}
+
+[q="GamePage.ShowMore"][q="GamePage.ShowMore"][q="GamePage.ShowMore"]:hover {
+  color: var(--q-text-primary);
 }

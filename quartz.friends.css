@@ -1,880 +1,752 @@
 /* Quartz 0.1.0, built for Steam changelist 11362878. Do not edit, built from src/. */
-
 :root {
-  --q-bg-sunken: #1C1C1C;
-  --q-bg-base: #202020;
-  --q-bg-layer: #282828;
-  --q-surface-card: #323232;
-  --q-surface-raised: #2C2C2C;
-  --q-surface-hover: #383838;
-  --q-surface-pressed: #2D2D2D;
-  --q-stroke-subtle: #393939;
-  --q-stroke-control: #454545;
-  --q-stroke-strong: #9A9A9A;
-  --q-text-primary: #FFFFFF;
-  --q-text-secondary: #CFCFCF;
-  --q-text-tertiary: #A3A3A3;
-  --q-text-disabled: #6E6E6E;
+--q-bg-sunken: #1C1C1C;
+--q-bg-base: #202020;
+--q-bg-layer: #282828;
+--q-surface-card: #323232;
+--q-surface-raised: #2C2C2C;
+--q-surface-hover: #383838;
+--q-surface-pressed: #2D2D2D;
+--q-stroke-subtle: #393939;
+--q-stroke-control: #454545;
+--q-stroke-strong: #9A9A9A;
+--q-text-primary: #FFFFFF;
+--q-text-secondary: #CFCFCF;
+--q-text-tertiary: #A3A3A3;
+--q-text-disabled: #6E6E6E;
 }
-
 :where(:root) {
-  --q-play-fill: #6CCB5F;
-  --q-status-online: #5DB9F5;
-  --q-status-ingame: #9BD45A;
-  --q-status-away: #7E9BB0;
-  --q-status-offline: #9C9C9C;
+--q-play-fill: #6CCB5F;
+--q-status-online: #5DB9F5;
+--q-status-ingame: #9BD45A;
+--q-status-away: #7E9BB0;
+--q-status-offline: #9C9C9C;
 }
-
 :root {
-
-  --q-accent-fill: oklch(from var(--SystemAccentColorLight2, #4CC2FF) max(l, 0.75) c h);
-  --q-accent-fill-hover: color-mix(in srgb, var(--q-accent-fill) 90%, var(--q-bg-base));
-  --q-accent-fill-pressed: color-mix(in srgb, var(--q-accent-fill) 80%, var(--q-bg-base));
-  --q-accent-text: oklch(from var(--SystemAccentColorLight3, #99EBFF) max(l, 0.82) c h);
-  --q-on-accent: #000000;
-
-  --q-focus-outer: #FFFFFF;
-  --q-focus-inner: #000000;
-
-  --q-play-face: oklch(from var(--q-play-fill) max(l, 0.7) c h);
-  --q-play-face-hover: color-mix(in srgb, var(--q-play-face) 90%, var(--q-bg-base));
-  --q-play-face-pressed: color-mix(in srgb, var(--q-play-face) 88%, var(--q-bg-base));
-  --q-on-play: #0B1F08;
-
-  --q-success: #6CCB5F;
-  --q-caution: #FCE100;
-  --q-critical: #FF99A4;
-
-  --q-download: #4CC2FF;
-  --q-download-paused: #9E9E9E;
-
-  --q-close-hover: #C42B1C;
-  --q-on-close: #FFFFFF;
-
-  --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
-
-  --q-motion-fade: 83ms linear;
-  --q-motion-move: 167ms cubic-bezier(0, 0, 0, 1);
-
-  --q-radius-control: 4px;
-  --q-radius-overlay: 8px;
-
-  --q-fill-subtle-hover: rgba(255, 255, 255, 0.0605);
-  --q-fill-subtle-pressed: rgba(255, 255, 255, 0.0419);
-
-  --q-fill-control: rgba(255, 255, 255, 0.061);
-  --q-fill-control-hover: rgba(255, 255, 255, 0.0837);
-  --q-fill-control-pressed: rgba(255, 255, 255, 0.0326);
-
-  --q-nav-pane-expanded: 220px;
-  --q-nav-pane-compact: 48px;
-  --q-nav-pane: var(--q-nav-pane-compact);
+--q-accent-fill: oklch(from var(--SystemAccentColorLight2, #4CC2FF) max(l, 0.75) c h);
+--q-accent-fill-hover: color-mix(in srgb, var(--q-accent-fill) 90%, var(--q-bg-base));
+--q-accent-fill-pressed: color-mix(in srgb, var(--q-accent-fill) 80%, var(--q-bg-base));
+--q-accent-text: oklch(from var(--SystemAccentColorLight3, #99EBFF) max(l, 0.82) c h);
+--q-on-accent: #000000;
+--q-focus-outer: #FFFFFF;
+--q-focus-inner: #000000;
+--q-play-face: oklch(from var(--q-play-fill) max(l, 0.7) c h);
+--q-play-face-hover: color-mix(in srgb, var(--q-play-face) 90%, var(--q-bg-base));
+--q-play-face-pressed: color-mix(in srgb, var(--q-play-face) 88%, var(--q-bg-base));
+--q-on-play: #0B1F08;
+--q-success: #6CCB5F;
+--q-caution: #FCE100;
+--q-critical: #FF99A4;
+--q-download: #4CC2FF;
+--q-download-paused: #9E9E9E;
+--q-close-hover: #C42B1C;
+--q-on-close: #FFFFFF;
+--q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
+--q-motion-fade: 83ms linear;
+--q-motion-move: 167ms cubic-bezier(0, 0, 0, 1);
+--q-radius-control: 4px;
+--q-radius-overlay: 8px;
+--q-fill-subtle-hover: rgba(255, 255, 255, 0.0605);
+--q-fill-subtle-pressed: rgba(255, 255, 255, 0.0419);
+--q-fill-control: rgba(255, 255, 255, 0.061);
+--q-fill-control-hover: rgba(255, 255, 255, 0.0837);
+--q-fill-control-pressed: rgba(255, 255, 255, 0.0326);
+--q-nav-pane-expanded: 220px;
+--q-nav-pane-compact: 48px;
+--q-nav-pane: var(--q-nav-pane-compact);
+--q-nav-label: 0px;
+--q-nav-end: 0px;
 }
-
 @media (min-width: 1400px) {
-  :root {
-    --q-nav-pane: var(--q-nav-pane-expanded);
-  }
-}
-
 :root {
-  --q-font-text: "Segoe UI Variable Text", "Segoe UI", "Motiva Sans", sans-serif;
-  --q-font-display: "Segoe UI Variable Display", "Segoe UI", "Motiva Sans", sans-serif;
-
-  --q-density: 1;
-  font-size: 14px;
+--q-nav-pane: var(--q-nav-pane-expanded);
+--q-nav-label: 14px;
+--q-nav-end: 12px;
 }
-
+}
+:root[data-quartz-pane="open"] {
+--q-nav-pane: var(--q-nav-pane-expanded);
+--q-nav-label: 14px;
+--q-nav-end: 12px;
+}
+:root[data-quartz-pane="closed"] {
+--q-nav-pane: var(--q-nav-pane-compact);
+--q-nav-label: 0px;
+--q-nav-end: 0px;
+}
+:root {
+--q-font-text: "Segoe UI Variable Text", "Segoe UI", "Motiva Sans", sans-serif;
+--q-font-display: "Segoe UI Variable Display", "Segoe UI", "Motiva Sans", sans-serif;
+--q-density: 1;
+font-size: 14px;
+}
 html,
 body {
-  font-family: var(--q-font-text);
-  font-size: 14px;
-  color: var(--q-text-primary);
-  background-color: var(--q-bg-base);
+font-family: var(--q-font-text);
+font-size: 14px;
+color: var(--q-text-primary);
+background-color: var(--q-bg-base);
 }
-
 :is(h1, h2):not([class]),
 ._1zgdCPTGowHjI64yMQ0SIX {
-  font-family: var(--q-font-display);
+font-family: var(--q-font-display);
 }
-
 ::selection {
-  background-color: var(--q-accent-fill);
-  color: var(--q-on-accent);
+background-color: var(--q-accent-fill);
+color: var(--q-on-accent);
 }
-
 :root:root {
-  --color-greyneutral-1: var(--q-bg-sunken);
-  --color-greyneutral-2: var(--q-bg-base);
-  --color-greyneutral-3: var(--q-surface-card);
-  --color-greyneutral-4: var(--q-bg-layer);
-  --color-greyneutral-5: var(--q-surface-card);
-  --color-greyneutral-6: var(--q-surface-raised);
-  --color-greyneutral-7: var(--q-surface-hover);
-  --color-greyneutral-8: var(--q-stroke-control);
-  --color-greyneutral-9: color-mix(in srgb, var(--q-stroke-control) 85%, var(--q-text-primary));
-  --color-greyneutral-10: var(--q-text-disabled);
-  --color-greyneutral-11: var(--q-text-tertiary);
-  --color-greyneutral-12: var(--q-text-secondary);
-
-  --color-blue-1: color-mix(in srgb, var(--q-accent-fill) 8%, var(--q-bg-base));
-  --color-blue-2: color-mix(in srgb, var(--q-accent-fill) 12%, var(--q-bg-base));
-  --color-blue-3: color-mix(in srgb, var(--q-accent-fill) 20%, var(--q-bg-base));
-  --color-blue-4: color-mix(in srgb, var(--q-accent-fill) 28%, var(--q-bg-base));
-  --color-blue-5: color-mix(in srgb, var(--q-accent-fill) 36%, var(--q-bg-base));
-  --color-blue-6: color-mix(in srgb, var(--q-accent-fill) 45%, var(--q-bg-base));
-  --color-blue-7: color-mix(in srgb, var(--q-accent-fill) 65%, var(--q-bg-base));
-  --color-blue-8: var(--q-accent-fill);
-  --color-blue-9: var(--q-accent-fill-hover);
-  --color-blue-10: var(--q-accent-fill-hover);
-  --color-blue-11: var(--q-accent-text);
-  --color-blue-12: var(--q-accent-text);
-
-  --color-text-light-title: var(--q-text-primary);
-  --color-text-light-subtitle: var(--q-text-secondary);
-  --color-text-light-body: var(--q-text-secondary);
-  --color-text-light-description: var(--q-text-tertiary);
-  --color-text-light-note: var(--q-text-tertiary);
-  --color-placeholder-text: var(--q-text-tertiary);
-  --color-progress-bar-foreground: var(--q-accent-fill);
-  --color-progress-bar-background: var(--q-stroke-control);
-
-  --font-family: var(--q-font-text);
-  --font-weight-light: 400;
-  --font-weight-medium: 400;
-  --font-weight-heavy: 600;
-  --text-size-1: 12px;
-  --text-size-3: 14px;
-  --text-size-4: 14px;
-  --text-size-6: 20px;
-  --text-size-7: 20px;
-  --text-size-9: 40px;
-  --line-height-1: 16px;
-  --line-height-3: 20px;
-  --line-height-5: 24px;
-  --line-height-6: 28px;
-  --line-height-7: 28px;
-  --line-height-9: 52px;
+--color-greyneutral-1: var(--q-bg-sunken);
+--color-greyneutral-2: var(--q-bg-base);
+--color-greyneutral-3: var(--q-surface-card);
+--color-greyneutral-4: var(--q-bg-layer);
+--color-greyneutral-5: var(--q-surface-card);
+--color-greyneutral-6: var(--q-surface-raised);
+--color-greyneutral-7: var(--q-surface-hover);
+--color-greyneutral-8: var(--q-stroke-control);
+--color-greyneutral-9: color-mix(in srgb, var(--q-stroke-control) 85%, var(--q-text-primary));
+--color-greyneutral-10: var(--q-text-disabled);
+--color-greyneutral-11: var(--q-text-tertiary);
+--color-greyneutral-12: var(--q-text-secondary);
+--color-blue-1: color-mix(in srgb, var(--q-accent-fill) 8%, var(--q-bg-base));
+--color-blue-2: color-mix(in srgb, var(--q-accent-fill) 12%, var(--q-bg-base));
+--color-blue-3: color-mix(in srgb, var(--q-accent-fill) 20%, var(--q-bg-base));
+--color-blue-4: color-mix(in srgb, var(--q-accent-fill) 28%, var(--q-bg-base));
+--color-blue-5: color-mix(in srgb, var(--q-accent-fill) 36%, var(--q-bg-base));
+--color-blue-6: color-mix(in srgb, var(--q-accent-fill) 45%, var(--q-bg-base));
+--color-blue-7: color-mix(in srgb, var(--q-accent-fill) 65%, var(--q-bg-base));
+--color-blue-8: var(--q-accent-fill);
+--color-blue-9: var(--q-accent-fill-hover);
+--color-blue-10: var(--q-accent-fill-hover);
+--color-blue-11: var(--q-accent-text);
+--color-blue-12: var(--q-accent-text);
+--color-text-light-title: var(--q-text-primary);
+--color-text-light-subtitle: var(--q-text-secondary);
+--color-text-light-body: var(--q-text-secondary);
+--color-text-light-description: var(--q-text-tertiary);
+--color-text-light-note: var(--q-text-tertiary);
+--color-placeholder-text: var(--q-text-tertiary);
+--color-progress-bar-foreground: var(--q-accent-fill);
+--color-progress-bar-background: var(--q-stroke-control);
+--font-family: var(--q-font-text);
+--font-weight-light: 400;
+--font-weight-medium: 400;
+--font-weight-heavy: 600;
+--text-size-1: 12px;
+--text-size-3: 14px;
+--text-size-4: 14px;
+--text-size-6: 20px;
+--text-size-7: 20px;
+--text-size-9: 40px;
+--line-height-1: 16px;
+--line-height-3: 20px;
+--line-height-5: 24px;
+--line-height-6: 28px;
+--line-height-7: 28px;
+--line-height-9: 52px;
 }
-
 ._0BH1ydyFmSnUvoVK2hIc:is(.AjHMNGqS56A5oRpfyYhEz, .HpR1uGt2MH6wMkWZz8XTQ):not([data-accent-color]) {
-  color: var(--q-on-accent);
+color: var(--q-on-accent);
 }
-
 .Fur8xECXK4OVuhm8aWu3K.Fur8xECXK4OVuhm8aWu3K,
 ._3Q-2vGhBjiRG6f3OJ1ZBuB._3Q-2vGhBjiRG6f3OJ1ZBuB {
-  --achievement-progress-bar-background: var(--q-stroke-control);
-  --progress-bar-size: 3px;
+--achievement-progress-bar-background: var(--q-stroke-control);
+--progress-bar-size: 3px;
 }
-
 ._1SYKvWwSL8VCFp-KXZyjXf._1SYKvWwSL8VCFp-KXZyjXf [style*="--background"] {
-  background-color: var(--q-stroke-control);
+background-color: var(--q-stroke-control);
 }
-
 :focus-visible {
-  outline: 2px solid var(--q-focus-outer);
-  outline-offset: 1px;
-  box-shadow: 0 0 0 1px var(--q-focus-inner);
+outline: 2px solid var(--q-focus-outer);
+outline-offset: 1px;
+box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
-
 html :is(div, a, span, button, img):focus:focus-visible {
-  outline: 2px solid var(--q-focus-outer);
-  outline-offset: 1px;
-  box-shadow: 0 0 0 1px var(--q-focus-inner);
+outline: 2px solid var(--q-focus-outer);
+outline-offset: 1px;
+box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
-
 :focus-visible:is(a, button, input, select, textarea, [role="button"], [tabindex]) {
-  box-shadow: 0 0 0 1px var(--q-focus-inner);
+box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
-
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+width: 12px;
+height: 12px;
 }
-
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
-  background: transparent;
+background: transparent;
 }
-
 :root:root :not(.ChatTabs *)::-webkit-scrollbar-thumb {
-  min-height: 30px;
-  background-color: var(--q-text-disabled);
-  background-clip: padding-box;
-  border: 3px solid transparent;
-  border-radius: 6px;
-  box-shadow: none;
+min-height: 30px;
+background-color: var(--q-text-disabled);
+background-clip: padding-box;
+border: 3px solid transparent;
+border-radius: 6px;
+box-shadow: none;
 }
-
 :root:root :not(.ChatTabs *)::-webkit-scrollbar-thumb:hover {
-  background-color: var(--q-stroke-strong);
+background-color: var(--q-stroke-strong);
 }
-
 a,
 button,
 [role="button"],
 input,
 select {
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade), border-color var(--q-motion-fade), opacity var(--q-motion-fade), transform var(--q-motion-move);
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade), border-color var(--q-motion-fade), opacity var(--q-motion-fade), transform var(--q-motion-move);
 }
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-  }
+*,
+*::before,
+*::after {
+transition: none !important;
+animation: none !important;
 }
-
+}
 .windowControlButton.title-area-icon {
-  width: 46px;
-  height: 32px;
-  border-radius: 0;
-  background: transparent;
-  color: var(--q-text-secondary);
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+width: 46px;
+height: 32px;
+border-radius: 0;
+background: transparent;
+color: var(--q-text-secondary);
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
 .windowControlButton.title-area-icon:hover {
-  background: var(--q-fill-subtle-hover);
-  color: var(--q-text-primary);
+background: var(--q-fill-subtle-hover);
+color: var(--q-text-primary);
 }
-
 .windowControlButton.title-area-icon:active {
-  background: var(--q-fill-subtle-pressed);
+background: var(--q-fill-subtle-pressed);
 }
-
 .windowControlButton.title-area-icon.closeButton:hover,
 .windowControlButton.title-area-icon.closeButton:active {
-  background: var(--q-close-hover);
-  color: var(--q-on-close);
+background: var(--q-close-hover);
+color: var(--q-on-close);
 }
-
 .windowControlButton.windowControlButton.title-area-icon :is(line, rect, polyline) {
-  stroke: currentColor;
+stroke: currentColor;
 }
-
 .window_resize_grip {
-  background-image: none;
+background-image: none;
 }
-
 .friendsui-container body,
 .friendsui-container .friendListHeaderContainer,
 .friendsui-container .FriendsListContent,
 .friendsui-container .friendlistListContainer.friendlistListContainer,
 .friendsui-container .chatRoomListContainer.chatRoomListContainer {
-  background: var(--q-bg-base);
+background: var(--q-bg-base);
 }
-
 .friendsui-container .friendListHeaderContainer {
-  box-shadow: none;
+box-shadow: none;
 }
-
 .friendsui-container :is(.title-area-highlight, .singleWindowFocusBar),
 .friendsui-container :is(._1osHa9KHOmdCDNrA232z4N, ._2OoTJwlWvzvAysWOOEQaXS) {
-  display: none;
+display: none;
 }
-
 .friendsui-container .title-bar-actions.window-controls {
-  width: auto;
+width: auto;
 }
-
 .friendsui-container .currentUserContainer {
-  border-bottom: 0;
+border-bottom: 0;
 }
-
 .friendsui-container .currentUserContainer .nOdcT-MoOaXGePXLyPe0H.nOdcT-MoOaXGePXLyPe0H {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--q-text-primary);
+font-size: 18px;
+font-weight: 600;
+color: var(--q-text-primary);
 }
-
 .friendsui-container .currentUserAvatar:hover {
-  filter: none;
+filter: none;
 }
-
 .friendsui-container :is(.socialListTab.activeTab, .friendsListSectionTitle) {
-  background: var(--q-bg-base);
-  color: var(--q-text-primary);
-  border-top: 1px solid var(--q-stroke-subtle);
-  box-shadow: none;
-  font-size: 14px;
-  font-weight: 600;
-  text-transform: none;
+background: var(--q-bg-base);
+color: var(--q-text-primary);
+border-top: 1px solid var(--q-stroke-subtle);
+box-shadow: none;
+font-size: 14px;
+font-weight: 600;
+text-transform: none;
 }
-
 .friendsui-container .friendsListSectionTitle.chatSectionTitle:hover {
-  background: var(--q-fill-subtle-hover);
+background: var(--q-fill-subtle-hover);
 }
-
 .friendsui-container .groupChatSectionTitle.groupChatSectionTitle {
-  font-size: 14px;
-  font-weight: 600;
-  text-transform: none;
+font-size: 14px;
+font-weight: 600;
+text-transform: none;
 }
-
 .friendsui-container :is(.searchIconButton, .addFriendButton, .createChatRoomButton) {
-  border-radius: var(--q-radius-control);
-  transition: background-color var(--q-motion-fade);
+border-radius: var(--q-radius-control);
+transition: background-color var(--q-motion-fade);
 }
-
 .friendsui-container :is(.searchIconButton, .addFriendButton, .createChatRoomButton):hover {
-  background: var(--q-fill-subtle-hover);
+background: var(--q-fill-subtle-hover);
 }
-
 .friendsui-container .TabSearchButton.TabSearchButton:hover {
-  background: transparent;
+background: transparent;
 }
-
 .friendsui-container :is(.searchIconButton, .addFriendButton, .createChatRoomButton) svg,
 .friendsui-container .addFriendButton .SVGIcon_AddFriend.SVGIcon_AddFriend :is(.plusCircle, .friendHead, .friendBody) {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 .friendsui-container :is(.searchIconButton, .addFriendButton, .createChatRoomButton):hover svg,
 .friendsui-container .addFriendButton:hover .SVGIcon_AddFriend.SVGIcon_AddFriend :is(.plusCircle, .friendHead, .friendBody) {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 .friendsui-container .friendSearchInput.friendSearchInput {
-  color: var(--q-text-primary);
-  background: var(--q-surface-card);
-  border: 1px solid var(--q-stroke-control);
-  border-bottom-color: var(--q-stroke-strong);
-  border-radius: var(--q-radius-control);
-  box-shadow: none;
-  font-size: 14px;
+color: var(--q-text-primary);
+background: var(--q-surface-card);
+border: 1px solid var(--q-stroke-control);
+border-bottom-color: var(--q-stroke-strong);
+border-radius: var(--q-radius-control);
+box-shadow: none;
+font-size: 14px;
 }
-
 .friendsui-container .friendSearchInput.friendSearchInput:focus {
-  background: var(--q-bg-sunken);
-  border-bottom-color: var(--q-accent-fill);
+background: var(--q-bg-sunken);
+border-bottom-color: var(--q-accent-fill);
 }
-
 .friendsui-container .friendlistListContainer .friendGroup.friendGroup.friendGroup {
-  background: none;
-  border-top: 1px solid var(--q-stroke-subtle);
+background: none;
+border-top: 1px solid var(--q-stroke-subtle);
 }
-
 .friendsui-container .friendlistListContainer .listContentContainer > .friendGroup.friendGroup.friendGroup:first-child {
-  border-top: 0;
+border-top: 0;
 }
-
 .friendsui-container .friendGroup.friendGroup.friendGroup .groupName.groupName {
-  color: var(--q-text-primary);
-  font-size: 14px;
-  font-weight: 600;
+color: var(--q-text-primary);
+font-size: 14px;
+font-weight: 600;
 }
-
 .friendsui-container .friendGroup.friendGroup.friendRequests .groupName.groupName {
-  color: var(--q-caution);
+color: var(--q-caution);
 }
-
 .friendsui-container .friendGroup.friendGroup.friendGroup .groupName .groupCount.groupCount,
 .friendsui-container .ExpandPlusMinus.ExpandPlusMinus {
-  color: var(--q-text-tertiary);
+color: var(--q-text-tertiary);
 }
-
 .friendsui-container .groupName hr {
-  opacity: 0;
+opacity: 0;
 }
-
 .friendsui-container .friend.friend {
-  border-radius: var(--q-radius-control);
-  transition: background-color var(--q-motion-fade);
+border-radius: var(--q-radius-control);
+transition: background-color var(--q-motion-fade);
 }
-
 .friendsui-container .friend.friend.friendStatusHover:hover {
-  background: var(--q-fill-subtle-hover);
+background: var(--q-fill-subtle-hover);
 }
-
 .friendsui-container .friend.friend.friendStatusHover:is(:active, .Friend_ContextMenuActive) {
-  background: var(--q-fill-subtle-pressed);
+background: var(--q-fill-subtle-pressed);
 }
-
 .friendsui-container .friend .nOdcT-MoOaXGePXLyPe0H.nOdcT-MoOaXGePXLyPe0H {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 .friendsui-container .friend:is(.offline, .awayOrSnooze) .nOdcT-MoOaXGePXLyPe0H.nOdcT-MoOaXGePXLyPe0H {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 .friendsui-container .labelHolder.labelHolder.awayOrSnooze {
-  opacity: 1;
+opacity: 1;
 }
-
 .friendsui-container .friend ._2saJTAocZ9TnYXTGvnqUMC._2saJTAocZ9TnYXTGvnqUMC {
-  color: var(--q-text-tertiary);
+color: var(--q-text-tertiary);
 }
-
 .friendsui-container :is(.friend, .currentUserContainer) ._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN,
 .friendsui-container :is(.friend, .currentUserContainer) ._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN a:is(a, :hover, :active, :visited) {
-  color: var(--q-status-offline);
-  font-size: 12px;
+color: var(--q-status-offline);
+font-size: 12px;
 }
-
 .friendsui-container :is(.friend, .currentUserContainer).online ._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN,
 .friendsui-container :is(.friend, .currentUserContainer).online ._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN a:is(a, :hover, :active, :visited) {
-  color: var(--q-status-online);
+color: var(--q-status-online);
 }
-
 .friendsui-container :is(.friend, .currentUserContainer).awayOrSnooze ._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN {
-  color: var(--q-status-away);
+color: var(--q-status-away);
 }
-
 .friendsui-container :is(.friend, .currentUserContainer).ingame ._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN,
 .friendsui-container :is(.friend, .currentUserContainer).ingame ._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN a:is(a, :hover, :active, :visited) {
-  color: var(--q-status-ingame);
+color: var(--q-status-ingame);
 }
-
 .friendsui-container .friend.ingame ._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN._2Ri005Wg_uXDTa71kdRbcN:not(._1cB0qtF0paHWWyj1XNcnbG) {
-  color: var(--q-text-tertiary);
+color: var(--q-text-tertiary);
 }
-
 .friendsui-container .nibodjvvrm86uCfnnAn4g ._3h-QRJGxnVOIExtHD1R0f2._3h-QRJGxnVOIExtHD1R0f2 {
-  border-radius: var(--q-radius-control);
-  box-shadow: none;
+border-radius: var(--q-radius-control);
+box-shadow: none;
 }
-
 .friendsui-container .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe._3xUpb5DWXPFNcHHIcv-9pe {
-  top: auto;
-  bottom: -2px;
-  inset-inline-end: -2px;
-  z-index: 2;
-  width: 8px;
-  height: 8px;
-  border: 2px solid var(--q-bg-base);
-  border-radius: 50%;
-  background: var(--q-status-online);
-  -webkit-mask: none;
-  opacity: 1;
+top: auto;
+bottom: -2px;
+inset-inline-end: -2px;
+z-index: 2;
+width: 8px;
+height: 8px;
+border: 2px solid var(--q-bg-base);
+border-radius: 50%;
+background: var(--q-status-online);
+-webkit-mask: none;
+opacity: 1;
 }
-
 .friendsui-container .nibodjvvrm86uCfnnAn4g.ingame ._3xUpb5DWXPFNcHHIcv-9pe._3xUpb5DWXPFNcHHIcv-9pe {
-  background: var(--q-status-ingame);
+background: var(--q-status-ingame);
 }
-
 .friendsui-container .nibodjvvrm86uCfnnAn4g.offline ._3xUpb5DWXPFNcHHIcv-9pe._3xUpb5DWXPFNcHHIcv-9pe {
-  background: var(--q-bg-base);
-  box-shadow: inset 0 0 0 2px var(--q-status-offline);
+background: var(--q-bg-base);
+box-shadow: inset 0 0 0 2px var(--q-status-offline);
 }
-
 .friendsui-container .nibodjvvrm86uCfnnAn4g.awayOrSnooze ._3xUpb5DWXPFNcHHIcv-9pe._3xUpb5DWXPFNcHHIcv-9pe {
-  background: radial-gradient(circle at 1px 1px, var(--q-bg-base) 4px, var(--q-status-away) 4.5px);
+background: radial-gradient(circle at 1px 1px, var(--q-bg-base) 4px, var(--q-status-away) 4.5px);
 }
-
 .friendsui-container .FriendInGameIcon img {
-  border-radius: var(--q-radius-control);
-  box-shadow: none;
+border-radius: var(--q-radius-control);
+box-shadow: none;
 }
-
 .friendsui-container :is(.dropTargetBox, .quickAccessFriendsMessage) {
-  color: var(--q-accent-text);
-  border-color: var(--q-accent-fill);
-  border-radius: var(--q-radius-control);
+color: var(--q-accent-text);
+border-color: var(--q-accent-fill);
+border-radius: var(--q-radius-control);
 }
-
 .friendsui-container .friendListFooter {
-  background: var(--q-bg-base);
-  box-shadow: none;
+background: var(--q-bg-base);
+box-shadow: none;
 }
-
 .friendsui-container .ChatRoomList .ChatRoomList_Empty {
-  color: var(--q-text-tertiary);
+color: var(--q-text-tertiary);
 }
-
 .friendsui-container .ChatRoomList_Empty a {
-  color: var(--q-accent-text);
+color: var(--q-accent-text);
 }
-
 .friendsui-container .ChatRoomListGroupItem.ChatRoomListGroupItem.expanded {
-  background: var(--q-surface-card);
-  border-radius: var(--q-radius-control);
-  box-shadow: none;
+background: var(--q-surface-card);
+border-radius: var(--q-radius-control);
+box-shadow: none;
 }
-
 .friendsui-container .ChatRoomListGroupItem.ChatRoomListGroupItem:hover .ChatRoomListGroupItem_header {
-  background: var(--q-fill-subtle-hover);
-  border-radius: var(--q-radius-control);
+background: var(--q-fill-subtle-hover);
+border-radius: var(--q-radius-control);
 }
-
 .friendsui-container .ChatRoomListGroupItem.ChatRoomListGroupItem .chatRoomName {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 .friendsui-container .ChatRoomListGroupItem .openGroupButton:hover {
-  background: var(--q-fill-subtle-hover);
+background: var(--q-fill-subtle-hover);
 }
-
 .friendsui-container .ChatRoomListGroupItem.ShowAllChannels .detailsView {
-  background: var(--q-bg-sunken);
-  border-bottom-color: var(--q-stroke-subtle);
+background: var(--q-bg-sunken);
+border-bottom-color: var(--q-stroke-subtle);
 }
-
 .friendsui-container :is(.ChatRoomListGroupItem, .unreadFriend) .FriendMessageCount,
 .friendsui-container .friendRequestButton .requestsNumber {
-  color: var(--q-on-accent);
-  background: var(--q-accent-fill);
-  border-radius: 8px;
-  box-shadow: none;
+color: var(--q-on-accent);
+background: var(--q-accent-fill);
+border-radius: 8px;
+box-shadow: none;
 }
-
 .friendsui-container .ChatUnreadMessageIndicator.ChatUnreadMessageIndicator.ChatUnreadMessageIndicator {
-  background: none;
+background: none;
 }
-
 .friendsui-container .ChatUnreadMessageIndicator.ChatUnreadMessageIndicator:not(.UnreadMention) .chatUnreadCircle {
-  background: var(--q-accent-fill);
-  box-shadow: none;
+background: var(--q-accent-fill);
+box-shadow: none;
 }
-
 .friendsui-container button.DialogButton.DialogButton {
-  color: var(--q-text-primary);
-  background: var(--q-surface-card);
-  border-radius: var(--q-radius-control);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  text-shadow: none;
+color: var(--q-text-primary);
+background: var(--q-surface-card);
+border-radius: var(--q-radius-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+text-shadow: none;
 }
-
 .friendsui-container button.DialogButton.DialogButton.DialogButton:enabled:hover {
-  background: var(--q-surface-hover);
+background: var(--q-surface-hover);
 }
-
 .friendsui-container button.DialogButton.DialogButton.DialogButton:enabled:active {
-  background: var(--q-surface-pressed);
+background: var(--q-surface-pressed);
 }
-
 .friendsui-container button.DialogButton.DialogButton.Primary {
-  color: var(--q-on-accent);
-  background: var(--q-accent-fill);
-  box-shadow: none;
+color: var(--q-on-accent);
+background: var(--q-accent-fill);
+box-shadow: none;
 }
-
 .friendsui-container button.DialogButton.DialogButton.DialogButton.Primary:enabled:hover {
-  color: var(--q-on-accent);
-  background: var(--q-accent-fill-hover);
+color: var(--q-on-accent);
+background: var(--q-accent-fill-hover);
 }
-
 .friendsui-container button.DialogButton::before {
-  box-shadow: none;
+box-shadow: none;
 }
-
 .friendsui-container :is(.friendlistListContainer, .ChatRoomList, div, textarea)::-webkit-scrollbar-thumb {
-  background-color: var(--q-stroke-control);
+background-color: var(--q-stroke-control);
 }
-
 .friendsui-container :is(.friendlistListContainer, .ChatRoomList, div, textarea):hover::-webkit-scrollbar-thumb:hover {
-  background-color: var(--q-stroke-strong);
+background-color: var(--q-stroke-strong);
 }
-
 @media (forced-colors: active) {
-  .friendsui-container .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe._3xUpb5DWXPFNcHHIcv-9pe {
-    forced-color-adjust: none;
-    border-color: Canvas;
-    outline: 1px solid CanvasText;
-  }
-
-  .friendsui-container .friend.friend.friendStatusHover:hover {
-    outline: 1px solid Highlight;
-    outline-offset: -1px;
-  }
+.friendsui-container .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe._3xUpb5DWXPFNcHHIcv-9pe {
+forced-color-adjust: none;
+border-color: Canvas;
+outline: 1px solid CanvasText;
 }
-
+.friendsui-container .friend.friend.friendStatusHover:hover {
+outline: 1px solid Highlight;
+outline-offset: -1px;
+}
+}
 .friendsui-container .groupName .ExpandPlusMinus.ExpandPlusMinus {
-  flex: none;
-  align-self: center;
-  width: 10px;
-  height: 10px;
-  margin: 0 3px 0 2px;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 3.5L5.5 8L10 12.5' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
-  transform: rotate(90deg);
+flex: none;
+align-self: center;
+width: 10px;
+height: 10px;
+margin: 0 3px 0 2px;
+background: currentColor;
+-webkit-mask: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 3.5L5.5 8L10 12.5' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+transform: rotate(90deg);
 }
-
 .friendsui-container .groupName.Collapsed .ExpandPlusMinus.ExpandPlusMinus {
-  transform: rotate(-90deg);
+transform: rotate(-90deg);
 }
-
 .friendsui-container .ExpandPlusMinus svg,
 .friendsui-container .ToggleGroupChatList svg > * {
-  visibility: hidden;
+visibility: hidden;
 }
-
 .friendsui-container .ToggleGroupChatList.ToggleGroupChatList {
-  display: flex;
-  align-items: center;
-  padding: 0 3px 0 2px;
+display: flex;
+align-items: center;
+padding: 0 3px 0 2px;
 }
-
 .friendsui-container .ToggleGroupChatList svg {
-  width: 10px;
-  height: 10px;
-  background: var(--q-text-tertiary);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 3.5L5.5 8L10 12.5' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+width: 10px;
+height: 10px;
+background: var(--q-text-tertiary);
+-webkit-mask: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 3.5L5.5 8L10 12.5' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
 }
-
 .friendsui-container .createChatRoomButton .Bubble {
-  fill: none;
-  stroke: currentColor;
+fill: none;
+stroke: currentColor;
 }
-
 .friendsui-container .createChatRoomButton line {
-  stroke: currentColor;
+stroke: currentColor;
 }
-
 .friendsui-container .titleBarContainer.ChatTabs {
-  background: var(--q-bg-base);
-  border-color: transparent;
-  box-shadow: none;
+background: var(--q-bg-base);
+border-color: transparent;
+box-shadow: none;
 }
-
 .friendsui-container ._2XZq-_f6npaQdAgeRzKIkz {
-  border-radius: var(--q-radius-overlay) var(--q-radius-overlay) 0 0;
-  transition: background-color var(--q-motion-fade);
+border-radius: var(--q-radius-overlay) var(--q-radius-overlay) 0 0;
+transition: background-color var(--q-motion-fade);
 }
-
 .friendsui-container ._2XZq-_f6npaQdAgeRzKIkz:hover {
-  background: var(--q-fill-subtle-hover);
+background: var(--q-fill-subtle-hover);
 }
-
 .friendsui-container ._2XZq-_f6npaQdAgeRzKIkz.Yd-DsWkYiFiYwpci--Yk_.Yd-DsWkYiFiYwpci--Yk_ {
-  background: var(--q-bg-layer);
+background: var(--q-bg-layer);
 }
-
 .friendsui-container ._2XZq-_f6npaQdAgeRzKIkz::before,
 .friendsui-container ._2XZq-_f6npaQdAgeRzKIkz:last-of-type::after {
-  background: var(--q-stroke-control);
+background: var(--q-stroke-control);
 }
-
 .friendsui-container ._2XZq-_f6npaQdAgeRzKIkz .friend.friend:hover {
-  background: none;
+background: none;
 }
-
 .friendsui-container ._2XZq-_f6npaQdAgeRzKIkz .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe._3xUpb5DWXPFNcHHIcv-9pe {
-  border-color: var(--q-bg-layer);
+border-color: var(--q-bg-layer);
 }
-
 .friendsui-container ._1JXI4j2_xSpVK1YjyEuebr {
-  border-radius: var(--q-radius-control);
+border-radius: var(--q-radius-control);
 }
-
 .friendsui-container ._1JXI4j2_xSpVK1YjyEuebr:hover {
-  background: var(--q-fill-subtle-hover);
+background: var(--q-fill-subtle-hover);
 }
-
 .friendsui-container ._2XZq-_f6npaQdAgeRzKIkz ._1JXI4j2_xSpVK1YjyEuebr svg {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 .friendsui-container :is(.chatDialogs, .chatWindow.chatWindow, .chatWindow .chatEntry) {
-  background: var(--q-bg-layer);
+background: var(--q-bg-layer);
 }
-
 .friendsui-container .chatWindow .chatHeader {
-  background: none;
+background: none;
 }
-
 .friendsui-container .chatWindow {
-  color: var(--q-text-primary);
-  font-family: var(--q-font-text);
+color: var(--q-text-primary);
+font-family: var(--q-font-text);
 }
-
 .friendsui-container .ChatSpeaker .speakerStatus.speakerStatus {
-  visibility: hidden;
+visibility: hidden;
 }
-
 .friendsui-container .ChatSpeaker .nOdcT-MoOaXGePXLyPe0H.nOdcT-MoOaXGePXLyPe0H,
 .friendsui-container .ChatSpeaker.ChatRoomSpeaker .speaker .speakerName.speakerName {
-  color: var(--q-text-primary);
-  font-weight: 600;
+color: var(--q-text-primary);
+font-weight: 600;
 }
-
 .friendsui-container .ChatSpeaker.isCurrentUser .nOdcT-MoOaXGePXLyPe0H.nOdcT-MoOaXGePXLyPe0H,
 .friendsui-container .ChatSpeaker.ChatRoomSpeaker.isCurrentUser .speaker .speakerName.speakerName {
-  color: var(--q-accent-text);
+color: var(--q-accent-text);
 }
-
 .friendsui-container .chatWindow .msg.msg .msgText {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 .friendsui-container .LoadingOlderMessages span,
 .friendsui-container .chatWindow .msg.serverMsg.serverMsg .msgText,
 .friendsui-container :is(.speakerTimeStamp, .msg .FriendChatTimeStamp),
 .friendsui-container .chatWindow .msg.timeDivision {
-  color: var(--q-text-tertiary);
-  font-size: 12px;
+color: var(--q-text-tertiary);
+font-size: 12px;
 }
-
 .friendsui-container .ChatMessageBlock.SingletonMsg .FriendChatTimeStamp {
-  background: var(--q-bg-layer);
+background: var(--q-bg-layer);
 }
-
 .friendsui-container .msg .FriendChatTimeStamp {
-  border-top-color: var(--q-stroke-control);
+border-top-color: var(--q-stroke-control);
 }
-
 .friendsui-container .timeDivision :is(.horizDivider, .preHorizDivider) {
-  background: var(--q-stroke-control);
+background: var(--q-stroke-control);
 }
-
 .friendsui-container .chatWindow .msg.timeDivision.new_messages {
-  color: var(--q-accent-text);
+color: var(--q-accent-text);
 }
-
 .friendsui-container .msg .msgText a,
 .friendsui-container .msg .msgText a:hover {
-  color: var(--q-accent-text);
-  border-bottom-color: currentColor;
+color: var(--q-accent-text);
+border-bottom-color: currentColor;
 }
-
 .friendsui-container .msg.msg :is(.ChatMessageOpenGraph, .SteamPublishedFile, .CommunityBroadcastWatch, .TradeOfferInvite),
 .friendsui-container .chatRoomInviteInline.msg,
 .friendsui-container .ChatMessageInvite.ChatMessageInvite.ChatMessageInvite {
-  color: var(--q-text-secondary);
-  background: var(--q-surface-card);
-  border-radius: var(--q-radius-overlay);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+color: var(--q-text-secondary);
+background: var(--q-surface-card);
+border-radius: var(--q-radius-overlay);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
 }
-
 .friendsui-container .msg.msg .ChatMessageOpenGraph_Title {
-  color: var(--q-accent-text);
+color: var(--q-accent-text);
 }
-
 .friendsui-container .msg.msg .OpenGraphMessageURL {
-  color: var(--q-text-tertiary);
-  background: none;
+color: var(--q-text-tertiary);
+background: none;
 }
-
 .friendsui-container .ChatMessageInvite.ChatMessageInvite .groupName {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
 }
-
 .friendsui-container .ChatMessageErrorSendingAlert,
 .friendsui-container .chatWindow .msg.isCurrentUser.ChatMessageErrorSending .msgText {
-  color: var(--q-critical);
+color: var(--q-critical);
 }
-
 .friendsui-container ._3Ule3rolhZJiBN4yNNtk1s {
-  background: var(--q-surface-card);
-  border: 1px solid var(--q-stroke-control);
-  border-bottom-color: var(--q-stroke-strong);
-  border-radius: var(--q-radius-control);
-  box-shadow: none;
-  box-sizing: border-box;
+background: var(--q-surface-card);
+border: 1px solid var(--q-stroke-control);
+border-bottom-color: var(--q-stroke-strong);
+border-radius: var(--q-radius-control);
+box-shadow: none;
+box-sizing: border-box;
 }
-
 .friendsui-container ._3Ule3rolhZJiBN4yNNtk1s:focus-within {
-  background: var(--q-bg-sunken);
-  border-bottom-color: var(--q-accent-fill);
+background: var(--q-bg-sunken);
+border-bottom-color: var(--q-accent-fill);
 }
-
 .friendsui-container ._3Ule3rolhZJiBN4yNNtk1s ._113iuw_HlE_qSgt9cGWCSv {
-  color: var(--q-text-primary);
-  font-family: var(--q-font-text);
+color: var(--q-text-primary);
+font-family: var(--q-font-text);
 }
-
 .friendsui-container ._3Ule3rolhZJiBN4yNNtk1s ._113iuw_HlE_qSgt9cGWCSv._113iuw_HlE_qSgt9cGWCSv:focus {
-  outline: none;
-  box-shadow: none;
+outline: none;
+box-shadow: none;
 }
-
 .friendsui-container ._3Ule3rolhZJiBN4yNNtk1s ._113iuw_HlE_qSgt9cGWCSv::placeholder {
-  color: var(--q-text-tertiary);
+color: var(--q-text-tertiary);
 }
-
 .friendsui-container ._2WfNoLBdfKwyutA6ho4aSH,
 .friendsui-container .ChatMessageEntryVoice.ChatMessageEntryVoice {
-  background: none;
-  border-color: transparent;
-  box-shadow: none;
+background: none;
+border-color: transparent;
+box-shadow: none;
 }
-
 .friendsui-container .RVIs84dAE6wHcjH9tkinc.RVIs84dAE6wHcjH9tkinc.RVIs84dAE6wHcjH9tkinc,
 .friendsui-container .VoiceToggle.VoiceToggle {
-  color: var(--q-text-secondary);
-  background: transparent;
-  border-color: transparent;
-  border-radius: var(--q-radius-control);
-  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
+color: var(--q-text-secondary);
+background: transparent;
+border-color: transparent;
+border-radius: var(--q-radius-control);
+transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
-
 .friendsui-container .RVIs84dAE6wHcjH9tkinc.RVIs84dAE6wHcjH9tkinc.RVIs84dAE6wHcjH9tkinc svg {
-  color: inherit;
+color: inherit;
 }
-
 .friendsui-container .RVIs84dAE6wHcjH9tkinc.RVIs84dAE6wHcjH9tkinc.RVIs84dAE6wHcjH9tkinc:hover,
 .friendsui-container .VoiceToggle.VoiceToggle:hover {
-  color: var(--q-text-primary);
-  background: var(--q-fill-subtle-hover);
+color: var(--q-text-primary);
+background: var(--q-fill-subtle-hover);
 }
-
 .friendsui-container ._3Ule3rolhZJiBN4yNNtk1s .RVIs84dAE6wHcjH9tkinc.RVIs84dAE6wHcjH9tkinc:not(.jaQN2IyN4P8LZXJ6P11qy) {
-  color: var(--q-accent-text);
+color: var(--q-accent-text);
 }
-
 .friendsui-container .RVIs84dAE6wHcjH9tkinc.RVIs84dAE6wHcjH9tkinc.RVIs84dAE6wHcjH9tkinc.jaQN2IyN4P8LZXJ6P11qy {
-  color: var(--q-text-disabled);
-  background: transparent;
+color: var(--q-text-disabled);
+background: transparent;
 }
-
 .friendsui-container .ChatMessageEntryVoice.ChatMessageEntryVoice :is(.VoiceToggle, .buttonsContainer) {
-  border-color: transparent;
+border-color: transparent;
 }
-
 .friendsui-container ._5BtHMjT9usALaSWHGugdV {
-  background: none;
+background: none;
 }
-
 .friendsui-container ._5BtHMjT9usALaSWHGugdV .u5Kx6dkUppvb-1qV4IIuy {
-  background: var(--q-accent-fill);
-  animation: none;
+background: var(--q-accent-fill);
+animation: none;
 }
-
 .friendsui-container .inviteAnotherFriendButton svg {
-  color: var(--q-text-secondary);
+color: var(--q-text-secondary);
 }
-
 .friendsui-container .inviteAnotherFriendButton {
-  background: var(--q-surface-card);
-  border-radius: var(--q-radius-control);
+background: var(--q-surface-card);
+border-radius: var(--q-radius-control);
 }
-
 .friendsui-container .inviteAnotherFriendButton:hover {
-  background: var(--q-surface-hover);
+background: var(--q-surface-hover);
 }
-
 .friendsui-container .FriendChatTypingNotification {
-  color: var(--q-text-tertiary);
-  background: var(--q-bg-layer);
+color: var(--q-text-tertiary);
+background: var(--q-bg-layer);
 }
-
 .friendsui-container .ScrollToBottomButton > span {
-  color: var(--q-text-primary);
-  background: var(--q-surface-raised);
-  box-shadow: var(--q-shadow-overlay);
+color: var(--q-text-primary);
+background: var(--q-surface-raised);
+box-shadow: var(--q-shadow-overlay);
 }
-
 .friendsui-container :is(.chatRoomGroupHeader, .chatRoomGroupNavColumn, .chatRoomMembers, .MemberListColumn) {
-  background: var(--q-bg-base);
-  border-color: var(--q-stroke-subtle);
+background: var(--q-bg-base);
+border-color: var(--q-stroke-subtle);
 }
-
 .friendsui-container :is(.chatRoomTextChannel, .chatRoomVoiceChannel) {
-  border-radius: var(--q-radius-control);
+border-radius: var(--q-radius-control);
 }
-
 .friendsui-container .chatRoomTextChannel.chatRoomTextChannel:hover {
-  background: var(--q-fill-subtle-hover);
+background: var(--q-fill-subtle-hover);
 }
-
 .friendsui-container .chatRoomTextChannel.chatRoomTextChannel.ActiveTextChannel {
-  color: var(--q-text-primary);
-  background: var(--q-surface-hover);
+color: var(--q-text-primary);
+background: var(--q-surface-hover);
 }
-
 .friendsui-container .chatRoomGroupHeaderName {
-  color: var(--q-text-primary);
+color: var(--q-text-primary);
+}
+.FullModalOverlay .DialogContent.DialogContent._DialogLayout {
+background: var(--q-surface-raised);
+border: 1px solid var(--q-stroke-subtle);
+border-radius: var(--q-radius-overlay);
+box-shadow: var(--q-shadow-overlay);
+}
+.FullModalOverlay :is(.ModalPosition, .ModalPosition_Content) {
+border-radius: var(--q-radius-overlay);
+box-shadow: none;
+}
+.FullModalOverlay :is(.ModalPosition_TopBar, .title-area-highlight) {
+display: none;
+}
+.FullModalOverlay .DialogHeader.DialogHeader.DialogHeader {
+color: var(--q-text-primary);
+font: 600 20px/28px var(--q-font-text);
+letter-spacing: normal;
+text-transform: none;
+}
+.FullModalOverlay .DialogBodyText.DialogBodyText {
+color: var(--q-text-secondary);
+font: 400 14px/20px var(--q-font-text);
 }

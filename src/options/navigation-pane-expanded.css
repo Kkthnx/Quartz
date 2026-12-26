@@ -1,0 +1,6 @@
+/* Keeps the navigation pane open at every window size. */
+:root:root {
+  --q-nav-pane: var(--q-nav-pane-expanded);
+  --q-nav-label: 14px;
+  --q-nav-end: 12px;
+}

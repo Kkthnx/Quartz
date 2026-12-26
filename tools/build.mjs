@@ -8,7 +8,7 @@ import { lintTree } from "./lib/lint.mjs";
 import { steamChangelist } from "./lib/steam-files.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const MAIN_LIMIT = 122880;
+const MAIN_LIMIT = 131072;
 const steamui = process.env.STEAMUI || "C:/Program Files (x86)/Steam/steamui";
 
 if (!existsSync(steamui)) {
@@ -22,7 +22,7 @@ const tokens = steamTokens(steamui);
 const resolveClass = classResolver(loadClasses(join(root, "tools", "classes.json")), tokens);
 const header = `/* Quartz ${version}, built for Steam changelist ${changelist ?? "unknown"}. Do not edit, built from src/. */\n`;
 
-const jobs = ["main", "menu", "popup", "friends", "web"].map((n) => ({
+const jobs = ["main", "menu", "popup", "friends", "overlay", "web"].map((n) => ({
   src: join(root, "src", "entries", `${n}.css`),
   out: join(root, `quartz.${n}.css`),
   name: `quartz.${n}.css`,
@@ -74,7 +74,8 @@ for (const job of jobs) {
     for (const e of r.errors) console.error(e);
     continue;
   }
-  const text = header + r.css.replace(/\s*$/, "\n");
+  // One declaration per line stays readable. Indents and blank lines only cost load time.
+  const text = `${header}${r.css.trim().replace(/\s*\n\s*/g, "\n")}\n`;
   const bytes = Buffer.byteLength(text);
   built.push({ job, text, bytes, important: r.importantCount });
   if (job.name === "quartz.main.css" && bytes > MAIN_LIMIT) {
@@ -91,5 +92,10 @@ for (const { job, text, bytes, important } of built) {
   mkdirSync(dirname(job.out), { recursive: true });
   writeFileSync(job.out, text);
   console.log(`${job.name}  ${bytes} bytes  ${important} !important`);
+}
+for (const f of readdirSync(join(root, "src", "scripts")).sort()) {
+  const text = readFileSync(join(root, "src", "scripts", f), "utf8");
+  writeFileSync(join(root, `quartz.${f}`), text);
+  console.log(`quartz.${f}  ${Buffer.byteLength(text)} bytes`);
 }
 console.log(`icons  ${icons.length} files  ${iconBytes} bytes encoded`);

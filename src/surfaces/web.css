@@ -38,10 +38,12 @@ body[class][class]:not(.seasonal_sale, .has_profile_background, .profile_page) {
 }
 
 body[class],
-body[class] :is(p, a, span, div, td, li, h1, h2, h3, h4, input, textarea, button, label):not([style*="font-family"], .fa, svg *) {
+body[class] :is(p, a, b, strong, i, em, span, div, td, li, h1, h2, h3, h4, input, textarea, button, label):not([style*="font-family"], .fa, svg *) {
   font-family: var(--q-font-text);
 }
 
+.page_header_ctn.search[class],
+.apphub_HeaderBottomBG[class],
 .game_page_background_ctn.game,
 .game_background_lighten.game_background_lighten,
 .game_background_glow.game_background_glow {
@@ -67,7 +69,7 @@ body[class] :is(p, a, span, div, td, li, h1, h2, h3, h4, input, textarea, button
 
 /* Steam colors the link and a span inside it. The light blue one sets its text with an
    important rule, so this has to as well. */
-:is(.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class] {
+:is(.btnv6_blue_hoverfade, .queue_menu_arrow, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class] {
   background: var(--q-fill-control);
   color: var(--q-text-primary) !important;
   border: 0;
@@ -76,12 +78,12 @@ body[class] :is(p, a, span, div, td, li, h1, h2, h3, h4, input, textarea, button
   text-shadow: none;
 }
 
-:is(.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class] > span {
+:is(.btnv6_blue_hoverfade, .queue_menu_arrow, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class] > span {
   background: none;
   color: inherit;
 }
 
-:is(.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class]:hover:not(.btn_disabled) {
+:is(.btnv6_blue_hoverfade, .queue_menu_arrow, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class]:hover:not(.btn_disabled) {
   background: var(--q-fill-control-hover);
   color: var(--q-text-primary);
 }
@@ -135,6 +137,86 @@ body[class] :is(p, a, span, div, td, li, h1, h2, h3, h4, input, textarea, button
   color: var(--q-text-primary);
 }
 
+/* Small print on a game's page. Steam tints it blue and shouts the labels. */
+:is(.blockbg, .blockbg a, .glance_ctn .subtitle, .glance_ctn .date, .glance_tags_label, .glance_ctn .responsive_hidden, .details_block, .details_block b, .block_title, .ellipsis, .game_area_dlc_name, .dlc_footer_element, .game_area_sys_req li, .game_area_sys_req strong, .hours_played)[class][class] {
+  color: var(--q-text-tertiary);
+}
+
+.blockbg a[href][href] {
+  color: var(--q-text-tertiary);
+}
+
+:is(.glance_ctn .subtitle, .details_block b, .game_area_sys_req strong, .dlc_footer_element, .pulldown)[class][class],
+.details_block b,
+.game_area_sys_req strong {
+  text-transform: none;
+}
+
+:is(.game_description_snippet, .game_area_dlc_name, .review_control_didyouenjoy, .controltext)[class][class] {
+  color: var(--q-text-secondary);
+}
+
+:is(.glance_ctn, .details_block, .blockbg) a[href]:hover {
+  color: var(--q-text-primary);
+}
+
+.game_area_description .bb_tag[class][class] {
+  color: var(--q-text-primary);
+}
+
+/* Link rows and the achievement strip in the right column. */
+.details_block .linkbar[class][class],
+.game_area_details_specs_ctn .linkbar[class][class] {
+  background: var(--q-fill-control);
+  border-radius: var(--q-radius-control);
+}
+
+.details_block .linkbar[class][class]:hover {
+  background: var(--q-fill-control-hover);
+}
+
+#achievement_block[class] {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-overlay);
+}
+
+/* System requirement tabs, and the fade that opens a long description. */
+.sysreq_tabs[class] {
+  background: none;
+  border-bottom: 1px solid var(--q-stroke-subtle);
+}
+
+.sysreq_tabs .sysreq_tab[class] {
+  color: var(--q-text-secondary);
+  background: none;
+  border-radius: var(--q-radius-control);
+}
+
+.sysreq_tabs .sysreq_tab[class].active {
+  color: var(--q-text-primary);
+  background: var(--q-fill-control);
+}
+
+.game_page_autocollapse_readmore[class][class] {
+  color: var(--q-accent-text);
+  background: none;
+  text-transform: none;
+}
+
+.game_page_autocollapse_ctn .game_page_autocollapse_fade[class] {
+  background: linear-gradient(transparent, var(--q-bg-layer));
+}
+
+/* The search button at the end of the store's text box. */
+[role="navigation"] form[role="search"] button {
+  background: var(--q-accent-fill);
+  color: var(--q-on-accent);
+}
+
+[role="navigation"] form[role="search"] button:hover {
+  background: var(--q-accent-fill-hover);
+}
+
 /* Lists on the store front and search. */
 :is(.ctn_background, .tab_item, .search_result_row, .tab_preview_container, .home_tabs_content)[class] {
   background-image: none;
@@ -143,6 +225,14 @@ body[class] :is(p, a, span, div, td, li, h1, h2, h3, h4, input, textarea, button
 
 :is(.tab_item, .search_result_row)[class]:is(:hover, .focus) {
   background-color: var(--q-surface-hover);
+}
+
+.search_result_row .title[class] {
+  color: var(--q-text-primary);
+}
+
+.search_result_row :is(.search_released, .discount_original_price)[class] {
+  color: var(--q-text-tertiary);
 }
 
 .home_section_title_text[class] {
@@ -184,6 +274,70 @@ body[class] :is(p, a, span, div, td, li, h1, h2, h3, h4, input, textarea, button
 
 .forum_topic[class][class]:hover {
   background: var(--q-surface-hover);
+}
+
+:is(.apphub_StoreInfoHeader, .apphub_CardContentAuthorBlock, .apphub_CardContentDiscussionType)[class][class] {
+  border-color: var(--q-stroke-subtle);
+}
+
+.apphub_CardContentGuideTitle[class][class] {
+  background: var(--q-surface-card);
+}
+
+:is(.commentthread_pagelinks, .forum_paging_pagelink, .forum_paging_summary, .forum_paging_summary span)[class],
+.forum_paging_summary span {
+  color: var(--q-text-tertiary);
+}
+
+:is(.forum_topic_reply_count, .forum_topic_award_count)[class] {
+  color: var(--q-text-secondary);
+}
+
+/* The right column of a discussion list. Steam's search box and chosen forum are blue images. */
+.discussionSearchTextContainer[class] {
+  background: var(--q-fill-control);
+  border-bottom: 1px solid var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+}
+
+.discussionSearchTextContainer[class]::before,
+.discussionSearchTextContainer[class]::after {
+  background: none;
+}
+
+input.discussionSearchText[class] {
+  color: var(--q-text-primary);
+  font-style: normal;
+}
+
+:is(.rightcol_minor_text, .rightbox_list_header, .rightbox_list_header .forum_list_name)[class][class] {
+  color: var(--q-text-tertiary);
+  text-transform: none;
+}
+
+.rightbox .rule[class] {
+  background: var(--q-stroke-subtle);
+}
+
+.rightbox_list_option.selected[class],
+.rightbox_list_option.selected[class] :is(div, .rightbox_list_option_content) {
+  background-image: none;
+}
+
+.rightbox_list_option.selected[class] {
+  background-color: var(--q-surface-hover);
+  box-shadow: -8px 0 0 var(--q-surface-hover), -11px 0 0 var(--q-accent-fill);
+}
+
+/* The page that asks before it shows a game you filtered out. */
+.contentcheck_desc_ctn[class] {
+  background: var(--q-surface-card);
+  border-color: var(--q-stroke-subtle);
+  border-radius: var(--q-radius-overlay);
+}
+
+.contentcheck_linebreak[class] {
+  border-color: var(--q-stroke-subtle);
 }
 
 #footer[class] {

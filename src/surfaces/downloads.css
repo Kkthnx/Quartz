@@ -36,8 +36,8 @@
 
 /* Graph stats. The figure key is repeated to outweigh Steam's 12px bold. */
 [q="GraphAndStats.LegendText"][q="GraphAndStats.LegendText"][q="GraphAndStats.LegendText"] {
-  font-size: 12px;
-  font-weight: 400;
+  font: 400 12px/16px var(--q-font-text);
+  letter-spacing: normal;
   text-transform: none;
   color: var(--q-text-secondary);
 }
@@ -214,6 +214,11 @@
 /* The most a row button needs beaten is 0,7,0, for remove on hover in an active row. One rule
    at that weight reads custom properties and the states only change those. */
 [q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"].DialogButton:is(:enabled, :disabled) {
+  box-sizing: content-box;
+  width: var(--q-row-button-size, 20px);
+  height: var(--q-row-button-size, 20px);
+  min-height: 0;
+  padding: 8px;
   color: var(--q-row-button-fg);
   background: var(--q-row-button-bg);
   box-shadow: var(--q-row-button-edge);
@@ -234,6 +239,10 @@
 
 [q="SectionItem"] [q="DownloadsPage.Button"]:active {
   --q-row-button-bg: var(--q-surface-pressed);
+}
+
+[q="SectionItem"] [q="DownloadsPage.RemoveFromQueue"] {
+  --q-row-button-size: 12px;
 }
 
 /* Accent goes to Resume and Update now. Steam gives these buttons no class and translates the

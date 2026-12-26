@@ -1,0 +1,93 @@
+/* Notifications. Steam draws these windows, and the overlay, on a clear surface. An opaque page
+   would fill the toast's corners and hide the game. */
+html,
+body {
+  background-color: transparent;
+}
+
+[q="Toast.Popup"] {
+  background: var(--q-surface-raised);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+}
+
+/* Steam fades this layer in on hover. */
+[q="Toast.Popup"]::before {
+  background: var(--q-fill-subtle-hover);
+  border-radius: inherit;
+}
+
+/* The large Steam logo behind the text. */
+[q="Toast.Popup"] [q="Toast.Background"] {
+  display: none;
+}
+
+/* Two copies of the same layout, one for each of Steam's toast windows. */
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) {
+  font-family: var(--q-font-text);
+}
+
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) :is([q="Toast.Title"], [q="Toast.TitleAlt"], [q="Toast.SubText"], [q="Toast.SubTextAlt"], [q="Toast.Timestamp"], [q="Toast.TimestampAlt"]) {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--q-text-secondary);
+}
+
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) :is([q="Toast.Icon"], [q="Toast.IconAlt"]) {
+  color: var(--q-text-secondary);
+  fill: var(--q-text-secondary);
+}
+
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) :is([q="Toast.Description"], [q="Toast.DescriptionAlt"]) {
+  font-size: 12px;
+  color: var(--q-text-primary);
+}
+
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) :is([q="Toast.Count"], [q="Toast.CountAlt"]) {
+  color: var(--q-on-accent);
+  background-color: var(--q-accent-fill);
+}
+
+/* Friends. The name takes the same status colors as the friends list. */
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) :is([q="Toast.Ingame"], [q="Toast.IngameAlt"], [q="Toast.Online"], [q="Toast.OnlineAlt"], [q="Toast.MessageUser"]) {
+  font-family: var(--q-font-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) :is([q="Toast.Ingame"], [q="Toast.IngameAlt"], [q="Toast.GameColor"]) {
+  color: var(--q-status-ingame);
+}
+
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) :is([q="Toast.Online"], [q="Toast.OnlineAlt"]) {
+  color: var(--q-status-online);
+}
+
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) [q="Toast.MessageUser"] {
+  color: var(--q-text-primary);
+}
+
+:is([q="Toast.Template"], [q="Toast.TemplateAlt"]) [q="Toast.MessageBody"] {
+  font-size: 12px;
+  color: var(--q-text-secondary);
+}
+
+/* Achievements. */
+[q="Toast.AchievementText"] [q="Toast.AchievementName"] {
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+[q="Toast.AchievementText"] [q="Toast.AchievementDesc"] {
+  font-weight: 400;
+  color: var(--q-text-secondary);
+}
+
+/* High contrast mode drops the edge. */
+@media (forced-colors: active) {
+  [q="Toast.Popup"] {
+    border: 1px solid CanvasText;
+  }
+}

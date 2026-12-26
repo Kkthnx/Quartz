@@ -1,0 +1,6 @@
+/* Keeps the navigation pane to its icons at every window size. */
+:root:root {
+  --q-nav-pane: var(--q-nav-pane-compact);
+  --q-nav-label: 0px;
+  --q-nav-end: 0px;
+}

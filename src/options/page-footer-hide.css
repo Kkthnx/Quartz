@@ -1,0 +1,4 @@
+/* Hides the block of links under store and community pages. */
+:root:root :is(#footer, #footer_spacer) {
+  display: none;
+}

@@ -14,6 +14,9 @@
     { "MatchRegexString": ".ModalDialogPopup", "TargetCss": "quartz.popup.css" },
     { "MatchRegexString": ".FullModalOverlay", "TargetCss": "quartz.popup.css" },
     { "MatchRegexString": ".friendsui-container", "TargetCss": "quartz.friends.css" },
+    { "MatchRegexString": "^notificationtoasts_", "TargetCss": "quartz.overlay.css" },
+    { "MatchRegexString": "_Find$", "TargetCss": "quartz.overlay.css" },
+    { "MatchRegexString": "^SP Overlay:", "TargetCss": "quartz.overlay.css" },
     { "MatchRegexString": "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*", "TargetCss": "quartz.web.css" }
   ],
   "Conditions": {
@@ -23,8 +26,8 @@
       "description": "Choose the color set for backgrounds and text.",
       "values": {
         "Graphite": {},
-        "Slate": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-slate.css" } },
-        "OLED": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-oled.css" } }
+        "Slate": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^notificationtoasts_", "_Find$", "^SP Overlay:", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-slate.css" } },
+        "OLED": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^notificationtoasts_", "_Find$", "^SP Overlay:", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-oled.css" } }
       }
     },
     "Font": {
@@ -33,7 +36,7 @@
       "description": "Choose the typeface used across Steam.",
       "values": {
         "Segoe UI Variable": {},
-        "Steam default": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/font-steam-default.css" } }
+        "Steam default": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^notificationtoasts_", "_Find$", "^SP Overlay:", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/font-steam-default.css" } }
       }
     },
     "Density": {
@@ -72,6 +75,15 @@
         "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/add-shelf-button-hide.css" } }
       }
     },
+    "Play button": {
+      "tab": "Library",
+      "default": "Theme color",
+      "description": "Paint Play in the color from the theme color settings or in the Windows accent color.",
+      "values": {
+        "Theme color": {},
+        "Windows accent": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/play-button-accent.css" } }
+      }
+    },
     "Wallet balance": {
       "tab": "Window",
       "default": "Show",
@@ -79,6 +91,26 @@
       "values": {
         "Show": {},
         "Hide": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/wallet-balance-hide.css" } }
+      }
+    },
+    "Navigation pane": {
+      "tab": "Window",
+      "default": "Menu button",
+      "description": "Menu button opens and closes the pane and remembers it. Automatic follows the window size. Compact and Expanded stay as they are.",
+      "values": {
+        "Menu button": { "TargetJs": { "affects": ["^Steam$"], "src": "quartz.pane.js" } },
+        "Automatic": {},
+        "Compact": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/navigation-pane-compact.css" } },
+        "Expanded": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/navigation-pane-expanded.css" } }
+      }
+    },
+    "Page footer": {
+      "tab": "Window",
+      "default": "Show",
+      "description": "Hide the links at the bottom of store and community pages.",
+      "values": {
+        "Show": {},
+        "Hide": { "TargetCss": { "affects": ["^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/page-footer-hide.css" } }
       }
     }
   }

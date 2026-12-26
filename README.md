@@ -2,7 +2,7 @@
 
 # Quartz
 
-Quartz is a skin for the Steam desktop client that gives it a clean, flat Windows 11 look. It restyles the title bar, library, game pages, downloads, menus, dialogs, the settings window, Friends & Chat, and the store and community pages. It runs as plain CSS with no scripts. Sign-in, account and checkout pages are left as Steam ships them.
+Quartz is a skin for the Steam desktop client that gives it a clean, flat Windows 11 look. It restyles the title bar, library, game pages, downloads, menus, dialogs, the settings window, Friends & Chat, notifications, the in-game overlay, and the store and community pages. It is plain CSS plus one small script for the menu button of the navigation pane. The script only remembers whether the pane is open, on your own PC, and sends nothing anywhere. Sign-in, account and checkout pages are left as Steam ships them.
 
 ![The Steam library home with Quartz](assets/library.jpg)
 
@@ -29,9 +29,12 @@ Library tab
 - Game page header makes the header art Full or Short
 - What's New shelf can be shown or hidden
 - Add Shelf button can be shown or hidden
+- Play button takes the theme color or your Windows accent color
 
 Window tab
+- Navigation pane has a menu button by default. It can also follow the window width, or stay compact or expanded. Only the menu button uses the script
 - Wallet balance can be shown or hidden
+- Page footer on store and community pages can be shown or hidden
 
 The Play button and status colors can be changed in the theme color settings.
 

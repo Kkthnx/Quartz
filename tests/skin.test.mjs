@@ -13,6 +13,8 @@ const ALLOWED = ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullMod
 // Steam's own web pages, matched by full address. The look options follow there.
 const WEB = skin.Patches.find((p) => p.TargetCss === "quartz.web.css").MatchRegexString;
 const ON_WEB = ["Base", "Font"];
+// Toasts, the find bar and the overlay. Only the look options matter there.
+const OVERLAY = ["^notificationtoasts_", "_Find$", "^SP Overlay:"];
 const asList = (v) => (Array.isArray(v) ? v : [v]);
 
 test("identity fields", () => {
@@ -23,20 +25,36 @@ test("identity fields", () => {
   assert.equal(skin.RootColors, "colors.css");
 });
 
-test("no scripts and no default patches", () => {
+test("no default patches, and the pane button is the only script", () => {
   assert.equal(skin.UseDefaultPatches, undefined);
-  for (const patch of skin.Patches ?? []) assert.equal(patch.TargetJs, undefined);
-  for (const cond of Object.values(skin.Conditions ?? {})) {
-    for (const value of Object.values(cond.values)) {
-      assert.equal(value.TargetJs, undefined);
-    }
+  for (const patch of skin.Patches) assert.equal(patch.TargetJs, undefined);
+  const scripts = [];
+  for (const [name, cond] of Object.entries(skin.Conditions)) {
+    for (const [value, v] of Object.entries(cond.values)) if (v.TargetJs) scripts.push([name, value, v.TargetJs]);
   }
+  assert.deepEqual(scripts, [["Navigation pane", "Menu button", { affects: ["^Steam$"], src: "quartz.pane.js" }]]);
+  assert.ok(existsSync(join(root, "quartz.pane.js")));
+});
+
+// A script in the client can do anything the user can, so this one stays on the page.
+test("the pane script talks to no one", () => {
+  const js = readFileSync(join(root, "quartz.pane.js"), "utf8");
+  assert.equal(js, readFileSync(join(root, "src", "scripts", "pane.js"), "utf8"));
+  assert.doesNotMatch(js, /fetch|XMLHttp|WebSocket|EventSource|sendBeacon|Image|SteamClient|import|eval|innerHTML|https?:|cookie|open\(["'`]|location/);
+});
+
+// These windows lie over the game or the desktop, so an opaque page would cover it.
+test("toasts, the find bar and the overlay get the clear sheet", () => {
+  for (const re of OVERLAY) assert.equal(skin.Patches.find((p) => p.MatchRegexString === re)?.TargetCss, "quartz.overlay.css", re);
+  const css = readFileSync(join(root, "quartz.overlay.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const pages = [...css.matchAll(/(?:^|\})\s*html,\s*body\s*\{([^}]*)\}/g)].filter((m) => /background/.test(m[1]));
+  assert.match(pages.at(-1)[1], /background-color:\s*transparent/);
 });
 
 test("patch regexes stay in the allowed set", () => {
   assert.ok(skin.Patches.length > 0);
   for (const patch of skin.Patches) {
-    assert.ok([...ALLOWED, WEB].includes(patch.MatchRegexString), patch.MatchRegexString);
+    assert.ok([...ALLOWED, ...OVERLAY, WEB].includes(patch.MatchRegexString), patch.MatchRegexString);
   }
 });
 
@@ -76,7 +94,8 @@ test("conditions have valid defaults and the allowed affects list", () => {
   for (const [name, cond] of Object.entries(skin.Conditions)) {
     assert.ok(Object.hasOwn(cond.values, cond.default), `${name} default`);
     for (const value of Object.values(cond.values)) {
-      if (value.TargetCss) assert.deepEqual(value.TargetCss.affects, ON_WEB.includes(name) ? [...ALLOWED, WEB] : ALLOWED, name);
+      const want = name === "Page footer" ? [WEB] : ON_WEB.includes(name) ? [...ALLOWED, ...OVERLAY, WEB] : ALLOWED;
+      if (value.TargetCss) assert.deepEqual(value.TargetCss.affects, want, name);
     }
   }
 });
@@ -100,14 +119,29 @@ test("colors.css has one :root block and every variable is named", () => {
   assert.ok(vars >= 5);
 });
 
+// Splits at the characters in `at` that are not inside parentheses or brackets.
+function splitOutside(text, at) {
+  const parts = [""];
+  let depth = 0;
+  for (const c of text) {
+    if ("([".includes(c)) depth += 1;
+    if (")]".includes(c)) depth -= 1;
+    if (!depth && at.includes(c)) parts.push("");
+    else parts[parts.length - 1] += c;
+  }
+  return parts.map((s) => s.trim()).filter(Boolean);
+}
+const topLevel = (list) => splitOutside(list, ",");
+const lastCompound = (sel) => splitOutside(sel, " >+~\n").at(-1);
+
 // A rule like `.a:has(.b) > .c > :not(.d)` can match any element, so Chromium
 // restyles the whole window on every change. One of these made switching games
 // ten times slower.
 test("no rule guarded by :has() ends in a bare :not() or *", () => {
-  for (const name of ["main", "menu", "popup", "friends", "web"]) {
+  for (const name of ["main", "menu", "popup", "friends", "overlay", "web"]) {
     const css = readFileSync(join(root, `quartz.${name}.css`), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-    for (const m of css.matchAll(/([^{};]*:has\([^{};]*)\{/g)) {
-      assert.doesNotMatch(m[1].trim(), /[\s>+~](\*|:not\([^()]*\))$/, m[1].trim());
+    for (const [, list] of css.matchAll(/([^{};]*:has\([^{};]*)\{/g)) {
+      for (const sel of topLevel(list)) if (sel.includes(":has(")) assert.doesNotMatch(lastCompound(sel), /^(?:\*|:not\(.*\))$/s, sel);
     }
   }
 });

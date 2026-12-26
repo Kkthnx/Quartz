@@ -1,0 +1,73 @@
+/* Windows inside the overlay: game overview, notes, guides, achievements, the clock and the
+   browser. Pinned notes can be see-through, so the page behind them stays clear. */
+html:has([q="Overlay.Popup"], [q="Overlay.PopupAlt"]),
+html:has([q="Overlay.Popup"], [q="Overlay.PopupAlt"]) body {
+  background-color: transparent;
+}
+
+[q="Overlay.Popup"],
+[q="Overlay.PopupAlt"] {
+  background: var(--q-bg-layer);
+}
+
+[q="Overlay.Popup"] [q="Overlay.Pin"] {
+  color: var(--q-text-secondary);
+}
+
+[q="Overlay.Popup"] [q="Overlay.Pin"][q="Overlay.Pinned"] {
+  color: var(--q-accent-text);
+}
+
+/* Game overview. Each section is a card with its name on top. */
+[q="Overlay.GameOverview"] {
+  background: var(--q-bg-layer);
+}
+
+[q="Overlay.GameOverview"] [q="Overlay.Section"] {
+  border-radius: var(--q-radius-overlay);
+  overflow: hidden;
+}
+
+[q="Overlay.GameOverview"] [q="Overlay.Section"][q="Overlay.SectionFill"] {
+  background-color: var(--q-surface-card);
+}
+
+[q="Overlay.GameOverview"] [q="Overlay.Section"] [q="Overlay.SectionHeader"] {
+  padding: 8px;
+  font: 600 14px/20px var(--q-font-text);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--q-text-primary);
+  background-color: var(--q-surface-raised);
+}
+
+[q="Overlay.GameOverview"] [q="Overlay.Section"] [q="Overlay.Playtime"] {
+  color: var(--q-text-secondary);
+}
+
+[q="Overlay.GameOverview"] [q="Overlay.Section"] [q="Overlay.PlayersButton"][q="Overlay.PlayersButton"] {
+  color: var(--q-text-primary);
+  background-color: var(--q-fill-control);
+  border-radius: var(--q-radius-control);
+}
+
+[q="Overlay.GameOverview"] [q="Overlay.Section"] [q="Overlay.PlayersButton"][q="Overlay.PlayersButton"]:hover {
+  background-color: var(--q-fill-control-hover);
+}
+
+[q="Overlay.AchievementItem"] {
+  background-color: var(--q-surface-card);
+  border-radius: var(--q-radius-overlay);
+}
+
+/* Clock and timer. */
+[q="Overlay.PopupAlt"] [q="Overlay.ClockTime"][q="Overlay.ClockTime"],
+[q="Overlay.Popup"] [q="Overlay.ClockTime"][q="Overlay.ClockTime"] {
+  font-family: var(--q-font-display);
+  font-weight: 600;
+}
+
+:is([q="Overlay.Popup"], [q="Overlay.PopupAlt"]) [q="Overlay.TimerPart"][q="Overlay.TimerPart"]:not([q="Overlay.TimerRunning"]) {
+  background-color: var(--q-fill-control);
+  border-radius: var(--q-radius-control);
+}

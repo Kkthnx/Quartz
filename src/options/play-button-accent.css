@@ -1,0 +1,5 @@
+/* Paints Play in the Windows accent color. The hover and pressed shades follow. */
+:root:root {
+  --q-play-face: var(--q-accent-fill);
+  --q-on-play: var(--q-on-accent);
+}
