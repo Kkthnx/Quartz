@@ -1,9 +1,13 @@
-/* Keyboard focus. One ring for every focusable element. It is drawn only for
-   :focus-visible so mouse clicks stay clean. The ring sits outside the box so
-   it is not clipped by tight rows. */
+/* Keyboard focus, the Windows focus visual. A 2px outer ring and a 1px inner
+   ring sit outside the control, the inner one filling the 1px gap between
+   the control and the outer ring. It is drawn only for :focus-visible so
+   mouse clicks stay clean. The outer ring is the outline because high
+   contrast mode drops box shadows and keeps outlines, so the ring stays
+   visible there. */
 :focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 /* Steam resets the outline with div:focus, a:focus, span:focus and with
@@ -14,12 +18,16 @@
    clipped box. :focus-visible keeps mouse clicks ringless. */
 html :is(div, a, span, button, img):focus:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
-/* Steam also paints its own box shadow on keyboard focus, which stacks with
-   the ring above. Only focus-visible elements lose it, and they keep our
-   outline, so no element ends up without a visible focus. */
+/* Steam also paints its own box shadow on keyboard focus, which would stack
+   with the ring. Focus-visible elements take the inner ring in its place. */
 :focus-visible:is(a, button, input, select, textarea, [role="button"], [tabindex]) {
-  box-shadow: none;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
+
+/* Surface rules that move a ring inside a clipped box keep the same order.
+   The outer ring is an outline at -2px on the edge, and an inset 3px shadow
+   under it shows as the 1px inner ring just inside. */

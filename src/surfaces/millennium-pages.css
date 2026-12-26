@@ -83,7 +83,7 @@
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Option.DialogToggleField_Option.DialogToggleField_Option {
   color: var(--q-text-secondary);
   background: none;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Option.DialogToggleField_Option.DialogToggleField_Option:hover:not(.Active) {
@@ -107,16 +107,18 @@
 }
 
 /* Focus. Steam makes the pair of parts one focus target and clips its box with
-   overflow hidden, so the base ring, which sits 2px outside, was cut off and
+   overflow hidden, so the base ring, which sits outside the box, was cut off and
    keyboard focus left no mark. The ring moves to the box that clips, which
    can draw its own outline outside itself. */
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Control:has(.DialogToggleField_OptionPanel:focus-visible) {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_OptionPanel:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 
 /* The panel title is a sticky strip that fades the rows scrolling under it.

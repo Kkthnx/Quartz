@@ -35,6 +35,11 @@
   color: var(--q-text-primary);
 }
 
+/* Steam sizes the patch notes link in the message itself. */
+[q="Alert"] [q="PrimaryMessage"] [q="Alert.PatchNotesLink"] {
+  font-size: 14px;
+}
+
 [q="Alert"] [q="SecondaryMessage"] {
   font-size: 12px;
   color: var(--q-text-secondary);
@@ -45,7 +50,7 @@
   background-color: var(--q-surface-card);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="Alert"] [q="AlertButton"]:not([q="AlertButton.Disabled"]):hover {

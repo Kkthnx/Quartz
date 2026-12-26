@@ -24,11 +24,15 @@
   background-color: var(--q-surface-card);
   border-color: var(--q-stroke-control);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="CollectionBar.Bar"]:hover {
   background-color: var(--q-surface-hover);
+}
+
+[q="CollectionBar.Bar"] [q="CollectionBar.Label"] {
+  font-size: 14px;
 }
 
 [q="CollectionBar.Bar"]:hover [q="CollectionBar.Label"] {
@@ -45,7 +49,7 @@
    button label, tertiary at rest and primary on hover or when selected. */
 [q="CollectionBar.Bar"] [q="CollectionIcon"] [q="CollectionIconBox"] {
   background: var(--q-text-tertiary);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="CollectionBar.Bar"]:is(:hover, [q="CollectionBar.Selected"]) [q="CollectionIcon"] [q="CollectionIconBox"] {
@@ -58,7 +62,7 @@
 [q="ScrollToTop"] .SVGIcon_Arrow {
   background-color: var(--q-surface-card);
   border-color: var(--q-stroke-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="ScrollToTop"] .SVGIcon_Arrow polyline {
@@ -80,6 +84,7 @@
 }
 
 [q="ViewFiltersBar.Bar"] [q="ViewFiltersBar.MenuHeader"] {
+  font-size: 14px;
   color: var(--q-text-secondary);
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
@@ -93,7 +98,7 @@
 
 [q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"] {
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"]:hover {
@@ -126,11 +131,13 @@
    Steam. The home box clips anything outside it, so its ring sits inside. */
 [q="GameListHomeAndSearch.Container"] :is([q="CollectionBar.Bar"], [q="CheckboxWithImage"]):focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 [q="HomeBox"] [q="CollectionBar.Bar"]:focus-visible {
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 /* Drag handle between the list and the page. */
@@ -153,7 +160,7 @@
   border-radius: var(--q-radius-control);
   box-shadow: inset 0 -1px 0 var(--q-stroke-strong), inset 0 0 0 1px var(--q-stroke-control);
   margin-block: calc(6px * var(--q-density)) calc(10px * var(--q-density));
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="AdvancedSearchContainer.Container"]:hover {
@@ -201,7 +208,7 @@
   color: var(--q-text-tertiary);
   background: transparent;
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="SectionHeaderContent.Container"]:is(:hover, [q="SectionHeaderContent.HoverOverlay"], [q="SectionHeaderContent.Selected"]) {
@@ -249,7 +256,7 @@
   font-size: 14px;
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="GameListEntryContainer.Container"]:is(:hover, [q="GameListEntryContainer.HoverOverlay"]) {
@@ -276,9 +283,11 @@
 }
 
 /* Updating, syncing and cloud problems keep a colored name, in the accent
-   text color instead of Steam's blue. Steam writes the status beside it. */
+   text color instead of Steam's blue, at the regular weight where Steam
+   drops to light. Steam writes the status beside it. */
 [q="GameListEntryContainer.Container"]:is([q="GameListEntryContainer.Updating"], [q="GameListEntryContainer.Synchronizing"], [q="GameListEntryContainer.CloudError"], [q="GameListEntryContainer.CloudOutOfDate"]) {
   color: var(--q-accent-text);
+  font-weight: 400;
 }
 
 [q="GameListEntryContainer.Container"][q="GameListEntryContainer.Running"] {

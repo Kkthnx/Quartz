@@ -41,7 +41,7 @@
   background: none;
   color: var(--q-text-secondary);
   font-family: var(--q-font-text);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"]:hover,
@@ -159,7 +159,7 @@
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
   background: none;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
-  transition: background-color 83ms linear;
+  transition: background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"]:not([q="GamepadDialogContent.Disabled"]):hover [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
@@ -174,7 +174,7 @@
   background: var(--q-accent-fill);
   transform: none;
   opacity: 0;
-  transition: opacity 83ms linear, background-color 83ms linear;
+  transition: opacity var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
@@ -201,7 +201,7 @@
   height: 12px;
   background: var(--q-text-secondary);
   box-shadow: none;
-  transition: transform 167ms cubic-bezier(0, 0, 0, 1), background-color 83ms linear;
+  transition: transform var(--q-motion-move), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.On"] [q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"][q="GamepadDialogContent.ToggleSwitch"] {
@@ -258,7 +258,7 @@
   color: var(--q-text-secondary);
   background: none;
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="Group.Button"][q="Group.Button"]:hover {

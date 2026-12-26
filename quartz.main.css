@@ -53,6 +53,9 @@
 
   --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
 
+  --q-motion-fade: 83ms linear;
+  --q-motion-move: 167ms cubic-bezier(0, 0, 0, 1);
+
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
 
@@ -98,16 +101,18 @@ body {
 
 :focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 html :is(div, a, span, button, img):focus:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 :focus-visible:is(a, button, input, select, textarea, [role="button"], [tabindex]) {
-  box-shadow: none;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 ::-webkit-scrollbar {
@@ -134,9 +139,7 @@ button,
 [role="button"],
 input,
 select {
-  transition-property: color, background-color, border-color, opacity, transform;
-  transition-duration: 100ms;
-  transition-timing-function: ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade), border-color var(--q-motion-fade), opacity var(--q-motion-fade), transform var(--q-motion-move);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -157,7 +160,7 @@ select {
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
   -webkit-app-region: no-drag;
-  transition: color 83ms linear, background-color 83ms linear;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._2D64jIEK7wpUR_NlObDW76 ._25lBLzuVeYAUG279up4xP8 + ._25lBLzuVeYAUG279up4xP8 {
@@ -181,7 +184,7 @@ select {
   height: 28px;
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._2UyOBeiSdBayaFdRa39N2O:hover:not(._2hcblpUHuN5CYOoq6eU2y0) {
@@ -203,7 +206,7 @@ select {
   border-radius: 0;
   background: transparent;
   color: var(--q-text-secondary);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 .windowControlButton.title-area-icon:hover {
@@ -227,7 +230,7 @@ select {
 
 ._3cykd-VfN_xBxf3Qxriccm ._2Szzh5sKyGgnLUR870zbDE {
   border-radius: var(--q-radius-control);
-  transition: color 83ms linear, background-color 83ms linear;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._5wILZhsLODVwGfcJ0hKmJ,
@@ -295,7 +298,7 @@ select {
   padding: 0 4px;
   background-color: transparent;
   border-radius: var(--q-radius-control);
-  transition: background-color 83ms linear;
+  transition: background-color var(--q-motion-fade);
 }
 
 ._3yD46y5pd3zOGR7CzKs0mC._3yD46y5pd3zOGR7CzKs0mC:hover {
@@ -496,7 +499,7 @@ select {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: background-color 83ms linear;
+  transition: background-color var(--q-motion-fade);
 }
 
 :is(._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ, :where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._3vCzSrrXZzZjVJFZNg9SGu > :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR), .ip-YZhijAMZcuRoXBGiye), .QuartzNavItem)::before {
@@ -648,11 +651,15 @@ select {
   background-color: var(--q-surface-card);
   border-color: var(--q-stroke-control);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._3pSPluBgf0NeR1kkCLWMhR:hover {
   background-color: var(--q-surface-hover);
+}
+
+._3pSPluBgf0NeR1kkCLWMhR ._3O48LaKWcabKx07xdrt1TH {
+  font-size: 14px;
 }
 
 ._3pSPluBgf0NeR1kkCLWMhR:hover ._3O48LaKWcabKx07xdrt1TH {
@@ -666,7 +673,7 @@ select {
 
 ._3pSPluBgf0NeR1kkCLWMhR .nC-pL16iUnIRcaj1UVnwq ._2tyaVs9BpqcW068aaOrO56 {
   background: var(--q-text-tertiary);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 ._3pSPluBgf0NeR1kkCLWMhR:is(:hover, .eNLOx4LVceeMwRvTVWh3) .nC-pL16iUnIRcaj1UVnwq ._2tyaVs9BpqcW068aaOrO56 {
@@ -676,7 +683,7 @@ select {
 .uE7Pj4tb2n3_Bx4vjEX0a .SVGIcon_Arrow {
   background-color: var(--q-surface-card);
   border-color: var(--q-stroke-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 .uE7Pj4tb2n3_Bx4vjEX0a .SVGIcon_Arrow polyline {
@@ -697,6 +704,7 @@ select {
 }
 
 ._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC {
+  font-size: 14px;
   color: var(--q-text-secondary);
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
@@ -710,7 +718,7 @@ select {
 
 ._1PgAonvorr0o_NMxNKiDFU ._3mzKdQXht__YHo6PX1LmB6 {
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 ._1PgAonvorr0o_NMxNKiDFU ._3mzKdQXht__YHo6PX1LmB6:hover {
@@ -735,11 +743,13 @@ select {
 
 ._3x1HklzyDs4TEjACrRO2tB :is(._3pSPluBgf0NeR1kkCLWMhR, ._3mzKdQXht__YHo6PX1LmB6):focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 ._3AhYljPF4e4E8LaBt-FoY0 ._3pSPluBgf0NeR1kkCLWMhR:focus-visible {
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 ._276E6ijBpjMA2_iTxNhhjc {
@@ -756,7 +766,7 @@ select {
   border-radius: var(--q-radius-control);
   box-shadow: inset 0 -1px 0 var(--q-stroke-strong), inset 0 0 0 1px var(--q-stroke-control);
   margin-block: calc(6px * var(--q-density)) calc(10px * var(--q-density));
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 ._20QAC4WMXm8qFE8waUT5oo:hover {
@@ -796,7 +806,7 @@ select {
   color: var(--q-text-tertiary);
   background: transparent;
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 ._2sYIghGVXJr6tsQVvcryy8:is(:hover, ._2zGph-MSF37bUmk_Qlu_XG, .sXMOsx8OIRalBMxO9yFY5) {
@@ -842,7 +852,7 @@ select {
   font-size: 14px;
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._2-O4ZG0KrnSrzISHBKctFQ:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) {
@@ -866,6 +876,7 @@ select {
 
 ._2-O4ZG0KrnSrzISHBKctFQ:is(._1LVQp3h_vGOZ8TuDUEge0k, ._1yaIZGJb4PvyjF3_SSQxFx, .cMb2tLY-QjdRohM5U6Btp, ._26PT_OTo7-JDunJWeZgjT8) {
   color: var(--q-accent-text);
+  font-weight: 400;
 }
 
 ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK {
@@ -955,7 +966,7 @@ select {
   font-family: var(--q-font-display);
   font-size: 20px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 28px;
   color: var(--q-text-primary);
 }
 
@@ -972,7 +983,7 @@ select {
 ._29NTOneobxPjUfxHUk9N8Y :is(._3uMa3icVa3JTCGQKPeUikO, ._2kWWyBO7w_F76NB8sBw86c) {
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out, opacity 100ms ease-out;
+  transition: background-color var(--q-motion-fade), opacity var(--q-motion-fade);
 }
 
 .bsNegRKT1Hbv4tqHrOk9- :is(._14b-hQsLwSwYcELtknxCUX, ._3IIEUTw03Vm3Mk54jlnUaT):not(._16nHYucq6xgfe67DrVWLCI):hover,
@@ -1032,7 +1043,7 @@ select {
   font-weight: 400;
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 ._3_xMyCJAh_Dv99KgZ54P3j:hover {
@@ -1057,7 +1068,7 @@ select {
   color: var(--q-text-secondary);
   opacity: 1;
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._3SkuN_ykQuWGF94fclHdhJ._3dQDoCmoAJqOiOK7oAJIKM ._2aw5aUUo3lrK6wxJb4_ms5 {
@@ -1079,7 +1090,7 @@ select {
   font-family: var(--q-font-display);
   font-size: 20px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 28px;
   color: var(--q-text-primary);
 }
 
@@ -1096,7 +1107,8 @@ select {
 
 :is(._1YdRdM9TZ_3Xolwv9aVEv-, ._1tBzypb5E2AwNuBuVns9Hl) .DialogDropDown:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 ._1tBzypb5E2AwNuBuVns9Hl ._1ljKTq3H58WbDZGNPfM0TY {
@@ -1115,7 +1127,7 @@ select {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown:hover {
@@ -1145,13 +1157,15 @@ select {
 
 ._2Z9gJ6Pd7eZn-kfODcXJuR .WYgDg9NyCcMIVuMyZ_NBC:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 ._17uEBe5Ri8TMsnfELvs8-N ._3YO5BpDmZERh_G8kaWbaSJ:focus-visible,
 ._3YO5BpDmZERh_G8kaWbaSJ ._3_xMyCJAh_Dv99KgZ54P3j:focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 ._3t1pLSlyQNch796PyUolcK ._38IOu1p2yIVM7uP-dMWew6 {
@@ -1197,6 +1211,10 @@ select {
   color: var(--q-text-primary);
 }
 
+._2iJsgdTIX9Tj23rWnB7Q-c ._2EXJTyc69b45nXI4h3RknI ._3om6pVKUdxdBkypYpSroHM {
+  font-size: 14px;
+}
+
 ._2iJsgdTIX9Tj23rWnB7Q-c .SwtQX-CurM3HPVJ9DPI1V {
   font-size: 12px;
   color: var(--q-text-secondary);
@@ -1207,7 +1225,7 @@ select {
   background-color: var(--q-surface-card);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8:not(._TY57LlvVVnWqjaCz0EWr):hover {
@@ -1257,7 +1275,7 @@ select {
   font-weight: 400;
   line-height: 20px;
   text-shadow: none;
-  transition: color 83ms linear, background-color 83ms linear;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton:not(.TEWmsM70ZLEOxLAjDMpcv) {
@@ -1310,7 +1328,7 @@ select {
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  transition: background-color 83ms linear, border-color 83ms linear;
+  transition: background-color var(--q-motion-fade), border-color var(--q-motion-fade);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:not(:disabled):hover {
@@ -1347,7 +1365,7 @@ select {
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  transition: color 83ms linear, background-color 83ms linear;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):hover {
@@ -1379,7 +1397,7 @@ select {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
   border-radius: var(--q-radius-control);
-  transition: background-color 83ms linear;
+  transition: background-color var(--q-motion-fade);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck {
@@ -1586,7 +1604,7 @@ select {
   color: var(--q-on-accent);
   background: var(--q-accent-fill);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._1FnJ6dPuknQFQ2RTpKTI16:not(._1Pb6PMh_3L5p5NzuUz0Pp9) > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
@@ -1673,6 +1691,7 @@ select {
 
 ._1_cYNJSvS6IXs9vLTEYjy5 :is(._1HZy7BvOZuPT8feUwadL4W, .LibriMVXcLl1HB60ZUp78, ._1wJJQwnV-ssGrL0xveFujy):focus-visible {
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 ._9EHg918wH6CQCQlD5PWOO ._34lrt5-Fc3usZU6trA1P0- {
@@ -1712,7 +1731,7 @@ select {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._3qDWQGB0rtwM3qpXTb11Q-:hover {
@@ -1751,20 +1770,27 @@ select {
 
 ._1b6LYWVijW-9E4YV0keDWZ:not(.MlIXKunKl2551UUqz4gtF) {
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._1_cYNJSvS6IXs9vLTEYjy5 .DY4_wSF8h9T5o46hO5I9V:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 
 .DY4_wSF8h9T5o46hO5I9V:focus-visible > ._1b6LYWVijW-9E4YV0keDWZ {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 ._1b6LYWVijW-9E4YV0keDWZ:not(.MlIXKunKl2551UUqz4gtF):hover {
   background-color: var(--q-fill-subtle-hover);
+}
+
+._1b6LYWVijW-9E4YV0keDWZ ._2sNDjgK9EWiPLdNGkjun-w {
+  font-size: 14px;
+  line-height: 20px;
 }
 
 ._1b6LYWVijW-9E4YV0keDWZ:not(.MlIXKunKl2551UUqz4gtF) ._2sNDjgK9EWiPLdNGkjun-w {
@@ -1799,12 +1825,15 @@ select {
   border-radius: calc(var(--q-radius-overlay) - 1px) calc(var(--q-radius-overlay) - 1px) 0 0;
 }
 
-.nTb1NqsRSnwl0UTOYn_JA {
+.nTb1NqsRSnwl0UTOYn_JA.nTb1NqsRSnwl0UTOYn_JA {
+  font-size: 14px;
+  line-height: 20px;
   color: var(--q-text-secondary);
 }
 
 button.DialogButton._3Cdin80d-hVsakHUZboheb {
   font-family: var(--q-font-text);
+  font-size: 14px;
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
 }
@@ -1834,7 +1863,8 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 
 ._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: inset 0 -2px 0 var(--q-accent-fill), 0 0 0 1px var(--q-focus-inner);
 }
 
 .S2Fu9HxHCA5MaCLGrN2ib ._19LfMT7PFWg2xHOqNjR99q {
@@ -1863,7 +1893,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 ._1HZy7BvOZuPT8feUwadL4W,
 .LibriMVXcLl1HB60ZUp78 {
   background: var(--q-surface-card);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 ._1HZy7BvOZuPT8feUwadL4W:hover,
@@ -1896,7 +1926,9 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
 }
 
-.Ru7OBQzSxqIo3jIsbtV9g {
+.Ru7OBQzSxqIo3jIsbtV9g.Ru7OBQzSxqIo3jIsbtV9g {
+  font-size: 14px;
+  line-height: 20px;
   color: var(--q-text-secondary);
 }
 
@@ -1931,7 +1963,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
   box-shadow: var(--q-shadow-overlay);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 ._1J21tLst5SEhBPkVRT53UV._1J21tLst5SEhBPkVRT53UV:hover > div {
@@ -2005,10 +2037,11 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-text-secondary);
 }
 
-.eXF8xL2LUtzeWMbK-FSRz {
+.eXF8xL2LUtzeWMbK-FSRz.eXF8xL2LUtzeWMbK-FSRz.eXF8xL2LUtzeWMbK-FSRz {
   font-family: var(--q-font-text);
   font-size: 14px;
   font-weight: 600;
+  line-height: 20px;
   color: var(--q-text-primary);
 }
 
@@ -2075,7 +2108,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 }
 
 ._1VNuYHM6BPBOJspC6zPf5r {
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 ._1VNuYHM6BPBOJspC6zPf5r:hover {
@@ -2162,7 +2195,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-row-button-bg);
   box-shadow: var(--q-row-button-edge);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi {
@@ -2227,6 +2260,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 
 ._1ugNiylO2vKXhirsGocAxa ._21P7c4MWmsU2QSZeL-uyZo:focus:focus-visible {
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 @media (forced-colors: active) {
@@ -2292,12 +2326,13 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-text-primary);
   font-family: var(--q-font-text);
   font-size: 14px;
-  transition: opacity 100ms ease-out;
+  transition: opacity var(--q-motion-fade);
 }
 
 .PP7LM0Ow1K5qkR8WElLpt._2yAm5LY_eu-Vg_52l0HFlM:focus-visible {
   outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
+  box-shadow: none;
 }
 
 .PP7LM0Ow1K5qkR8WElLpt ._2EstNjFIIZm_WUSKm5Wt7n {
@@ -2322,7 +2357,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   font-family: var(--q-font-text);
   font-size: 14px;
   line-height: 20px;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 .WUOrULWKkGLl3ZUQdDXg8 + ._1n7Wloe5jZ6fSuvV18NNWI {
@@ -2491,7 +2526,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: none;
   color: var(--q-text-secondary);
   font-family: var(--q-font-text);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO:hover,
@@ -2592,7 +2627,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
   background: none;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
-  transition: background-color 83ms linear;
+  transition: background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo:not(.aIeh3X5T2M074RLW1qn6_):hover ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
@@ -2607,7 +2642,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   background: var(--q-accent-fill);
   transform: none;
   opacity: 0;
-  transition: opacity 83ms linear, background-color 83ms linear;
+  transition: opacity var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
@@ -2634,7 +2669,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   height: 12px;
   background: var(--q-text-secondary);
   box-shadow: none;
-  transition: transform 167ms cubic-bezier(0, 0, 0, 1), background-color 83ms linear;
+  transition: transform var(--q-motion-move), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
@@ -2689,7 +2724,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
   color: var(--q-text-secondary);
   background: none;
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl:hover {
@@ -2813,7 +2848,7 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Option.DialogToggleField_Option.DialogToggleField_Option {
   color: var(--q-text-secondary);
   background: none;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Option.DialogToggleField_Option.DialogToggleField_Option:hover:not(.Active) {
@@ -2838,11 +2873,13 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Control:has(.DialogToggleField_OptionPanel:focus-visible) {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_OptionPanel:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 
 .MillenniumDesktopSidebar .MillenniumDesktopSidebar_Title.MillenniumDesktopSidebar_Title {

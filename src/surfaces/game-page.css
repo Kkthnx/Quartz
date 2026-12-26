@@ -51,7 +51,7 @@
   color: var(--q-on-accent);
   background: var(--q-accent-fill);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"]:hover {
@@ -152,6 +152,7 @@
 /* News posts clip to their rounded card, so their ring sits inside. */
 [q="AppDetailsOverviewPanel"] :is([q="PartnerEventMediumImage_Container"], [q="PartnerEventLargeImage_Container"], [q="PartnerEventTextOnly_Container"]):focus-visible {
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 /* Stats strip. Labels drop Steam's uppercase tracking and sit a step below
@@ -197,7 +198,7 @@
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="StickyHeader.MenuButton"]:hover {
@@ -239,22 +240,30 @@
 
 [q="LinksSection.Link"]:not([q="LinksSection.Disabled"]) {
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 /* The focusable wrapper is an inline box around a block, so its own ring
    has no area to draw around. The ring moves to the link inside. */
 [q="AppDetailsOverviewPanel"] [q="Anchor"]:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 
 [q="Anchor"]:focus-visible > [q="LinksSection.Link"] {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 [q="LinksSection.Link"]:not([q="LinksSection.Disabled"]):hover {
   background-color: var(--q-fill-subtle-hover);
+}
+
+/* Steam sets the link labels 13px on the row, so the label takes body size. */
+[q="LinksSection.Link"] [q="LinksSection.Text"] {
+  font-size: 14px;
+  line-height: 20px;
 }
 
 [q="LinksSection.Link"]:not([q="LinksSection.Disabled"]) [q="LinksSection.Text"] {
@@ -297,13 +306,16 @@
   border-radius: calc(var(--q-radius-overlay) - 1px) calc(var(--q-radius-overlay) - 1px) 0 0;
 }
 
-[q="SubsectionHeader"] {
+[q="SubsectionHeader"][q="SubsectionHeader"] {
+  font-size: 14px;
+  line-height: 20px;
   color: var(--q-text-secondary);
 }
 
 /* Text buttons at the foot of each card. */
 button.DialogButton[q="AppDetailsButton"] {
   font-family: var(--q-font-text);
+  font-size: 14px;
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
 }
@@ -335,7 +347,8 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
 
 [q="PostTextEntryArea.PostTextEntry"] [q="PostTextEntryArea"]:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: inset 0 -2px 0 var(--q-accent-fill), 0 0 0 1px var(--q-focus-inner);
 }
 
 [q="AppActivityDay"] [q="AppActivityDate"] {
@@ -366,7 +379,7 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
 [q="PartnerEventMediumImage_Container"],
 [q="PartnerEventLargeImage_Container"] {
   background: var(--q-surface-card);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="PartnerEventMediumImage_Container"]:hover,
@@ -402,7 +415,9 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
 }
 
 /* News summaries under a post title read as secondary text. */
-[q="PartnerEventMediumImage_Summary"] {
+[q="PartnerEventMediumImage_Summary"][q="PartnerEventMediumImage_Summary"] {
+  font-size: 14px;
+  line-height: 20px;
   color: var(--q-text-secondary);
 }
 
@@ -446,7 +461,7 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
   box-shadow: var(--q-shadow-overlay);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="ScrollToTopButton"][q="ScrollToTopButton"]:hover > div {

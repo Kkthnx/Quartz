@@ -13,7 +13,7 @@
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
   -webkit-app-region: no-drag;
-  transition: color 83ms linear, background-color 83ms linear;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="SuperNav"] [q="SuperNavMenu.Arrow"] + [q="SuperNavMenu.Arrow"] {
@@ -39,7 +39,7 @@
   height: 28px;
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="RootMenuButton"]:hover:not([q="StatusEntry.Disabled"]) {
@@ -65,7 +65,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--q-text-secondary);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 .windowControlButton.title-area-icon:hover {
@@ -98,7 +98,7 @@
    fill with a black label. */
 [q="BranchBar.TitleBarControls"] [q="BranchBar.Button"] {
   border-radius: var(--q-radius-control);
-  transition: color 83ms linear, background-color 83ms linear;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="BranchBar.AnnouncementsButton"],
@@ -173,7 +173,7 @@
   padding: 0 4px;
   background-color: transparent;
   border-radius: var(--q-radius-control);
-  transition: background-color 83ms linear;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="BranchBar.AccountMenu"][q="BranchBar.AccountMenu"]:hover {

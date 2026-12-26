@@ -33,12 +33,13 @@
   color: var(--q-text-primary);
   font-family: var(--q-font-text);
   font-size: 14px;
-  transition: opacity 100ms ease-out;
+  transition: opacity var(--q-motion-fade);
 }
 
 [q="ContextMenuPopup.contextMenu"][q="ContextMenuPopup.ContextMenuPosition"]:focus-visible {
   outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
+  box-shadow: none;
 }
 
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuContents"] {
@@ -68,7 +69,7 @@
   font-family: var(--q-font-text);
   font-size: 14px;
   line-height: 20px;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="ContextMenuPopup.ContextMenuSeparator"] + [q="ContextMenuPopup.contextMenuItem"] {

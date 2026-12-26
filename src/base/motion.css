@@ -1,12 +1,11 @@
-/* Motion. Only paint properties that never trigger layout, at one duration. */
+/* Motion. Only properties that never trigger layout. Paint changes fade and
+   a transform moves, on the Windows timings. */
 a,
 button,
 [role="button"],
 input,
 select {
-  transition-property: color, background-color, border-color, opacity, transform;
-  transition-duration: 100ms;
-  transition-timing-function: ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade), border-color var(--q-motion-fade), opacity var(--q-motion-fade), transform var(--q-motion-move);
 }
 
 /* Honor the system setting everywhere, including Steam's own animations. */

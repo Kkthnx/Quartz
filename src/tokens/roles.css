@@ -44,6 +44,12 @@
      apart by solid steps and a 1px stroke. */
   --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
 
+  /* Windows motion. Color, fill and opacity changes fade, anything that
+     moves eases out. Each pairs a duration with its curve, so a transition
+     names the property and one of these. */
+  --q-motion-fade: 83ms linear;
+  --q-motion-move: 167ms cubic-bezier(0, 0, 0, 1);
+
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
 

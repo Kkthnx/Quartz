@@ -57,6 +57,94 @@ test("a clean fixture passes, svg() is allowed and hex is allowed in token files
   }
 });
 
+test("flags a transition time other than the motion tokens", () => {
+  const dir = fixture({
+    "surfaces/s.css": [
+      "a { transition: color 100ms ease-out; }",
+      "b { transition-duration: 83ms; }",
+      "c { animation: spin 0.2s linear; }",
+      "d { transition: color var(--q-motion-fade); }",
+      "/* Steam used 100ms here. */",
+    ].join("\n"),
+    "options/o.css": "e { transition: opacity 167ms; }\n",
+    "tokens/roles.css": ":root { --q-motion-fade: 83ms linear; }\n",
+  });
+  try {
+    assert.deepEqual(lintTree(dir), [
+      "options/o.css:1: use --q-motion-fade or --q-motion-move",
+      "surfaces/s.css:1: use --q-motion-fade or --q-motion-move",
+      "surfaces/s.css:2: use --q-motion-fade or --q-motion-move",
+      "surfaces/s.css:3: use --q-motion-fade or --q-motion-move",
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("flags a font size off the ramp", () => {
+  const dir = fixture({
+    "base/t.css": [
+      "a { font-size: 13px; }",
+      "b { font-size: 15px; }",
+      "c { font-size:22px; }",
+      "d { font: 600 16px/20px var(--q-font-text); }",
+      "e { font-size: 12px; } f { font-size: 14px; } g { font-size: 18px; }",
+      "h { font-size: 20px; } i { font-size: 28px; } j { font-size: 40px; }",
+      "k { font-size: 0; } l { font-size: 0px; } m { font-size: inherit; }",
+      "n { font: 400 14px/20px var(--q-font-text); }",
+      "/* Steam sets 13px here. */",
+    ].join("\n"),
+  });
+  try {
+    assert.deepEqual(lintTree(dir), [
+      "base/t.css:1: font size off the ramp, use 12, 14, 18, 20, 28 or 40px",
+      "base/t.css:2: font size off the ramp, use 12, 14, 18, 20, 28 or 40px",
+      "base/t.css:3: font size off the ramp, use 12, 14, 18, 20, 28 or 40px",
+      "base/t.css:4: font size off the ramp, use 12, 14, 18, 20, 28 or 40px",
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("flags font weights other than 400 and 600", () => {
+  const dir = fixture({
+    "surfaces/w.css": [
+      "a { font-weight: 700; }",
+      "b { font-weight: 300; }",
+      "c { font-weight: bold; }",
+      "d { font-weight: bolder; }",
+      "e { font-weight: lighter; }",
+      "f { font: bold 14px/20px var(--q-font-text); }",
+      "g { font: 500 14px/20px var(--q-font-text); }",
+      "h { font-weight: 400; } i { font-weight: 600; } j { font-weight: normal; }",
+      "k { font: 400 14px/20px var(--q-font-text); }",
+      "/* Steam sets a bold, lighter 700 label here. */",
+      "l { color: var(--q-text-primary); } /* a lighter step */",
+    ].join("\n"),
+  });
+  try {
+    const msg = "font weight other than 400 or 600";
+    assert.deepEqual(
+      lintTree(dir),
+      [1, 2, 3, 4, 5, 6, 7].map((n) => `surfaces/w.css:${n}: ${msg}`),
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a rule spread over a multi-line comment is not flagged", () => {
+  const dir = fixture({
+    "surfaces/c.css": ["/* Steam sets", "   font-size: 13px and font-weight: 700", "   with a 100ms fade. */", "a { font-size: 13px; }"].join("\n"),
+  });
+  try {
+    assert.deepEqual(lintTree(dir), ["surfaces/c.css:4: font size off the ramp, use 12, 14, 18, 20, 28 or 40px"]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("the real src tree is clean", () => {
   assert.deepEqual(lintTree(srcRoot), []);
 });

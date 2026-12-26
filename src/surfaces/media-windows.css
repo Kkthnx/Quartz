@@ -49,7 +49,7 @@
   border-radius: var(--q-radius-control);
   font-family: var(--q-font-text);
   font-size: 14px;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 .ClipManager [q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox"] [q="ButtonBox.Text"] {
@@ -150,7 +150,7 @@
   font-weight: 600;
   text-transform: none;
   color: var(--q-text-secondary);
-  transition: color 100ms ease-out;
+  transition: color var(--q-motion-fade);
 }
 
 [q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="ServerListHeaderSort"][q="ServerListHeaderSort"]:hover,
@@ -173,7 +173,7 @@
   color: var(--q-text-secondary);
   background: transparent;
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"] [q="SelectColumnsButton"][q="SelectColumnsButton"]:hover {

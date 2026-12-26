@@ -76,7 +76,7 @@
   border-radius: var(--q-radius-control);
   line-height: 20px;
   color: var(--q-text-primary);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 .ModalDialogPopup .DialogDropDownMenu .DialogDropDownMenu_Item:is(:hover, :focus) {
@@ -172,7 +172,7 @@
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
   color: var(--q-text-primary);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 .ModalDialogPopup [q="DriveSettingsButton"][q="DriveSettingsButton"]:hover {
@@ -233,7 +233,7 @@
   --color-text-body-title: var(--q-text-primary);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 /* Radio buttons. The Windows radio, a 20px circle with the strong edge, and
@@ -248,7 +248,7 @@
   border: 1px solid var(--q-stroke-strong);
   border-radius: 50%;
   background: transparent;
-  transition: background-color 83ms linear, border-color 83ms linear;
+  transition: background-color var(--q-motion-fade), border-color var(--q-motion-fade);
 }
 
 .ModalDialogPopup input[type="radio"]:not(:disabled):hover {
@@ -319,6 +319,7 @@
    on top of the content draws the ring inside the window edge instead. */
 .ModalDialogPopup .ModalPosition:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 
 .ModalDialogPopup .ModalPosition:focus-visible::after {
@@ -329,6 +330,7 @@
   pointer-events: none;
   outline: 2px solid var(--q-focus-outer);
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 /* Game versions list in properties. Steam paints the header and the striped

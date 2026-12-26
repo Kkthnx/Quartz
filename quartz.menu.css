@@ -53,6 +53,9 @@
 
   --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
 
+  --q-motion-fade: 83ms linear;
+  --q-motion-move: 167ms cubic-bezier(0, 0, 0, 1);
+
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
 
@@ -98,16 +101,18 @@ body {
 
 :focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 html :is(div, a, span, button, img):focus:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 :focus-visible:is(a, button, input, select, textarea, [role="button"], [tabindex]) {
-  box-shadow: none;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 ::-webkit-scrollbar {
@@ -134,9 +139,7 @@ button,
 [role="button"],
 input,
 select {
-  transition-property: color, background-color, border-color, opacity, transform;
-  transition-duration: 100ms;
-  transition-timing-function: ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade), border-color var(--q-motion-fade), opacity var(--q-motion-fade), transform var(--q-motion-move);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -162,12 +165,13 @@ select {
   color: var(--q-text-primary);
   font-family: var(--q-font-text);
   font-size: 14px;
-  transition: opacity 100ms ease-out;
+  transition: opacity var(--q-motion-fade);
 }
 
 .PP7LM0Ow1K5qkR8WElLpt._2yAm5LY_eu-Vg_52l0HFlM:focus-visible {
   outline: 1px solid var(--q-stroke-control);
   outline-offset: -1px;
+  box-shadow: none;
 }
 
 .PP7LM0Ow1K5qkR8WElLpt ._2EstNjFIIZm_WUSKm5Wt7n {
@@ -192,7 +196,7 @@ select {
   font-family: var(--q-font-text);
   font-size: 14px;
   line-height: 20px;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 .WUOrULWKkGLl3ZUQdDXg8 + ._1n7Wloe5jZ6fSuvV18NNWI {
@@ -348,7 +352,7 @@ select {
   color: var(--q-text-primary);
   font-family: var(--q-font-text);
   font-size: 14px;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 .MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva._1oERP7bVictkby2hP4BBva:hover {

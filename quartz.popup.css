@@ -53,6 +53,9 @@
 
   --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
 
+  --q-motion-fade: 83ms linear;
+  --q-motion-move: 167ms cubic-bezier(0, 0, 0, 1);
+
   --q-radius-control: 4px;
   --q-radius-overlay: 8px;
 
@@ -98,16 +101,18 @@ body {
 
 :focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 html :is(div, a, span, button, img):focus:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 :focus-visible:is(a, button, input, select, textarea, [role="button"], [tabindex]) {
-  box-shadow: none;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 ::-webkit-scrollbar {
@@ -134,9 +139,7 @@ button,
 [role="button"],
 input,
 select {
-  transition-property: color, background-color, border-color, opacity, transform;
-  transition-duration: 100ms;
-  transition-timing-function: ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade), border-color var(--q-motion-fade), opacity var(--q-motion-fade), transform var(--q-motion-move);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -202,7 +205,7 @@ select {
   border-radius: var(--q-radius-control);
   line-height: 20px;
   color: var(--q-text-primary);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 .ModalDialogPopup .DialogDropDownMenu .DialogDropDownMenu_Item:is(:hover, :focus) {
@@ -283,7 +286,7 @@ select {
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
   color: var(--q-text-primary);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 .ModalDialogPopup ._1WKUOT3FdB9-48MMP0Tz9l._1WKUOT3FdB9-48MMP0Tz9l:hover {
@@ -336,7 +339,7 @@ select {
   --color-text-body-title: var(--q-text-primary);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 .ModalDialogPopup input[type="radio"] {
@@ -347,7 +350,7 @@ select {
   border: 1px solid var(--q-stroke-strong);
   border-radius: 50%;
   background: transparent;
-  transition: background-color 83ms linear, border-color 83ms linear;
+  transition: background-color var(--q-motion-fade), border-color var(--q-motion-fade);
 }
 
 .ModalDialogPopup input[type="radio"]:not(:disabled):hover {
@@ -411,6 +414,7 @@ select {
 
 .ModalDialogPopup .ModalPosition:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 
 .ModalDialogPopup .ModalPosition:focus-visible::after {
@@ -421,6 +425,7 @@ select {
   pointer-events: none;
   outline: 2px solid var(--q-focus-outer);
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 .MillenniumWindow_GameProperties .X3pN_ESh0aoxmm2nK65Hu.X3pN_ESh0aoxmm2nK65Hu.X3pN_ESh0aoxmm2nK65Hu {
@@ -495,7 +500,7 @@ select {
   font-weight: 400;
   line-height: 20px;
   text-shadow: none;
-  transition: color 83ms linear, background-color 83ms linear;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6, .qq2xItSXjpCsNrcxyPJtO) .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton:not(.TEWmsM70ZLEOxLAjDMpcv) {
@@ -548,7 +553,7 @@ select {
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  transition: background-color 83ms linear, border-color 83ms linear;
+  transition: background-color var(--q-motion-fade), border-color var(--q-motion-fade);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogTextInputBase.DialogTextInputBase.DialogTextInputBase:not(:disabled):hover {
@@ -585,7 +590,7 @@ select {
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  transition: color 83ms linear, background-color 83ms linear;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogDropDown.DialogDropDown.DialogDropDown:not(:disabled, .Disabled):hover {
@@ -617,7 +622,7 @@ select {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
   border-radius: var(--q-radius-control);
-  transition: background-color 83ms linear;
+  transition: background-color var(--q-motion-fade);
 }
 
 :is(.ModalDialogPopup, .MillenniumDesktopSidebar, .Woh0kBQCmatzC1daBX9i6) .DialogCheckbox .SVGIcon_DialogCheck {
@@ -763,7 +768,7 @@ select {
   background: none;
   color: var(--q-text-secondary);
   font-family: var(--q-font-text);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._1-vlriAtKYDViAEunue4VO._1-vlriAtKYDViAEunue4VO:hover,
@@ -864,7 +869,7 @@ select {
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
   background: none;
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
-  transition: background-color 83ms linear;
+  transition: background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo:not(.aIeh3X5T2M074RLW1qn6_):hover ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
@@ -879,7 +884,7 @@ select {
   background: var(--q-accent-fill);
   transform: none;
   opacity: 0;
-  transition: opacity 83ms linear, background-color 83ms linear;
+  transition: opacity var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
@@ -906,7 +911,7 @@ select {
   height: 12px;
   background: var(--q-text-secondary);
   box-shadow: none;
-  transition: transform 167ms cubic-bezier(0, 0, 0, 1), background-color 83ms linear;
+  transition: transform var(--q-motion-move), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi-._1PQppcgkuXQAiFPar9AGi- {
@@ -961,7 +966,7 @@ select {
   color: var(--q-text-secondary);
   background: none;
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .HijmccPB1BKyhOwhX1EVl.HijmccPB1BKyhOwhX1EVl:hover {
@@ -1058,7 +1063,7 @@ select {
   border-radius: var(--q-radius-control);
   font-family: var(--q-font-text);
   font-size: 14px;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 .ClipManager ._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub._28eIRmQ229ntDIyQXTn3Ub ._2X6Uf9dpYzWmrq3hGfefrI {
@@ -1143,7 +1148,7 @@ select {
   font-weight: 600;
   text-transform: none;
   color: var(--q-text-secondary);
-  transition: color 100ms ease-out;
+  transition: color var(--q-motion-fade);
 }
 
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3mOBJyckqa4Zt5FoB_dBhZ._3mOBJyckqa4Zt5FoB_dBhZ:hover,
@@ -1163,7 +1168,7 @@ select {
   color: var(--q-text-secondary);
   background: transparent;
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 ._2rxrVvbku0AC8Qbequ4-z9 ._2SvsKGOQeIoV8laKj5Ql5s ._2YSm1vJtLeKb9BbihsLY1F ._2_4_nZy-T2C3pHa81tGH76 ._3mCrTKGesl-jD-k-buQ13_._3mCrTKGesl-jD-k-buQ13_:hover {

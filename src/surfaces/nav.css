@@ -47,7 +47,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: background-color 83ms linear;
+  transition: background-color var(--q-motion-fade);
 }
 
 :is([q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], :where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"]), .QuartzNavItem)::before {

@@ -16,7 +16,7 @@
   color: var(--q-text-primary);
   font-family: var(--q-font-text);
   font-size: 14px;
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="BranchBar.NotificationHeader"] [q="BranchBar.AllNotificationsButton"][q="BranchBar.AllNotificationsButton"]:hover {

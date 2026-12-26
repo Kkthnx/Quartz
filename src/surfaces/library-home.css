@@ -30,7 +30,7 @@
   font-family: var(--q-font-display);
   font-size: 20px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 28px;
   color: var(--q-text-primary);
 }
 
@@ -49,7 +49,7 @@
 [q="PageButtons"] :is([q="ShowcaseHeader.PageLeft"], [q="ShowcaseHeader.PageRight"]) {
   color: var(--q-text-secondary);
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out, opacity 100ms ease-out;
+  transition: background-color var(--q-motion-fade), opacity var(--q-motion-fade);
 }
 
 [q="PageClickContainer"] :is([q="HeaderPageControls.PageLeft"], [q="HeaderPageControls.PageRight"]):not([q="HeaderPageControls.Disabled"]):hover,
@@ -119,7 +119,7 @@
   font-weight: 400;
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="NewUpdates.GameIconAndName"]:hover {
@@ -147,7 +147,7 @@
   color: var(--q-text-secondary);
   opacity: 1;
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="AddShowcaseRow"][q="ButtonHovered"] [q="AddShowcase"] {
@@ -171,7 +171,7 @@
   font-family: var(--q-font-display);
   font-size: 20px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 28px;
   color: var(--q-text-primary);
 }
 
@@ -190,7 +190,8 @@
    button that actually takes keyboard focus. */
 :is([q="CollectionDropDown"], [q="SortingDropDownLabel.SortingDropDown"]) .DialogDropDown:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 [q="SortingDropDownLabel.SortingDropDown"] [q="SortingDropDownLabel"] {
@@ -211,7 +212,7 @@
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 [q="SortingDropDownLabel.SortingDropDown"] .DialogDropDown:hover {
@@ -247,7 +248,8 @@
    gets the shared ring, which Steam only draws in its Big Picture mode. */
 [q="Sortable"] [q="LibraryItemBox"]:focus-visible {
   outline: 2px solid var(--q-focus-outer);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
 /* The What's New row clips above its tiles and each tile clips its game
@@ -256,6 +258,7 @@
 [q="PartnerEventRowCapsule"] [q="NewUpdates.GameIconAndName"]:focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 /* Collection page. The note that only ready to play games are shown. */

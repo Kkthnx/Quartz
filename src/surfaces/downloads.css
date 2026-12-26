@@ -38,7 +38,9 @@
   background: linear-gradient(to right, var(--q-bg-layer) 0%, var(--q-bg-layer) 35%, transparent 100%);
 }
 
-/* Graph stats. The disk legend swatch shares its color with the disk line. */
+/* Graph stats. The disk legend swatch shares its color with the disk line.
+   Steam sets the figures 12px bold under its stat scope, so the figure key
+   is repeated to outweigh it. */
 [q="GraphAndStats.LegendText"][q="GraphAndStats.LegendText"][q="GraphAndStats.LegendText"] {
   font-size: 12px;
   font-weight: 400;
@@ -46,10 +48,11 @@
   color: var(--q-text-secondary);
 }
 
-[q="GraphAndStats.Figure"] {
+[q="GraphAndStats.Figure"][q="GraphAndStats.Figure"][q="GraphAndStats.Figure"] {
   font-family: var(--q-font-text);
   font-size: 14px;
   font-weight: 600;
+  line-height: 20px;
   color: var(--q-text-primary);
 }
 
@@ -126,7 +129,7 @@
 
 /* Rows. */
 [q="SectionItem"] {
-  transition: background-color 100ms ease-out;
+  transition: background-color var(--q-motion-fade);
 }
 
 [q="SectionItem"]:hover {
@@ -233,7 +236,7 @@
   background: var(--q-row-button-bg);
   box-shadow: var(--q-row-button-edge);
   border-radius: var(--q-radius-control);
-  transition: color 100ms ease-out, background-color 100ms ease-out;
+  transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
 }
 
 /* Secondary is the card style with the control edge. */
@@ -315,6 +318,7 @@
    rounded clip cuts it, so the ring moves inside the row. */
 [q="ItemLists"] [q="DownloadsPage.SectionItemWrapper"]:focus:focus-visible {
   outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
 /* High contrast mode forces backgrounds and drops box shadows, which would
