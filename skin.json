@@ -17,6 +17,7 @@
     { "MatchRegexString": "^notificationtoasts_", "TargetCss": "quartz.overlay.css" },
     { "MatchRegexString": "_Find$", "TargetCss": "quartz.overlay.css" },
     { "MatchRegexString": "^SP Overlay:", "TargetCss": "quartz.overlay.css" },
+    { "MatchRegexString": "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Daftar masuk ke Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Вхід до Steam|تسجيل الدخول إلى Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$", "TargetCss": "quartz.signin.css" },
     { "MatchRegexString": "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*", "TargetCss": "quartz.web.css" }
   ],
   "Conditions": {
@@ -26,8 +27,8 @@
       "description": "Choose the color set for backgrounds and text.",
       "values": {
         "Graphite": {},
-        "Slate": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^notificationtoasts_", "_Find$", "^SP Overlay:", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-slate.css" } },
-        "OLED": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^notificationtoasts_", "_Find$", "^SP Overlay:", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-oled.css" } }
+        "Slate": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^notificationtoasts_", "_Find$", "^SP Overlay:", "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Daftar masuk ke Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Вхід до Steam|تسجيل الدخول إلى Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-slate.css" } },
+        "OLED": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^notificationtoasts_", "_Find$", "^SP Overlay:", "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Daftar masuk ke Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Вхід до Steam|تسجيل الدخول إلى Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/base-oled.css" } }
       }
     },
     "Font": {
@@ -36,7 +37,7 @@
       "description": "Choose the typeface used across Steam.",
       "values": {
         "Segoe UI Variable": {},
-        "Steam default": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^notificationtoasts_", "_Find$", "^SP Overlay:", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/font-steam-default.css" } }
+        "Steam default": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container", "^notificationtoasts_", "_Find$", "^SP Overlay:", "^(Aanmelden bij Steam|Accedi a Steam|Bei Steam anmelden|Bejelentkezés a Steambe|Conectează-te la Steam|Daftar masuk ke Steam|Iniciar a sessão no Steam|Iniciar sesión en Steam|Iniciar sessão no Steam|Kirjaudu Steamiin|Log på Steam|Logg inn på Steam|Logga in på Steam|Login ke Steam|Přihlášení do služby Steam|Se connecter à Steam|Sign in to Steam|Steam 로그인|Steam'e Giriş Yap|Steamにサインイン|Zaloguj się do Steam|Đăng nhập vào Steam|Σύνδεση στο Steam|Войти в Steam|Вписване в Steam|Вхід до Steam|تسجيل الدخول إلى Steam|เข้าสู่ระบบ Steam|登入 Steam|登录 Steam|登录蒸汽平台)$", "^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "options/font-steam-default.css" } }
       }
     },
     "Density": {
@@ -102,6 +103,15 @@
         "Automatic": {},
         "Compact": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/navigation-pane-compact.css" } },
         "Expanded": { "TargetCss": { "affects": ["^Steam$", "Menu$", "Supernav$", ".ModalDialogPopup", ".FullModalOverlay", ".friendsui-container"], "src": "options/navigation-pane-expanded.css" } }
+      }
+    },
+    "Store colors": {
+      "tab": "Look",
+      "default": "Match Quartz",
+      "description": "Match Quartz recolors the parts of the store and community that Steam renames with every update. Steam leaves those as they are.",
+      "values": {
+        "Match Quartz": { "TargetJs": { "affects": ["^https://(store\\.steampowered|steamcommunity|help\\.steampowered)\\.com/(?!login|join|checkout|account|en/wizard/Login).*"], "src": "quartz.store.js" } },
+        "Steam": {}
       }
     },
     "Page footer": {

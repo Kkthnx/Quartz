@@ -22,7 +22,7 @@ const tokens = steamTokens(steamui);
 const resolveClass = classResolver(loadClasses(join(root, "tools", "classes.json")), tokens);
 const header = `/* Quartz ${version}, built for Steam changelist ${changelist ?? "unknown"}. Do not edit, built from src/. */\n`;
 
-const jobs = ["main", "menu", "popup", "friends", "overlay", "web"].map((n) => ({
+const jobs = ["main", "menu", "popup", "friends", "overlay", "signin", "web"].map((n) => ({
   src: join(root, "src", "entries", `${n}.css`),
   out: join(root, `quartz.${n}.css`),
   name: `quartz.${n}.css`,

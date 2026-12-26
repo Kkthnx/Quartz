@@ -1,0 +1,191 @@
+/* The window for signing in and choosing an account. Colors, type and shapes only: sizes stay
+   Steam's, as the window has a fixed size. */
+html,
+body,
+[q="SignIn.Backdrop"][q="SignIn.Backdrop"],
+[q="SignIn.UserChooser"][q="SignIn.UserChooser"],
+[q="SignIn.PinPrompt"][q="SignIn.PinPrompt"] {
+  background: var(--q-bg-base);
+}
+
+[q="SignIn.Window"][q="SignIn.Window"][q="SignIn.Window"] {
+  border-color: var(--q-stroke-control);
+  box-shadow: none;
+  font-family: var(--q-font-text);
+}
+
+[q="SignIn.Form"] [q="SignIn.EmbeddedRoot"][q="SignIn.EmbeddedRoot"],
+[q="SignIn.Form"] [q="SignIn.StandardLayout"][q="SignIn.StandardLayout"][q="SignIn.StandardLayout"],
+[q="SignIn.Form"] [q="SignIn.StandardLayout"] [q="SignIn.FormContainer"][q="SignIn.FormContainer"] {
+  background: transparent;
+}
+
+[q="SignIn.Form"] [q="SignIn.StandardLayout"] [q="SignIn.PrimaryHeader"][q="SignIn.PrimaryHeader"],
+[q="SignIn.Form"] [q="SignIn.RefreshTitle"][q="SignIn.RefreshTitle"],
+[q="SignIn.WhosPlaying"][q="SignIn.WhosPlaying"][q="SignIn.WhosPlaying"][q="SignIn.WhosPlaying"] {
+  color: var(--q-text-primary);
+  font: 600 28px/36px var(--q-font-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[q="SignIn.Form"] [q="SignIn.FieldLabel"][q="SignIn.FieldLabel"][q="SignIn.FieldLabel"] {
+  color: var(--q-text-primary);
+  font: 400 14px/20px var(--q-font-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Text boxes. The bottom edge is the accent while typing, and 1px of padding makes room for it. */
+[q="SignIn.Form"] [q="SignIn.TextInput"][q="SignIn.TextInput"] {
+  color: var(--q-text-primary);
+  background: var(--q-fill-control);
+  border: 1px solid var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  padding: 10px 10px 11px;
+  font: 400 14px/20px var(--q-font-text);
+  transition: background-color var(--q-motion-fade);
+}
+
+[q="SignIn.Form"] [q="SignIn.TextInput"][q="SignIn.TextInput"]:hover {
+  background: var(--q-fill-control-hover);
+}
+
+[q="SignIn.Form"] [q="SignIn.TextInput"][q="SignIn.TextInput"]:focus {
+  background: var(--q-bg-layer);
+  border-bottom: 2px solid var(--q-accent-fill);
+  padding-bottom: 10px;
+}
+
+[q="SignIn.Form"] [q="SignIn.TextInput"][q="SignIn.TextInput"][q="SignIn.Danger"] {
+  border-color: var(--q-critical);
+}
+
+[q="SignIn.Form"] [q="SignIn.TextInput"][q="SignIn.TextInput"]:disabled {
+  color: var(--q-text-disabled);
+  border-color: var(--q-stroke-subtle);
+}
+
+[q="SignIn.Form"] [q="SignIn.Checkbox"][q="SignIn.Checkbox"] {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+  border-radius: var(--q-radius-control);
+}
+
+[q="SignIn.Form"] [q="SignIn.CheckboxField"]:hover [q="SignIn.Checkbox"][q="SignIn.Checkbox"] {
+  background: var(--q-fill-subtle-hover);
+}
+
+[q="SignIn.Form"] [q="SignIn.CheckboxField"] [q="SignIn.Checkbox"][q="SignIn.Checkbox"][aria-checked="true"] {
+  background: var(--q-accent-fill);
+  box-shadow: none;
+}
+
+[q="SignIn.Form"] [q="SignIn.CheckboxField"]:hover [q="SignIn.Checkbox"][q="SignIn.Checkbox"][aria-checked="true"] {
+  background: var(--q-accent-fill-hover);
+}
+
+[q="SignIn.Form"] [q="SignIn.Checkbox"] [q="SignIn.CheckboxCheck"],
+[q="SignIn.Form"] [q="SignIn.Checkbox"] [q="SignIn.CheckboxCheck"] :is(path, polyline) {
+  color: var(--q-on-accent);
+  stroke: var(--q-on-accent);
+}
+
+[q="SignIn.Form"] [q="SignIn.CheckboxField"] [q="SignIn.CheckboxLabel"][q="SignIn.CheckboxLabel"] {
+  color: var(--q-text-primary);
+  padding-inline-start: 8px;
+  font: 400 14px/20px var(--q-font-text);
+}
+
+[q="SignIn.Form"] [q="SignIn.SubmitButton"][q="SignIn.SubmitButton"] {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill);
+  border-radius: var(--q-radius-control);
+  padding: 10px 12px;
+  font: 400 14px/20px var(--q-font-text);
+  transition: background-color var(--q-motion-fade);
+}
+
+[q="SignIn.Form"] [q="SignIn.SubmitButton"][q="SignIn.SubmitButton"]:hover {
+  background: var(--q-accent-fill-hover);
+}
+
+[q="SignIn.Form"] [q="SignIn.SubmitButton"][q="SignIn.SubmitButton"]:active {
+  background: var(--q-accent-fill-pressed);
+}
+
+/* The spinner replaces the label while Steam checks. */
+[q="SignIn.Form"] [q="SignIn.SubmitButton"][q="SignIn.SubmitButton"][q="SignIn.SubmitLoading"] {
+  color: transparent;
+}
+
+[q="SignIn.Form"] :is([q="SignIn.RefreshQuit"], [q="SignIn.Offline"], [q="SignIn.TryAgain"]):is(button, a, div) {
+  color: var(--q-text-primary);
+  background: var(--q-fill-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+  padding: 10px 12px;
+  font: 400 14px/20px var(--q-font-text);
+}
+
+[q="SignIn.Form"] :is([q="SignIn.RefreshQuit"], [q="SignIn.Offline"], [q="SignIn.TryAgain"]):is(button, a, div):hover {
+  background: var(--q-fill-control-hover);
+}
+
+[q="SignIn.Form"] :is([q="SignIn.RefreshQuit"], [q="SignIn.Offline"], [q="SignIn.TryAgain"]):is(button, a, div):active {
+  background: var(--q-fill-control-pressed);
+}
+
+[q="SignIn.Form"] :is([q="SignIn.Text"], [q="SignIn.UseMobileApp"], [q="SignIn.InsecureComputer"], [q="SignIn.RefreshReason"], [q="SignIn.AccountLabel"], [q="SignIn.Description"]):is(div, span, label),
+[q="SignIn.Form"] [q="SignIn.EmbeddedRoot"] [q="SignIn.Footer"][q="SignIn.Footer"],
+[q="SignIn.Status"][q="SignIn.Status"] {
+  color: var(--q-text-secondary);
+}
+
+/* Steam fades this one to half, which is too faint to read. */
+[q="SignIn.Form"] [q="SignIn.Description"][q="SignIn.Description"][q="SignIn.Description"] {
+  opacity: 1;
+}
+
+[q="SignIn.Form"] [q="SignIn.TextLink"][q="SignIn.TextLink"] {
+  color: var(--q-accent-text);
+  text-decoration: none;
+}
+
+[q="SignIn.Form"] [q="SignIn.TextLink"][q="SignIn.TextLink"]:hover {
+  color: var(--q-accent-text);
+  text-decoration: underline;
+}
+
+[q="SignIn.Form"] [q="SignIn.FormError"][q="SignIn.FormError"] {
+  color: var(--q-critical);
+}
+
+[q="SignIn.Form"] [q="SignIn.QR"][q="SignIn.QR"][q="SignIn.QR"] {
+  border-radius: var(--q-radius-overlay);
+  overflow: hidden;
+}
+
+/* The steps after the password: approve on the phone or type a code. */
+[q="SignIn.Form"] :is([q="SignIn.Confirmation"], [q="SignIn.ConfirmationEntry"], [q="SignIn.CodeField"]):is(div) {
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
+  border-radius: var(--q-radius-overlay);
+}
+
+[q="SignIn.Form"] [q="SignIn.Confirmation"] [q="SignIn.ConfirmationText"][q="SignIn.ConfirmationText"],
+[q="SignIn.Form"] [q="SignIn.AccountName"][q="SignIn.AccountName"][q="SignIn.AccountName"],
+[q="SignIn.Form"] [q="SignIn.CodeField"] [q="SignIn.CodeInput"][q="SignIn.CodeInput"] {
+  color: var(--q-text-primary);
+}
+
+[q="SignIn.Form"] :is([q="SignIn.MobileIcon"], [q="SignIn.EmailIcon"]):is(div, svg, img) {
+  color: var(--q-accent-text);
+}
+
+[q="SignIn.Form"] [q="SignIn.BackButton"][q="SignIn.BackButton"] [q="SignIn.BackArrow"] {
+  color: var(--q-text-primary);
+}

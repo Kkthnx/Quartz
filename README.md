@@ -2,7 +2,7 @@
 
 # Quartz
 
-Quartz is a skin for the Steam desktop client that gives it a clean, flat Windows 11 look. It restyles the title bar, library, game pages, downloads, menus, dialogs, the settings window, Friends & Chat, notifications, the in-game overlay, and the store and community pages. It is plain CSS plus one small script for the menu button of the navigation pane. The script only remembers whether the pane is open, on your own PC, and sends nothing anywhere. Sign-in, account and checkout pages are left as Steam ships them.
+Quartz is a skin for the Steam desktop client that gives it a clean, flat Windows 11 look. It restyles the title bar, library, game pages, downloads, menus, dialogs, the settings window, Friends & Chat, notifications, the in-game overlay, the sign-in window, and the store and community pages. It is plain CSS plus two small scripts. One runs the menu button of the navigation pane and remembers whether the pane is open. The other recolors store pages by reading their style rules. Neither sends anything anywhere, and no script runs in the sign-in window. Sign-in, account and checkout pages are left as Steam ships them.
 
 ![The Steam library home with Quartz](assets/library.jpg)
 
@@ -24,6 +24,7 @@ Look tab
 - Base picks the color set, Graphite, Slate or OLED
 - Font picks Segoe UI Variable or the Steam default
 - Density picks Comfortable or Compact
+- Store colors makes the store match Quartz, or leaves the parts Steam keeps renaming as they are
 
 Library tab
 - Game page header makes the header art Full or Short
@@ -32,11 +33,21 @@ Library tab
 - Play button takes the theme color or your Windows accent color
 
 Window tab
-- Navigation pane has a menu button by default. It can also follow the window width, or stay compact or expanded. Only the menu button uses the script
+- Navigation pane has a menu button by default. It can also follow the window width, or stay compact or expanded. Only the menu button uses its script
 - Wallet balance can be shown or hidden
 - Page footer on store and community pages can be shown or hidden
 
 The Play button and status colors can be changed in the theme color settings.
+
+## Startup picture
+
+Steam draws its startup window before any theme loads, so this step is separate and optional. Close Steam, then run this in the Quartz folder.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\splash.ps1
+```
+
+It swaps one picture in the Steam folder and keeps the original beside it. Add `-Restore` to undo it. A Steam update can bring the old picture back, and then you can run it again.
 
 ## Compatibility
 
