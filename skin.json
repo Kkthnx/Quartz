@@ -4,6 +4,8 @@
   "author": "Kkthnx",
   "version": "0.1.0",
   "github": { "owner": "Kkthnx", "repo_name": "Quartz" },
+  "header_image": "https://raw.githubusercontent.com/Kkthnx/Quartz/main/assets/header.jpg",
+  "splash_image": "https://raw.githubusercontent.com/Kkthnx/Quartz/main/assets/game-page.jpg",
   "RootColors": "colors.css",
   "Patches": [
     { "MatchRegexString": "^Steam$", "TargetCss": "quartz.main.css" },

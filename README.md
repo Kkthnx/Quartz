@@ -4,6 +4,10 @@
 
 Quartz is a skin for the Steam desktop client that gives it a clean, flat Windows 11 look. It restyles the title bar, library, game pages, downloads, menus, dialogs, the settings window, Friends & Chat, and the store and community pages. It runs as plain CSS with no scripts. Sign-in, account and checkout pages are left as Steam ships them.
 
+![The Steam library home with Quartz](assets/library.jpg)
+
+![A game page with Quartz](assets/game-page.jpg)
+
 ## Install
 
 Quartz needs Millennium 3.7 or newer and is tested on 3.10.0.

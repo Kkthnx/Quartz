@@ -490,6 +490,12 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   color: var(--q-text-secondary);
 }
 
+/* Community content title. A plain section title like Activity above it. */
+[q="CommunityContentContainer"] [q="CommunityContentHeader"][q="CommunityContentHeader"] {
+  background: none;
+  padding-inline: 0;
+}
+
 /* Small updates and patch notes, with a wrench beside the title. */
 [q="SmallUpdate"][q="SmallUpdate"][q="SmallUpdate"] {
   background: var(--q-surface-card);
