@@ -1098,6 +1098,10 @@ select {
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
 
+._27r3CjIYhU20TsukVgm25C * {
+  text-transform: none;
+}
+
 @media (forced-colors: active) {
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {
     outline: 1px solid ButtonText;

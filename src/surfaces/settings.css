@@ -291,6 +291,11 @@
    is redrawn from system colors. The knob and bar are system color fills, which
    the mode keeps, and the track gets an outline. A disabled toggle draws its
    track and knob in the disabled text color. */
+/* Column heads on the Notifications page. Windows writes them as sentences. */
+[q="NotificationSettings.ColumnHeads"] * {
+  text-transform: none;
+}
+
 @media (forced-colors: active) {
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
     outline: 1px solid ButtonText;

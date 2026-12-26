@@ -342,3 +342,49 @@
     outline-offset: -1px;
   }
 }
+
+/* Expanders. Steam mixes a plus sign and a double arrow. Windows has one
+   chevron, down for closed and up for open, on the label's center line. */
+.friendsui-container .groupName .ExpandPlusMinus.ExpandPlusMinus {
+  flex: none;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  margin: 0 3px 0 2px;
+  background: currentColor;
+  -webkit-mask: svg("chevron-left") center / 10px no-repeat;
+  transform: rotate(90deg);
+}
+
+.friendsui-container .groupName.Collapsed .ExpandPlusMinus.ExpandPlusMinus {
+  transform: rotate(-90deg);
+}
+
+.friendsui-container .ExpandPlusMinus svg,
+.friendsui-container .ToggleGroupChatList svg > * {
+  visibility: hidden;
+}
+
+/* Steam turns this one itself, from pointing left. */
+.friendsui-container .ToggleGroupChatList.ToggleGroupChatList {
+  display: flex;
+  align-items: center;
+  padding: 0 3px 0 2px;
+}
+
+.friendsui-container .ToggleGroupChatList svg {
+  width: 10px;
+  height: 10px;
+  background: var(--q-text-tertiary);
+  -webkit-mask: svg("chevron-left") center / 10px no-repeat;
+}
+
+/* An outline like the search and add friend buttons above it. */
+.friendsui-container .createChatRoomButton .Bubble {
+  fill: none;
+  stroke: currentColor;
+}
+
+.friendsui-container .createChatRoomButton line {
+  stroke: currentColor;
+}

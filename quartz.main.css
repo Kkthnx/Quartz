@@ -304,6 +304,24 @@ select {
   stroke: currentColor;
 }
 
+.window_resize_grip {
+  background-image: none;
+}
+
+._1Ky59qmywxOUtNcI1cgmkX._1Ky59qmywxOUtNcI1cgmkX,
+._1Ky59qmywxOUtNcI1cgmkX .GG9wVQz6PLlhGHlJyZh4E,
+._3cykd-VfN_xBxf3Qxriccm._3cykd-VfN_xBxf3Qxriccm {
+  margin-top: 0;
+}
+
+._3cykd-VfN_xBxf3Qxriccm._3cykd-VfN_xBxf3Qxriccm {
+  height: 32px;
+}
+
+._5wILZhsLODVwGfcJ0hKmJ ._2g5IWlW-y29ESjbgBy_d-D {
+  display: none;
+}
+
 ._3cykd-VfN_xBxf3Qxriccm ._2Szzh5sKyGgnLUR870zbDE {
   border-radius: var(--q-radius-control);
   transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
@@ -558,9 +576,17 @@ select {
   background: var(--q-bg-layer);
   border-bottom: 1px solid var(--q-stroke-subtle);
   box-shadow: none;
+  box-sizing: border-box;
+  height: 38px;
+  padding-block: 0;
 }
 
-.UkR3sY319PuaUNuUWks2K .MZPxEZcxAGtPDf1NYtouS.MZPxEZcxAGtPDf1NYtouS {
+.UkR3sY319PuaUNuUWks2K ._3izqEKa-zuPIrUDSm1bRvf._3izqEKa-zuPIrUDSm1bRvf {
+  display: flex;
+  align-items: center;
+}
+
+.UkR3sY319PuaUNuUWks2K.UkR3sY319PuaUNuUWks2K .MZPxEZcxAGtPDf1NYtouS.MZPxEZcxAGtPDf1NYtouS.MZPxEZcxAGtPDf1NYtouS {
   font-family: var(--q-font-text);
   font-size: 12px;
   color: var(--q-text-secondary);
@@ -568,6 +594,17 @@ select {
 
 .UkR3sY319PuaUNuUWks2K ._3izqEKa-zuPIrUDSm1bRvf._3izqEKa-zuPIrUDSm1bRvf {
   color: var(--q-text-secondary);
+}
+
+.UkR3sY319PuaUNuUWks2K ._3KaB94Jl4r0hFkthDPJy09._3KaB94Jl4r0hFkthDPJy09 svg {
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13 8A5 5 0 1 1 11.2 4.16L13 5.7M13 2.5V5.7H9.8' stroke='%23000' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+.UkR3sY319PuaUNuUWks2K ._3KaB94Jl4r0hFkthDPJy09._3KaB94Jl4r0hFkthDPJy09 svg path {
+  visibility: hidden;
 }
 
 .UkR3sY319PuaUNuUWks2K ._3KaB94Jl4r0hFkthDPJy09._3KaB94Jl4r0hFkthDPJy09:hover {
@@ -3069,6 +3106,10 @@ button.DialogButton._3Cdin80d-hVsakHUZboheb:is(._2bJqZ-CdH4oxe-VpUp0yvW, ._3nJyY
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderHandle {
   background: var(--q-text-primary);
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+}
+
+._27r3CjIYhU20TsukVgm25C * {
+  text-transform: none;
 }
 
 @media (forced-colors: active) {

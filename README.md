@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="Quartz logo" width="96" height="96">
+
 # Quartz
 
 Quartz is a skin for the Steam desktop client that gives it a clean, flat Windows 11 look. It restyles the title bar, library, game pages, downloads, menus, dialogs, the settings window, Friends & Chat, and the store and community pages. It runs as plain CSS with no scripts. Sign-in, account and checkout pages are left as Steam ships them.

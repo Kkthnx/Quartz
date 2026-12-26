@@ -127,9 +127,17 @@
   background: var(--q-bg-layer);
   border-bottom: 1px solid var(--q-stroke-subtle);
   box-shadow: none;
+  box-sizing: border-box;
+  height: 38px;
+  padding-block: 0;
 }
 
-[q="URLBar"] [q="URLBar.URL"][q="URLBar.URL"] {
+[q="URLBar"] [q="URLBar.StatusIcon"][q="URLBar.StatusIcon"] {
+  display: flex;
+  align-items: center;
+}
+
+[q="URLBar"][q="URLBar"] [q="URLBar.URL"][q="URLBar.URL"][q="URLBar.URL"] {
   font-family: var(--q-font-text);
   font-size: 12px;
   color: var(--q-text-secondary);
@@ -137,6 +145,19 @@
 
 [q="URLBar"] [q="URLBar.StatusIcon"][q="URLBar.StatusIcon"] {
   color: var(--q-text-secondary);
+}
+
+/* Steam's reload glyph is two thick arrows. The Windows one is a single thin
+   arrow, drawn as a mask so it keeps following the text color. */
+[q="URLBar"] [q="URLBar.Reload"][q="URLBar.Reload"] svg {
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: svg("refresh") center / 16px no-repeat;
+}
+
+[q="URLBar"] [q="URLBar.Reload"][q="URLBar.Reload"] svg path {
+  visibility: hidden;
 }
 
 [q="URLBar"] [q="URLBar.Reload"][q="URLBar.Reload"]:hover {

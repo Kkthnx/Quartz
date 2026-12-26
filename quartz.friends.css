@@ -255,6 +255,10 @@ select {
   stroke: currentColor;
 }
 
+.window_resize_grip {
+  background-image: none;
+}
+
 .friendsui-container body,
 .friendsui-container .friendListHeaderContainer,
 .friendsui-container .FriendsListContent,
@@ -576,6 +580,48 @@ select {
     outline: 1px solid Highlight;
     outline-offset: -1px;
   }
+}
+
+.friendsui-container .groupName .ExpandPlusMinus.ExpandPlusMinus {
+  flex: none;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  margin: 0 3px 0 2px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 3.5L5.5 8L10 12.5' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+  transform: rotate(90deg);
+}
+
+.friendsui-container .groupName.Collapsed .ExpandPlusMinus.ExpandPlusMinus {
+  transform: rotate(-90deg);
+}
+
+.friendsui-container .ExpandPlusMinus svg,
+.friendsui-container .ToggleGroupChatList svg > * {
+  visibility: hidden;
+}
+
+.friendsui-container .ToggleGroupChatList.ToggleGroupChatList {
+  display: flex;
+  align-items: center;
+  padding: 0 3px 0 2px;
+}
+
+.friendsui-container .ToggleGroupChatList svg {
+  width: 10px;
+  height: 10px;
+  background: var(--q-text-tertiary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 3.5L5.5 8L10 12.5' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+}
+
+.friendsui-container .createChatRoomButton .Bubble {
+  fill: none;
+  stroke: currentColor;
+}
+
+.friendsui-container .createChatRoomButton line {
+  stroke: currentColor;
 }
 
 .friendsui-container .titleBarContainer.ChatTabs {

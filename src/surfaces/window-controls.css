@@ -32,3 +32,8 @@
 .windowControlButton.windowControlButton.title-area-icon :is(line, rect, polyline) {
   stroke: currentColor;
 }
+
+/* Windows 11 draws no dots in the corner. It still resizes the window. */
+.window_resize_grip {
+  background-image: none;
+}

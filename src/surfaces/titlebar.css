@@ -60,6 +60,23 @@
 
 @import "window-controls.css";
 
+/* One center line for the whole row. Steam pushes the menus, the logo and the
+   buttons down by 1 to 5px, which shows beside the window buttons. */
+[q="RootMenuBar"][q="RootMenuBar"],
+[q="RootMenuBar"] [q="RootMenuBar.Logo"],
+[q="BranchBar.TitleBarControls"][q="BranchBar.TitleBarControls"] {
+  margin-top: 0;
+}
+
+[q="BranchBar.TitleBarControls"][q="BranchBar.TitleBarControls"] {
+  height: 32px;
+}
+
+/* The pulsing sound waves crowd the megaphone, the accent fill is enough. */
+[q="BranchBar.AnnouncementsButton"] [q="BranchBar.AnnouncementWaves"] {
+  display: none;
+}
+
 /* Title bar buttons (announcements, notifications, Big Picture). Neutral ones
    are flat like Windows title bar buttons and only fill under the pointer.
    The active announcement is Steam's call to action, so it takes the accent
