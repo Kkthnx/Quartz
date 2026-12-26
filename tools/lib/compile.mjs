@@ -96,6 +96,7 @@ export function encodeIcon(file) {
 // Pure: reads sources, returns the result. The caller decides what to write.
 export function compile(entryPath, maps, opts = {}) {
   const iconDir = opts.iconDir ?? resolve(dirname(entryPath), "../icons");
+  const lookup = opts.resolve ?? ((ref) => resolveRef(maps, ref));
   const errors = [];
   const done = new Set();
   const parts = [];
@@ -128,7 +129,7 @@ export function compile(entryPath, maps, opts = {}) {
       out.push(
         line
           .replace(REF, (_, ref) => {
-            const r = resolveRef(maps, ref);
+            const r = lookup(ref);
             if (r.error) {
               errors.push(`${shown(file)}:${i + 1}: ${r.error}`);
               return `[q="${ref}"]`;

@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { contrast, clampAccent, toOklch, fromOklch } from "./lib/color.mjs";
+import { contrast, clampAccent } from "./lib/color.mjs";
 
 const TEXT = 4.5; // 1.4.3 normal text
 const UI = 3.0; // 1.4.11 non-text, control edges, focus, progress
@@ -65,10 +65,11 @@ export const PLAYS = ["#6CCB5F", "#FF8C00", "#2E7D32", "#B00020", "#000000", "#F
 const PLAY_FLOOR = 0.7;
 const ACCENT_BGS = ["bg-base", "bg-layer", "surface-card"];
 
-// Same lightness steps the CSS applies to --q-accent-fill.
-function shade(hex, dl) {
-  const { l, c, h } = toOklch(hex);
-  return fromOklch({ l: l + dl, c, h });
+// Same fades the CSS applies to --q-accent-fill and --q-play-face.
+function fade(hex, base, part) {
+  const rgb = (h) => [16, 8, 0].map((s) => (parseInt(h.slice(1), 16) >> s) & 255);
+  const under = rgb(base);
+  return "#" + rgb(hex).map((v, i) => Math.round(v * part + under[i] * (1 - part)).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
 function check(failures, fg, bg, fgHex, bgHex, need, why) {
@@ -103,7 +104,7 @@ export function main(palettePath, rolesPath) {
       const fill = clampAccent(accent);
       const label = `${accent}>${fill}`;
       for (const bg of ACCENT_BGS) check(failures, label, bg, fill, colors[bg], UI, "accent fill edge");
-      for (const [name, hex] of [["fill", fill], ["hover", shade(fill, 0.05)], ["pressed", shade(fill, -0.06)]]) {
+      for (const [name, hex] of [["fill", fill], ["hover", fade(fill, colors["bg-base"], 0.9)], ["pressed", fade(fill, colors["bg-base"], 0.8)]]) {
         check(failures, "on-accent", `${accent} ${name}`, colors["on-accent"], hex, TEXT, "primary button label");
       }
     }
@@ -112,7 +113,7 @@ export function main(palettePath, rolesPath) {
       const face = clampAccent(play, PLAY_FLOOR);
       const label = `${play}>${face}`;
       for (const bg of ACCENT_BGS) check(failures, label, bg, face, colors[bg], UI, "Play fill edge");
-      for (const [name, hex] of [["face", face], ["hover", shade(face, 0.05)], ["pressed", shade(face, -0.06)]]) {
+      for (const [name, hex] of [["face", face], ["hover", fade(face, colors["bg-base"], 0.9)], ["pressed", fade(face, colors["bg-base"], 0.88)]]) {
         check(failures, "on-play", `${play} ${name}`, colors["on-play"], hex, TEXT, "Play button label");
       }
     }

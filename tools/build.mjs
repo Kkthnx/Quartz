@@ -1,10 +1,11 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { extractClassMaps } from "./lib/classmap.mjs";
+import { classResolver, loadClasses } from "./lib/classes.mjs";
 import { compile, encodeIcon } from "./lib/compile.mjs";
-import { checkDrift } from "./lib/drift.mjs";
+import { checkDrift, steamTokens } from "./lib/drift.mjs";
 import { lintTree } from "./lib/lint.mjs";
+import { steamChangelist } from "./lib/steam-files.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MAIN_LIMIT = 122880;
@@ -16,10 +17,12 @@ if (!existsSync(steamui)) {
 }
 
 const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const { maps, changelist } = extractClassMaps(steamui);
+const changelist = steamChangelist(steamui);
+const tokens = steamTokens(steamui);
+const resolveClass = classResolver(loadClasses(join(root, "tools", "classes.json")), tokens);
 const header = `/* Quartz ${version}, built for Steam changelist ${changelist ?? "unknown"}. Do not edit, built from src/. */\n`;
 
-const jobs = ["main", "menu", "popup"].map((n) => ({
+const jobs = ["main", "menu", "popup", "friends", "web"].map((n) => ({
   src: join(root, "src", "entries", `${n}.css`),
   out: join(root, `quartz.${n}.css`),
   name: `quartz.${n}.css`,
@@ -43,7 +46,7 @@ for (const e of lintTree(join(root, "src"))) {
 }
 
 // Plain .Class selectors skip the class map, so check them against the client.
-for (const e of checkDrift(join(root, "src"), steamui)) {
+for (const e of checkDrift(join(root, "src"), steamui, tokens)) {
   failed = true;
   console.error(e);
 }
@@ -65,7 +68,7 @@ for (const f of icons) {
 // updated set of outputs on disk.
 const built = [];
 for (const job of jobs) {
-  const r = compile(job.src, maps, { iconDir });
+  const r = compile(job.src, null, { iconDir, resolve: resolveClass });
   if (r.errors.length) {
     failed = true;
     for (const e of r.errors) console.error(e);
