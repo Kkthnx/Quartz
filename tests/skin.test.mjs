@@ -99,3 +99,15 @@ test("colors.css has one :root block and every variable is named", () => {
   });
   assert.ok(vars >= 5);
 });
+
+// A rule like `.a:has(.b) > .c > :not(.d)` can match any element, so Chromium
+// restyles the whole window on every change. One of these made switching games
+// ten times slower.
+test("no rule guarded by :has() ends in a bare :not() or *", () => {
+  for (const name of ["main", "menu", "popup", "friends", "web"]) {
+    const css = readFileSync(join(root, `quartz.${name}.css`), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const m of css.matchAll(/([^{};]*:has\([^{};]*)\{/g)) {
+      assert.doesNotMatch(m[1].trim(), /[\s>+~](\*|:not\([^()]*\))$/, m[1].trim());
+    }
+  }
+});

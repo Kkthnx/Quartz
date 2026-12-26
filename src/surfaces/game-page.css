@@ -421,6 +421,86 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   color: var(--q-text-secondary);
 }
 
+/* The "would you recommend this game" bar. */
+[q="ReviewPrompt"][q="ReviewPrompt"] {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
+}
+
+[q="ReviewPrompt"] [q="ReviewPrompt.Rating"] {
+  background: none;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+[q="ReviewPrompt"] :is([q="ReviewPrompt.Playtime"], [q="ReviewPrompt.Text"]) {
+  font-weight: 400;
+  color: var(--q-text-primary);
+}
+
+[q="ReviewPrompt"] [q="ReviewPrompt.Playtime"] {
+  font-weight: 600;
+}
+
+[q="ReviewPrompt"] [q="ReviewPrompt.Button"] {
+  background: var(--q-fill-control);
+  border-radius: var(--q-radius-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  transition: background-color var(--q-motion-fade);
+}
+
+[q="ReviewPrompt"] [q="ReviewPrompt.Button"] * {
+  font-size: 14px;
+  color: var(--q-text-primary);
+}
+
+[q="ReviewPrompt"] [q="ReviewPrompt.Button"]:hover {
+  background: var(--q-fill-control-hover);
+}
+
+[q="ReviewPrompt"] [q="ReviewPrompt.Button"]:active {
+  background: var(--q-fill-control-pressed);
+}
+
+/* Post-game summary. Steam sinks it into the page with a dark glow. */
+[q="BoxCarousel"][q="BoxCarousel"] {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
+}
+
+[q="BoxCarousel"][q="BoxCarousel"]::before,
+[q="BoxCarousel"][q="BoxCarousel"]::after {
+  box-shadow: none;
+}
+
+/* Major update. Its text sits on a blurred copy of the art in Steam. */
+[q="LargeUpdate"] [q="LargeUpdate.Backdrop"] {
+  display: none;
+}
+
+[q="LargeUpdate"] [q="LargeUpdate.Title"][q="LargeUpdate.Title"] {
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
+[q="LargeUpdate"] [q="LargeUpdate.Summary"][q="LargeUpdate.Summary"] {
+  font-size: 14px;
+  color: var(--q-text-secondary);
+}
+
+/* Small updates and patch notes, with a wrench beside the title. */
+[q="SmallUpdate"][q="SmallUpdate"][q="SmallUpdate"] {
+  background: var(--q-surface-card);
+  box-shadow: none;
+}
+
+[q="SmallUpdate"] [q="SmallUpdate.Title"][q="SmallUpdate.Title"] {
+  font-weight: 600;
+  color: var(--q-text-primary);
+}
+
 /* Remaining text. Steam mixes 11px and 13px sizes, light weights, capitals
    and its own typeface on this page. All of it goes to the 12 and 14 steps. */
 :is([q="AppDetailsSection.Highlight"], [q="AppActivityDay.Event"], [q="AppInfo.Container"], [q="ViewLastNews"])[class],

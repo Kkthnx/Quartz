@@ -64,7 +64,10 @@
   display: contents;
 }
 
-[q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="BottomBarContainer"] > :not([q="BottomBarContainer.BottomBar"]) {
+/* No guard here on purpose. The column does nothing outside the grid, and a
+   :has() on a rule that can match any element makes Steam restyle the whole
+   window on every change. */
+[q="OuterFrame"] > [q="BottomBarContainer"] > :not([q="BottomBarContainer.BottomBar"]) {
   grid-column: 2;
 }
 
