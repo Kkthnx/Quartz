@@ -7,7 +7,7 @@ import { steamFiles } from "./steam-files.mjs";
 // checks that each such name still shows up in Steam's own files.
 const OWN = [/^MillenniumWindow_/, /^Millennium(Settings|DesktopSidebar(_\w+)?)$/, /^q-/];
 // Names in here belong to Steam's web pages, which are not in the client.
-const WEB = "surfaces/web.css";
+const WEB = ["surfaces/web.css", "surfaces/community.css"];
 const TOKEN = /-?[A-Za-z_][\w-]*/g;
 
 function walk(dir, ext, out = []) {
@@ -30,7 +30,7 @@ export function collectBareClasses(srcDir) {
   const found = new Map();
   for (const file of walk(srcDir, ".css")) {
     const shown = relative(srcDir, file).replaceAll("\\", "/");
-    if (shown === WEB) continue;
+    if (WEB.includes(shown)) continue;
     const text = blank(readFileSync(file, "utf8"));
     for (const m of text.matchAll(/([^{};]*)\{/g)) {
       const prelude = m[1];

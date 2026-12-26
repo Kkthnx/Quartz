@@ -596,3 +596,14 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
 [q="GamePage.ShowMore"][q="GamePage.ShowMore"][q="GamePage.ShowMore"]:hover {
   color: var(--q-text-primary);
 }
+
+/* Post-game summary. Steam sinks it into the page, the cards around it are flat. */
+[q="PostGame.Card"][q="PostGame.Card"][q="PostGame.Card"] {
+  background: var(--q-surface-card);
+  border-radius: var(--q-radius-overlay);
+}
+
+[q="PostGame.Card"][q="PostGame.Card"][q="PostGame.Card"]::after {
+  border-radius: var(--q-radius-overlay);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
+}

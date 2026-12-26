@@ -227,7 +227,7 @@ color: var(--q-text-primary);
 }
 :is(.btn_green_white_innerfade, .btnv6_green_white_innerfade, .btn_green_steamui)[class][class][class] {
 background: var(--q-play-face);
-color: var(--q-on-play);
+color: var(--q-on-play) !important;
 border-radius: var(--q-radius-control);
 box-shadow: none;
 text-shadow: none;
@@ -417,4 +417,214 @@ border-color: var(--q-stroke-subtle);
 }
 #footer[class] {
 background: var(--q-bg-base);
+}
+:is(.profile_small_header_texture, .friends_header_bg)[class][class],
+#BG_top_sharedfiles {
+background: var(--q-surface-card);
+}
+.profile_small_header_bg[class][class] {
+background: none;
+}
+:is(.profile_badges_header_title, .guides_home_section_title, .group_content_header, .rightSectionTopTitle, .rightSectionTitle, .rightbox_content_header)[class][class],
+.friends_nav h4,
+.profile_friends .state_block[class] {
+color: var(--q-text-primary);
+font-weight: 600;
+letter-spacing: normal;
+text-transform: none;
+}
+:is(.subtitle_ctn .subtitle, .rightDetailsBlock, .rightDetailsBlock p, .tagSearch, .tag_category_desc, .profile_xp_block_right, .profile_xp_block_remaining, .badge_progress_info, .profile_badges_sortoptions > span, .progress_info_bold, .friends_nav .count, .tradeoffer_welcome_ctn p, .right_controls_large_block .secondary, .apphub_FollowGameTooltip, .apphub_SectionFilterLabel, .commentthread_comment_timestamp, .ScreenshotManagementLabel)[class],
+.rightDetailsBlock > p,
+.tradeoffer_welcome_ctn > p,
+.profile_badges_sortoptions > span,
+#footerText .copyright[class] {
+color: var(--q-text-secondary);
+}
+:is(.commentthread_comment_text, .formatted_group_summary)[class] {
+color: var(--q-text-primary);
+}
+:is(.badge_view_details, .apphub_MostPopularLink)[class],
+.group_content_header_viewmore a[href],
+.group_overview_announcement_content .large_title[class],
+:is(.commentthread_comment_text, .formatted_group_summary) .bb_link[class],
+#footerText a[href] {
+color: var(--q-accent-text);
+}
+.profile_friends.title_bar[class][class] {
+background: var(--q-surface-card);
+border-radius: var(--q-radius-control);
+}
+.friends_list_ctn .friend_block_v2[class][class] {
+background: var(--q-surface-card);
+border-radius: var(--q-radius-control);
+}
+.friends_list_ctn .friend_block_v2[class][class]:hover {
+background: var(--q-surface-hover);
+}
+.friends_search_text_box[class][class] {
+color: var(--q-text-primary);
+background-color: var(--q-fill-control);
+border: 1px solid var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+}
+.games_list_tabs_ctn[class][class] {
+background: transparent;
+}
+.games_list_tab[class][class] {
+background: var(--q-surface-card);
+border-color: var(--q-stroke-subtle);
+}
+.games_list_tab[class][class]:hover {
+background: var(--q-surface-hover);
+}
+.games_list_tab[class][class].active {
+background: var(--q-surface-hover);
+box-shadow: inset 0 -2px var(--q-accent-fill);
+}
+.detailBox[class][class],
+.guideInfo[class] {
+background: transparent;
+}
+.guide_home_category_selection[class][class] {
+background: var(--q-surface-card);
+box-shadow: inset 0 0 0 1px var(--q-stroke-subtle);
+border-radius: var(--q-radius-control);
+}
+.workshopItemCollection[class][class] {
+background: var(--q-surface-card);
+border-radius: var(--q-radius-control);
+}
+:is(.guide_home_category_selection, .workshopItemCollection)[class][class]:hover {
+background: var(--q-surface-hover);
+}
+:is(.guide_home_category_count, .workshopItemAuthorLine, .workshopItemShortDesc)[class][class] {
+color: var(--q-text-secondary);
+}
+.workshopItemAuthorName[class][class] {
+color: var(--q-accent-text);
+}
+.searchTextContainer[class] {
+background: var(--q-fill-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+}
+.rightbox_list_selection_background[class] {
+background: var(--q-surface-hover);
+}
+.filterselect[class][class] {
+background: var(--q-fill-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+}
+.filterselect[class][class]:hover {
+background: var(--q-fill-control-hover);
+}
+.filterselect > .option[class],
+.filterselect > .option[class] .filterselect_subtext[class] {
+color: var(--q-text-primary);
+text-transform: none;
+}
+.group_tab[class][class] {
+background: transparent;
+}
+.group_tab[class][class].active {
+background: var(--q-surface-hover);
+border-radius: var(--q-radius-control);
+}
+:is(.group_content, .group_content_rule)[class][class] {
+background-image: none;
+}
+.group_associated_game[class][class] {
+background: var(--q-surface-card);
+}
+:is(.group_content, .group_overview_announcement_readmore)[class][class] {
+border-color: var(--q-stroke-subtle);
+}
+.newmodal[class][class] {
+color: var(--q-text-primary);
+background: var(--q-bg-layer);
+border: 1px solid var(--q-stroke-control);
+border-radius: var(--q-radius-overlay);
+box-shadow: var(--q-shadow-overlay);
+overflow: hidden;
+}
+.newmodal :is(.modal_top_bar, .newmodal_header_border)[class] {
+background: transparent;
+}
+.newmodal .newmodal_header[class][class] {
+background: transparent;
+}
+.newmodal .newmodal_header .title_text[class] {
+color: var(--q-text-primary);
+text-transform: none;
+}
+.newmodal .newmodal_content_border[class],
+.newmodal .newmodal_content[class] {
+background: transparent;
+}
+.DialogInput[class][class][class],
+.DialogDropDown[class][class][class] {
+color: var(--q-text-primary);
+background: var(--q-fill-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-color: transparent;
+border-radius: var(--q-radius-control);
+}
+.DialogButton[class][class].Secondary {
+color: var(--q-text-primary);
+background: var(--q-fill-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+}
+.DialogButton[class][class].Secondary:not(:disabled):hover {
+background: var(--q-fill-control-hover);
+}
+.DialogButton[class][class].Primary {
+color: var(--q-on-accent);
+background: var(--q-accent-fill);
+border-radius: var(--q-radius-control);
+}
+.DialogButton[class][class].Primary:not(:disabled):hover {
+background: var(--q-accent-fill-hover);
+}
+.DialogButton[class][class]:is(.Primary, .Secondary):disabled {
+color: var(--q-text-disabled);
+background: var(--q-fill-control);
+}
+:is(#ScreenshotManagementToggle, #ScreenshotUploadLink)[id][id] {
+color: var(--q-text-primary);
+background-color: var(--q-fill-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+}
+:is(#ScreenshotManagementToggle, #ScreenshotUploadLink)[id][id]:hover {
+background-color: var(--q-fill-control-hover);
+}
+#tabcontent_inventory[id],
+.profile_xp_block[class][class] {
+background: var(--q-surface-card);
+border-color: var(--q-stroke-subtle);
+border-radius: var(--q-radius-control);
+}
+#inventory_more_trigger#inventory_more_trigger[class] {
+color: var(--q-text-primary);
+background-color: var(--q-fill-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+}
+.joinchat_bg[class][class] {
+background: var(--q-surface-raised);
+border-radius: var(--q-radius-control);
+}
+.joinchat_bg .joinchat_membercount[class] {
+color: var(--q-text-secondary);
+}
+.badge_row[class] .badge_row_inner[class] {
+background: var(--q-surface-card);
+}
+.grouppage_header :is(.responsive_hidden, .responsive_tab_baseline)[class] {
+border-color: var(--q-accent-fill);
+}
+.groupstat :is(.label, .data)[class] {
+color: var(--q-text-secondary);
 }

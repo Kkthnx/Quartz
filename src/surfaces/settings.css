@@ -263,17 +263,60 @@
 }
 
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderHandle {
-  background: var(--q-text-primary);
-  box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+  background: var(--q-accent-fill);
+  border: 0;
+  box-shadow: inset 0 0 0 4px var(--q-surface-hover), 0 0 0 1px var(--q-stroke-control);
 }
 
-/* High contrast mode left the toggle and the active page bar with nothing to draw. System
-   color fills survive it. */
+/* Steam fades the top of a page over 25px, which washed out the first card. The page has 12px of
+   space there, so the fade fits in that. */
+[q="SettingsPage.Body"][q="SettingsPage.Body"][q="SettingsPage.Body"] {
+  mask-image: linear-gradient(to bottom, transparent, black 12px), linear-gradient(to var(--fadeDirection), black 0 14px, transparent 14px);
+}
+
+/* The welcome card over the Game Recording page. */
+[q="RecordingIntro.Root"][q="RecordingIntro.Root"] {
+  background: var(--q-bg-layer);
+  border: 1px solid var(--q-stroke-control);
+  border-radius: var(--q-radius-overlay);
+  box-shadow: var(--q-shadow-overlay);
+}
+
+[q="RecordingIntro.Root"] [q="RecordingIntro.Title"][q="RecordingIntro.Title"] {
+  color: var(--q-text-primary);
+  font-family: var(--q-font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[q="RecordingIntro.Root"] [q="RecordingIntro.Label"][q="RecordingIntro.Label"] {
+  color: var(--q-text-primary);
+  text-transform: none;
+}
+
 /* Column heads on the Notifications page. Windows writes them as sentences. */
 [q="NotificationSettings.ColumnHeads"] * {
   text-transform: none;
 }
 
+[q="RecordingIntro.Root"] [q="RecordingIntro.Icon"][q="RecordingIntro.Icon"] {
+  color: var(--q-on-accent);
+  background: var(--q-accent-fill);
+}
+
+[q="RecordingIntro.Extra"] [q="RecordingIntro.Icon"][q="RecordingIntro.Icon"][q="RecordingIntro.Icon"] {
+  background: var(--q-text-tertiary);
+}
+
+/* The Controller page keeps its title inside the page body, 12px lower than the others. */
+[q="SettingsPage.Body"][q="SettingsPage.Body"][q="SettingsPage.Body"][q="SettingsPage.Body"] .DialogHeader {
+  margin-top: -4px;
+}
+
+/* High contrast mode left the toggle and the active page bar with nothing to draw. System
+   color fills survive it. */
 @media (forced-colors: active) {
   :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"] [q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"][q="GamepadDialogContent.ToggleRail"] {
     outline: 1px solid ButtonText;

@@ -919,11 +919,43 @@ background: var(--q-accent-fill);
 background-color: var(--q-stroke-strong);
 }
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderHandle {
-background: var(--q-text-primary);
-box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
+background: var(--q-accent-fill);
+border: 0;
+box-shadow: inset 0 0 0 4px var(--q-surface-hover), 0 0 0 1px var(--q-stroke-control);
+}
+.aFxOaYcllWYkCfVYQJFs0.aFxOaYcllWYkCfVYQJFs0.aFxOaYcllWYkCfVYQJFs0 {
+mask-image: linear-gradient(to bottom, transparent, black 12px), linear-gradient(to var(--fadeDirection), black 0 14px, transparent 14px);
+}
+._1TV2TLk7RNa3PqD1_WKqfs._1TV2TLk7RNa3PqD1_WKqfs {
+background: var(--q-bg-layer);
+border: 1px solid var(--q-stroke-control);
+border-radius: var(--q-radius-overlay);
+box-shadow: var(--q-shadow-overlay);
+}
+._1TV2TLk7RNa3PqD1_WKqfs ._3hZw8LtSmDa2ToD2GgJea4._3hZw8LtSmDa2ToD2GgJea4 {
+color: var(--q-text-primary);
+font-family: var(--q-font-display);
+font-size: 28px;
+font-weight: 600;
+letter-spacing: normal;
+text-transform: none;
+}
+._1TV2TLk7RNa3PqD1_WKqfs ._3ydcnZaaRQByQKKRWlgbe2._3ydcnZaaRQByQKKRWlgbe2 {
+color: var(--q-text-primary);
+text-transform: none;
 }
 ._27r3CjIYhU20TsukVgm25C * {
 text-transform: none;
+}
+._1TV2TLk7RNa3PqD1_WKqfs ._35OPW6SSVNT98PMn5YpdWe._35OPW6SSVNT98PMn5YpdWe {
+color: var(--q-on-accent);
+background: var(--q-accent-fill);
+}
+._1pAbz17S-TpVy4rtNcwjlr ._35OPW6SSVNT98PMn5YpdWe._35OPW6SSVNT98PMn5YpdWe._35OPW6SSVNT98PMn5YpdWe {
+background: var(--q-text-tertiary);
+}
+.aFxOaYcllWYkCfVYQJFs0.aFxOaYcllWYkCfVYQJFs0.aFxOaYcllWYkCfVYQJFs0.aFxOaYcllWYkCfVYQJFs0 .DialogHeader {
+margin-top: -4px;
 }
 @media (forced-colors: active) {
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) ._9Ql-oVe_j8E-vsDdyVdWo ._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl._2bl0iQ9xigbq4Zd1NI6NZl {

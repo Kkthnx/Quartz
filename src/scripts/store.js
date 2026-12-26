@@ -2,8 +2,9 @@
 // reads the page's own style rules, finds the blue greys and repeats those rules in Quartz's
 // colors. Text, forms and the network are never touched.
 const COLOR = /rgba?\(([^)]+)\)/g;
+const HEX = /#([\da-f]{6})\b/gi;
 const TEXT = /^(?:color|fill|stroke|-webkit-text-fill-color)$/;
-const SURFACE = /^background-(?:color|image)$/;
+const SURFACE = /^(?:background-(?:color|image)|--(?:[\w-]+-)?background(?:-[\w-]+)?)$/;
 const LINE = /^(?:border-(?:top|right|bottom|left)|outline)-color$/;
 
 const pick = (steps, light) => steps.find(([below]) => light < below)?.[1];
@@ -17,18 +18,20 @@ function role(name, r, g, b, alpha) {
   if (TEXT.test(name)) return vivid && light > 60 ? "--q-accent-text" : pick(TEXTS, light);
   if (LINE.test(name)) return vivid ? "--q-accent-fill" : pick(LINES, light);
   // A solid bright blue carries white text, so it stays. A faint one is a button's fill.
-  if (vivid && light > 60) return alpha < 0.5 ? "--q-stroke-control" : undefined;
+  if (vivid && light > 85) return alpha < 0.5 ? "--q-stroke-control" : undefined;
   return pick(SURFACES, light);
 }
 
 function recolor(name, value) {
-  return value.replace(COLOR, (all, parts) => {
+  const plain = value.replace(HEX, (_, hex) => `rgb(${hex.match(/../g).map((part) => parseInt(part, 16)).join(", ")})`);
+  const next = plain.replace(COLOR, (all, parts) => {
     const [r, g, b, a = 1] = parts.split(/[\s,/]+/).map(Number);
     const blue = b - r > 5 && b >= g && g >= r - 6;
     const to = blue && a > 0 ? role(name, r, g, b, a) : undefined;
     if (!to) return all;
     return a < 1 ? `color-mix(in srgb, var(${to}) ${Math.round(a * 100)}%, transparent)` : `var(${to})`;
   });
+  return next === plain ? value : next;
 }
 
 function declarations(style) {

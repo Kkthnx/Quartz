@@ -88,10 +88,11 @@ body[class] :is(p, a, b, strong, i, em, span, div, td, li, h1, h2, h3, h4, input
   color: var(--q-text-primary);
 }
 
-/* Buy, install and add to cart. The green is the Play color of the client. */
+/* Buy, install and add to cart. The green is the Play color of the client. Steam sets light green
+   text on one of them with an important rule. */
 :is(.btn_green_white_innerfade, .btnv6_green_white_innerfade, .btn_green_steamui)[class][class][class] {
   background: var(--q-play-face);
-  color: var(--q-on-play);
+  color: var(--q-on-play) !important;
   border-radius: var(--q-radius-control);
   box-shadow: none;
   text-shadow: none;
