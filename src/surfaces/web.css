@@ -42,7 +42,7 @@ body[class] :is(p, a, b, strong, i, em, span, div, td, li, h1, h2, h3, h4, input
   font-family: var(--q-font-text);
 }
 
-.page_header_ctn.search[class],
+.page_header_ctn[class][class],
 .apphub_HeaderBottomBG[class],
 .game_page_background_ctn.game,
 .game_background_lighten.game_background_lighten,
@@ -343,4 +343,28 @@ input.discussionSearchText[class] {
 
 #footer[class] {
   background: var(--q-bg-base);
+}
+
+/* Discovery queue. */
+:is(.discovery_queue_customize_ctn, .explore_rightcol_box)[class][class] {
+  background: var(--q-surface-card);
+  border-color: var(--q-stroke-subtle);
+  border-radius: var(--q-radius-control);
+}
+
+:is(.explore_rightcol_header, .explore_rightcol_text, .explore_rightcol_explain, .sortbox .label)[class][class] {
+  color: var(--q-text-secondary);
+  text-transform: none;
+}
+
+.faq_question[class][class] {
+  color: var(--q-accent-text);
+}
+
+/* The small menus of the search page, your reviews and the inventory. */
+:is(#sort_by_trigger, .dselect_container .trigger)[id] {
+  color: var(--q-text-primary);
+  background-color: var(--q-fill-control);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
 }

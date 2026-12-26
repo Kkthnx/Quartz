@@ -41,8 +41,8 @@
   color: var(--q-accent-text);
 }
 
-/* The blue bar over the friends list. */
-.profile_friends.title_bar[class][class] {
+/* The blue bar over the friends and groups lists. */
+:is(.profile_friends, .profile_groups).title_bar[class][class] {
   background: var(--q-surface-card);
   border-radius: var(--q-radius-control);
 }
@@ -56,7 +56,7 @@
   background: var(--q-surface-hover);
 }
 
-.friends_search_text_box[class][class] {
+:is(.friends_search_text_box, .groups_search_text_box)[class][class] {
   color: var(--q-text-primary);
   background-color: var(--q-fill-control);
   border: 1px solid var(--q-stroke-control);
@@ -270,4 +270,37 @@
 
 .groupstat :is(.label, .data)[class] {
   color: var(--q-text-secondary);
+}
+
+/* Community home. The page behind it is a game's own art. */
+:is(.community_home_search_apps, .community_home_search_players)[class][class] {
+  background: var(--q-surface-card);
+  box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+  border-radius: var(--q-radius-control);
+}
+
+:is(.community_home_search_app_input, .community_home_search_players_input)[class][class][class] {
+  color: var(--q-text-primary);
+  background: transparent;
+}
+
+:is(.community_home_subtitle, .community_home_app_shortcuts_list_header, .community_home_search_title)[class][class] {
+  color: var(--q-text-secondary);
+  text-transform: none;
+}
+
+.new_items_num .new_items_text[class] {
+  color: var(--q-accent-text);
+}
+
+.early_access_review[class][class] {
+  color: var(--q-text-primary);
+  background: var(--q-fill-control);
+  border-color: var(--q-stroke-control);
+  text-transform: none;
+}
+
+/* Your reviews. */
+.review_box[class][class] {
+  border-color: var(--q-stroke-subtle);
 }

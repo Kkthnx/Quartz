@@ -12,9 +12,25 @@ Quartz is a skin for the Steam desktop client that gives it a clean, flat Window
 
 Quartz needs Millennium 3.7 or newer and is tested on 3.10.0.
 
-1. Copy the Quartz folder into `Steam/millennium/themes`, or link it there. On Windows, `tools/link.ps1` makes a junction.
-2. Open the Millennium settings in Steam, go to Themes and select Quartz.
-3. Restart Steam if the theme does not apply right away.
+Open PowerShell and run this line. It downloads the latest release from this repository and puts it into the Millennium themes folder.
+
+```powershell
+irm https://raw.githubusercontent.com/Kkthnx/Quartz/main/install.ps1 | iex
+```
+
+Restart Steam. Then open the Millennium settings, go to Themes and select Quartz.
+
+Run the same line again to update. Copies installed this way do not update by themselves. To remove it, run this one.
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Kkthnx/Quartz/main/install.ps1))) -Uninstall
+```
+
+### By hand
+
+1. Download `Quartz.zip` from the [latest release](https://github.com/Kkthnx/Quartz/releases/latest). The green Code button gives you the source instead.
+2. Unpack it into `Steam/millennium/themes`, so that you get `themes/Quartz/skin.json`.
+3. Restart Steam. Then open the Millennium settings, go to Themes and select Quartz.
 
 ## Options
 
@@ -41,7 +57,7 @@ The Play button and status colors can be changed in the theme color settings.
 
 ## Startup picture
 
-Steam draws its startup window before any theme loads, so this step is separate and optional. Close Steam, then run this in the Quartz folder.
+Steam draws its startup window before any theme loads, so this step is separate and optional. Close Steam, open PowerShell in `Steam/millennium/themes/Quartz` and run this.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\splash.ps1
@@ -60,6 +76,8 @@ The CSS files in the main folder are built, so edit `src/` instead. It needs Nod
 - `npm run build` checks every class name against the installed Steam and writes the CSS files
 - `npm test` runs the tests
 - `npm run contrast` checks the text contrast of every color set
+- `tools/link.ps1` links this folder into Millennium with a junction
+- `sh tools/package.sh` packs `Quartz.zip`. Pushing a tag such as `v0.1.0` does the same on GitHub and publishes the release
 
 ## Credits
 

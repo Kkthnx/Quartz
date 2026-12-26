@@ -38,6 +38,7 @@ if ([Convert]::ToBase64String($current) -eq [Convert]::ToBase64String($padded)) 
   Write-Host 'The Quartz startup picture is already in place.'
   return
 }
-Copy-Item $target $backup -Force
+# Only our filled up picture ends in a zero byte. An older one of ours must not become the original.
+if ($current[-1] -ne 0) { Copy-Item $target $backup -Force }
 [IO.File]::WriteAllBytes($target, $padded)
 Write-Host 'The Quartz startup picture is in place. It shows the next time Steam starts.'

@@ -189,7 +189,7 @@ body[class],
 body[class] :is(p, a, b, strong, i, em, span, div, td, li, h1, h2, h3, h4, input, textarea, button, label):not([style*="font-family"], .fa, svg *) {
 font-family: var(--q-font-text);
 }
-.page_header_ctn.search[class],
+.page_header_ctn[class][class],
 .apphub_HeaderBottomBG[class],
 .game_page_background_ctn.game,
 .game_background_lighten.game_background_lighten,
@@ -418,6 +418,24 @@ border-color: var(--q-stroke-subtle);
 #footer[class] {
 background: var(--q-bg-base);
 }
+:is(.discovery_queue_customize_ctn, .explore_rightcol_box)[class][class] {
+background: var(--q-surface-card);
+border-color: var(--q-stroke-subtle);
+border-radius: var(--q-radius-control);
+}
+:is(.explore_rightcol_header, .explore_rightcol_text, .explore_rightcol_explain, .sortbox .label)[class][class] {
+color: var(--q-text-secondary);
+text-transform: none;
+}
+.faq_question[class][class] {
+color: var(--q-accent-text);
+}
+:is(#sort_by_trigger, .dselect_container .trigger)[id] {
+color: var(--q-text-primary);
+background-color: var(--q-fill-control);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+}
 :is(.profile_small_header_texture, .friends_header_bg)[class][class],
 #BG_top_sharedfiles {
 background: var(--q-surface-card);
@@ -450,7 +468,7 @@ color: var(--q-text-primary);
 #footerText a[href] {
 color: var(--q-accent-text);
 }
-.profile_friends.title_bar[class][class] {
+:is(.profile_friends, .profile_groups).title_bar[class][class] {
 background: var(--q-surface-card);
 border-radius: var(--q-radius-control);
 }
@@ -461,7 +479,7 @@ border-radius: var(--q-radius-control);
 .friends_list_ctn .friend_block_v2[class][class]:hover {
 background: var(--q-surface-hover);
 }
-.friends_search_text_box[class][class] {
+:is(.friends_search_text_box, .groups_search_text_box)[class][class] {
 color: var(--q-text-primary);
 background-color: var(--q-fill-control);
 border: 1px solid var(--q-stroke-control);
@@ -627,4 +645,29 @@ border-color: var(--q-accent-fill);
 }
 .groupstat :is(.label, .data)[class] {
 color: var(--q-text-secondary);
+}
+:is(.community_home_search_apps, .community_home_search_players)[class][class] {
+background: var(--q-surface-card);
+box-shadow: inset 0 0 0 1px var(--q-stroke-control);
+border-radius: var(--q-radius-control);
+}
+:is(.community_home_search_app_input, .community_home_search_players_input)[class][class][class] {
+color: var(--q-text-primary);
+background: transparent;
+}
+:is(.community_home_subtitle, .community_home_app_shortcuts_list_header, .community_home_search_title)[class][class] {
+color: var(--q-text-secondary);
+text-transform: none;
+}
+.new_items_num .new_items_text[class] {
+color: var(--q-accent-text);
+}
+.early_access_review[class][class] {
+color: var(--q-text-primary);
+background: var(--q-fill-control);
+border-color: var(--q-stroke-control);
+text-transform: none;
+}
+.review_box[class][class] {
+border-color: var(--q-stroke-subtle);
 }

@@ -5,6 +5,8 @@ const COLOR = /rgba?\(([^)]+)\)/g;
 const HEX = /#([\da-f]{6})\b/gi;
 const TEXT = /^(?:color|fill|stroke|-webkit-text-fill-color)$/;
 const SURFACE = /^(?:background-(?:color|image)|--(?:[\w-]+-)?background(?:-[\w-]+)?)$/;
+// Steam's green and blue buttons keep these names while their classes change.
+const BUTTON = /--basebuttons-(green|blue)-label/;
 const LINE = /^(?:border-(?:top|right|bottom|left)|outline)-color$/;
 
 const pick = (steps, light) => steps.find(([below]) => light < below)?.[1];
@@ -45,11 +47,19 @@ function declarations(style) {
   return out.join(";");
 }
 
+function button(rule) {
+  const kind = BUTTON.exec(rule.cssText)?.[1];
+  if (!kind) return "";
+  const [face, on] = kind === "green" ? ["--q-play-face", "--q-on-play"] : ["--q-accent-fill", "--q-on-accent"];
+  if (rule.selectorText.includes(":hover")) return `--q-button-face:var(${face}-hover)`;
+  return `background:var(--q-button-face,var(${face}));color:var(${on});border-radius:var(--q-radius-control);text-shadow:none`;
+}
+
 function rewrite(rules) {
   let css = "";
   for (const rule of rules) {
     if (rule instanceof CSSStyleRule) {
-      const body = declarations(rule.style);
+      const body = button(rule) || declarations(rule.style);
       if (body) css += `${rule.selectorText}{${body}}\n`;
     } else if (rule instanceof CSSGroupingRule) {
       const inner = rewrite(rule.cssRules);
