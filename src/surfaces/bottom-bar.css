@@ -1,6 +1,5 @@
-/* Bottom bar. Its buttons are rows of the pane footer, laid out in
-   shell.css and drawn by the shared row rule in nav.css. What is left here
-   is the download bar and Steam's update alerts. */
+/* The download bar and Steam's update alerts. The bar's buttons are pane footer rows, see
+   shell.css and nav.css. */
 
 /* Download progress. Steam sets the bar colors through two custom
    properties on the shared bar, at two classes, so the key is repeated. */
@@ -10,11 +9,8 @@
   border-radius: var(--q-radius-control);
 }
 
-/* Update strip under the content, such as the notice that Steam was updated and
-   needs a restart. Steam fills it with the bright blue, or a red for errors,
-   and darkens its buttons with black. It becomes an informational bar on the
-   card step with the subtle stroke, the icon in the accent, and Windows
-   buttons. An error keeps a critical stroke. */
+/* Update strip under the content. Steam fills it bright blue, or red for errors, and darkens
+   its buttons with black. */
 [q="BottomBarContainer"] [q="Alert"][q="Alert"] {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);

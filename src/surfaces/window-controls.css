@@ -25,10 +25,8 @@
   color: var(--q-on-close);
 }
 
-/* Steam sets stroke on the glyph shapes themselves, as an attribute and in a
-   hover rule two classes deep, so inheritance cannot reach them. The shapes
-   follow the button color instead. The doubled class matches the weight of
-   Steam's hover rule so this one wins by coming later. */
+/* Steam sets stroke on the shapes themselves, so inheritance cannot reach them. The doubled
+   class ties with its hover rule and wins by order. */
 .windowControlButton.windowControlButton.title-area-icon :is(line, rect, polyline) {
   stroke: currentColor;
 }

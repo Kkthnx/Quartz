@@ -1,7 +1,5 @@
-/* Scrollbars. A 6px thumb in a 12px lane with no track, as in Windows, going
-   one text step brighter under the pointer. Many Steam lists color their own
-   thumb blue grey, so the root is doubled to outweigh them. The chat tab
-   strip hides its thumb and stays that way. */
+/* A 6px thumb in a 12px lane. The root is doubled to outweigh lists that color their own
+   thumb. */
 ::-webkit-scrollbar {
   width: 12px;
   height: 12px;

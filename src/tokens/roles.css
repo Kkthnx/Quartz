@@ -1,6 +1,5 @@
-/* Defaults for the variables the user can change in Millennium. Their values
-   arrive in a style element injected last, and :where() keeps these at zero
-   specificity so that element always wins. */
+/* Millennium injects the user's values last, and :where() keeps these at zero specificity so
+   those always win. */
 :where(:root) {
   --q-play-fill: #6CCB5F;
   --q-status-online: #5DB9F5;
@@ -44,9 +43,8 @@
      apart by solid steps and a 1px stroke. */
   --q-shadow-overlay: 0 8px 16px rgba(0, 0, 0, 0.3);
 
-  /* Windows motion. Color, fill and opacity changes fade, anything that
-     moves eases out. Each pairs a duration with its curve, so a transition
-     names the property and one of these. */
+  /* Windows motion. Each pairs a duration with its curve, so a transition names the property and
+     one of these. */
   --q-motion-fade: 83ms linear;
   --q-motion-move: 167ms cubic-bezier(0, 0, 0, 1);
 

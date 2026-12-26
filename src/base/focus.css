@@ -1,21 +1,13 @@
-/* Keyboard focus, the Windows focus visual. A 2px outer ring and a 1px inner
-   ring sit outside the control, the inner one filling the 1px gap between
-   the control and the outer ring. It is drawn only for :focus-visible so
-   mouse clicks stay clean. The outer ring is the outline because high
-   contrast mode drops box shadows and keeps outlines, so the ring stays
-   visible there. */
+/* The Windows focus visual, a 2px outer ring and a 1px inner one. The outer ring is an outline
+   because high contrast mode drops box shadows. */
 :focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 1px;
   box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
-/* Steam resets the outline with div:focus, a:focus, span:focus and with
-   button.DialogButton:focus, which outweigh the rule above, so most Steam
-   controls lost the ring. This restores it once for the whole app. html and
-   :focus raise it to 0,2,2, just past both resets by weight and not by load
-   order, and still under the 0,3,0 surface rules that move a ring inside a
-   clipped box. :focus-visible keeps mouse clicks ringless. */
+/* Steam resets the outline on most controls. html and :focus bring this to 0,2,2, past those
+   resets and under the 0,3,0 surface rules for clipped boxes. */
 html :is(div, a, span, button, img):focus:focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 1px;
@@ -28,6 +20,5 @@ html :is(div, a, span, button, img):focus:focus-visible {
   box-shadow: 0 0 0 1px var(--q-focus-inner);
 }
 
-/* Surface rules that move a ring inside a clipped box keep the same order.
-   The outer ring is an outline at -2px on the edge, and an inset 3px shadow
-   under it shows as the 1px inner ring just inside. */
+/* Rings inside a clipped box: outline at -2px, with an inset 3px shadow showing as the 1px
+   inner ring. */

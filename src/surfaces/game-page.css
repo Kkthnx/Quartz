@@ -1,10 +1,7 @@
-/* Library game page. The hero art and logo stay as Steam draws them. Below
-   the hero the page is one flat base surface, the play bar is a command bar
-   on the layer step, and the sections are cards. */
+/* Library game page. The hero art and logo stay as Steam draws them. */
 
-/* Background. Steam paints a blue radial glow behind the page and a blurred,
-   mirrored copy of the hero under the play bar. The base step replaces both,
-   matching the library home. */
+/* Steam paints a blue glow behind the page and a blurred, mirrored copy of the hero under the
+   play bar. */
 [q="PreventScrolling.Glassy"][q="PreventScrolling.ScrollContainer"] {
   background: var(--q-bg-layer);
 }
@@ -24,10 +21,8 @@
   margin-bottom: calc(26px * var(--q-density));
 }
 
-/* Play bar. Both the bar under the hero and the copy that sticks to the top
-   on scroll. LowPerfMode adds a scope to Steam's rule, so the container
-   scope here matches its weight. The bar is opaque, so Steam's blur behind
-   the sticky copy has nothing left to show. */
+/* The bar under the hero and the copy that sticks to the top on scroll. LowPerfMode adds a
+   scope to Steam's rule, so the container scope matches its weight. */
 [q="StickyHeader.Container"] [q="StickyHeader.Glassy"][q="StickyHeader.PlayBar"] {
   background: var(--q-bg-layer);
   box-shadow: inset 0 -1px 0 var(--q-stroke-subtle);
@@ -43,10 +38,8 @@
   opacity: 0;
 }
 
-/* Action button. Steam swaps one element between Play, Install, Update,
-   Stop and the rest, and only marks the launch actions with Green. Every
-   other action is the accent primary button. The selector arrow beside it
-   shares the fill. */
+/* Steam swaps one element between Play, Install, Update and Stop, and only marks the launch
+   actions with Green. */
 [q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.ButtonChild"] {
   color: var(--q-on-accent);
   background: var(--q-accent-fill);
@@ -87,12 +80,8 @@
   fill: var(--q-on-play);
 }
 
-/* Stop has no class of its own, only the X icon. It is a standard button
-   so a running game never shows a loud primary color for an exit. If Steam
-   drops or renames the X icon, Stop falls back to the accent button.
-   Weight: rest is 0,4,0 against the accent rest at 0,3,0, and hover and
-   pressed are 0,5,0 against the accent states at 0,4,0. Each Stop state sets
-   its fill, text and edge, so it never depends on rule order. */
+/* Stop has no class of its own, only the X icon. Without it Stop falls back to the accent
+   button. These sit one class above the accent rest and states. */
 [q="PlayButtonContainer"]:not([q="PlayButtonContainer.Disabled"]) > [q="PlayButtonContainer.PlayButton"]:has(> .SVGIcon_X_Line) {
   color: var(--q-text-primary);
   background: var(--q-surface-card);
@@ -173,9 +162,7 @@
   color: var(--q-text-secondary);
 }
 
-/* Progress under the download status and the achievement count. Downloads
-   keep their own color, achievements are progress the user made, so they
-   take the accent. */
+/* Progress under the download status and the achievement count. */
 [q="StickyHeader.DetailsProgressContainer"] {
   background-color: var(--q-stroke-control);
 }
@@ -274,9 +261,8 @@
   color: var(--q-text-primary);
 }
 
-/* Section headings. Steam's are uppercase with wide tracking in a muted
-   blue grey. These are the WinUI body strong style. h2 would otherwise
-   take the display family, which is for 20px and up. */
+/* Section headings, in the WinUI body strong style. h2 would otherwise take the display
+   family. */
 [q="AppDetailsSection"] [q="SectionHeader"],
 [q="GamePlaySummaryContainer"] [q="GamePlaySummaryHeader"] {
   font-family: var(--q-font-text);
@@ -287,9 +273,8 @@
   color: var(--q-text-primary);
 }
 
-/* Side column cards: friends, achievements, notes, DLC, cards, screenshots
-   and the review. Steam's frame is a border image, which would replace the
-   stroke, so it is cleared. */
+/* Side column cards. Steam's frame is a border image, which would replace the stroke, so it is
+   cleared. */
 [q="AppDetailsSectionContainer"][q="RightColumnSection"] {
   background: var(--q-surface-card);
   border: 1px solid var(--q-stroke-subtle);
@@ -539,10 +524,7 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   font-size: 12px;
 }
 
-/* Community content. Steam's tiles are slate with a soft shadow, and the
-   ones still loading are a flat grey. All become cards with the subtle
-   stroke and the overlay radius. The stroke is an inset outline so the grid
-   keeps its measured sizes, and the card clips the art to its corners. */
+/* Community content. The stroke is an inset outline so the grid keeps its measured sizes. */
 [q="CommunityItem"][q="CommunityItem"] {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-overlay);
@@ -564,11 +546,8 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   color: var(--q-text-secondary);
 }
 
-/* Scroll to top. Steam floats a blue gradient tab with uppercase text at the
-   foot of the page and brightens it on hover with a filter. It becomes a
-   raised tab with the control stroke and sentence case text. It floats over
-   the page, so it keeps the overlay shadow. The hover rule repeats the key
-   three times to outweigh Steam's hover filter rule. */
+/* Scroll to top. It floats over the page, so it keeps the overlay shadow. The tripled key
+   outweighs Steam's hover filter. */
 [q="ScrollToTopButton"][q="ScrollToTopButton"] > div {
   font-size: 12px;
   letter-spacing: normal;
@@ -590,10 +569,7 @@ button.DialogButton[q="AppDetailsButton"]:is([q="AppDetailsButton.Center"], [q="
   filter: none;
 }
 
-/* High contrast mode drops the button fills, which left Play and the arrow
-   beside it as bare text. Each gets a ButtonText edge, and the label and
-   icon use ButtonText, or GrayText when there is nothing to do. Focused
-   buttons keep the focus ring. */
+/* High contrast mode drops the button fills, which left Play and its arrow as bare text. */
 @media (forced-colors: active) {
   [q="LinksSection.Link"]:not([q="LinksSection.Disabled"]):hover,
   button.DialogButton[q="AppDetailsButton"]:hover {

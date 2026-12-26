@@ -18,7 +18,7 @@ const src = {
   "a.css": [
     "/* .InComment { } */",
     '[q="Anchor.Key"] .Kept:not(.AlsoKept) { opacity: 0.5; transition: color 0.1s; }',
-    ".MillenniumWindow_Settings .MillenniumSettings .q-own .QuartzNavItem .Gone {",
+    ".MillenniumWindow_Settings .MillenniumSettings .q-own .Gone {",
     "  color: red;",
     "}",
     "@media (forced-colors: active) {",

@@ -1,11 +1,5 @@
-/* Window layout. The frame becomes a Windows app grid with the nav pane in
-   column 1 and the content in column 2. Row 1 is the title bar across both,
-   the nav rows follow, then the content row and two rows for Steam's alerts
-   under the content. Five nav rows cover Console, and an empty one
-   collapses to nothing. The bottom bar becomes the pane footer.
-   Steam leaves the nav bar out in Small Mode, so the grid, the arrow room
-   and the pane edge apply only while the nav bar exists. Without it the
-   frame stays Steam's column and the title bar sits over the content. */
+/* The frame is a grid with the nav pane in column 1 and the content in column 2. Steam leaves
+   the nav bar out in Small Mode, so all of this applies only while it exists. */
 [q="OuterFrame"] {
   background: var(--q-bg-base);
 }
@@ -16,9 +10,8 @@
   grid-template-rows: 32px repeat(5, auto) minmax(0, 1fr) auto auto;
 }
 
-/* Unwrap the chrome so the title bar, the arrows and each nav tab sit on the
-   frame grid without moving any element. The nav bar's own drag region goes
-   with its box, so only the title bar drags. */
+/* Unwraps the chrome so its parts sit on the frame grid. The nav bar's drag region goes with
+   its box. */
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="DragArea.TopBar"],
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="DragArea.TopBar"] > [q="SuperNavBar"],
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) [q="SuperNavBar"] [q="SuperNav"] {
@@ -37,9 +30,7 @@
   grid-column: 1;
 }
 
-/* The content layer. A lighter step with a hairline under the title bar.
-   Beside the pane it also gets a left edge and a rounded corner. Steam
-   already clips it. */
+/* The content layer. Steam already clips the rounded corner. */
 [q="ContentFrame"] {
   grid-area: 2 / 2 / -3 / -1;
   min-height: 0;
@@ -52,28 +43,20 @@
   border-top-left-radius: var(--q-radius-overlay);
 }
 
-/* Pane footer. The bottom bar's box goes and its alerts stack under the
-   content at full content width. The bar itself becomes a column pinned to
-   the pane's bottom under a hairline, and Add a Game, Downloads and Friends
-   and Chat become rows like the nav items in nav.css. Each keeps Steam's own
-   click. Steam's resize grip is fixed to the window corner, so it stays.
-   Steam drops the bar in Small Mode, and every footer rule carries the
-   grid's guard as well, inside :where() so the weights stay the same. */
+/* Pane footer. The guard for Small Mode sits inside :where() so the weights stay the same. */
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="BottomBarContainer"],
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) [q="BottomBarContainer.DownloadStatus"] {
   display: contents;
 }
 
-/* No guard here on purpose. The column does nothing outside the grid, and a
-   :has() on a rule that can match any element makes Steam restyle the whole
-   window on every change. */
+/* No guard here on purpose. A :has() on a rule that can match any element makes Steam restyle
+   the whole window on every change. */
 [q="OuterFrame"] > [q="BottomBarContainer"] > :not([q="BottomBarContainer.BottomBar"]) {
   grid-column: 2;
 }
 
-/* The alerts now reach the window's bottom right corner, where Steam's 24px
-   resize grip sits above them. The wider end padding keeps their buttons
-   clear of it. */
+/* Steam's 24px resize grip sits above the alerts. The end padding keeps their buttons clear of
+   it. */
 [q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"]) > [q="BottomBarContainer"] [q="Alert"] {
   padding-right: 28px;
 }

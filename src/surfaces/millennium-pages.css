@@ -1,16 +1,5 @@
-/* Millennium's own pages (General, Themes, Quick CSS, Plugins, Updates, Logs
-   and each plugin's settings page). They render inside the main window with the
-   paged dialog classes, so settings.css already restyles the page list, rows and
-   toggles once its scope list names .MillenniumSettings, and controls.css
-   restyles the buttons, dropdowns and fields through the ModalDialogPopup class
-   that the same container carries. The container class is Millennium's own and
-   exists only on these pages, so nothing here reaches the library, store or any
-   other main window view.
-
-   What is left is Millennium's own palette. It sets fonts, text colors and the
-   control radius as variables on the root, and its muted text, version badges
-   and placeholders read them. The variables are reset on the container to the
-   Quartz roles, so every part of those pages follows. */
+/* Millennium's own pages. settings.css and controls.css already cover their rows and controls,
+   so this resets the palette variables Millennium sets on the root. */
 .MillenniumSettings.MillenniumSettings,
 .MillenniumDesktopSidebar.MillenniumDesktopSidebar {
   --MillenniumText-Font: var(--q-font-text);
@@ -33,9 +22,7 @@
   border-top-color: var(--q-stroke-subtle);
 }
 
-/* Values on the right of a row, such as a version or a count, and links such
-   as a theme's author. Steam sets the values in a grey blue and the links in
-   its own light blue. */
+/* Values on the right of a row, and links such as a theme's author. */
 .MillenniumSettings [q="FieldChildrenInner"] {
   color: var(--q-text-secondary);
 }
@@ -44,12 +31,8 @@
   color: var(--q-accent-text);
 }
 
-/* Plugin and theme options open in a side panel with Steam's two part OFF and
-   ON switch. Steam paints it with a blue ON and grey tracks, so it takes the
-   segmented choice look from settings.css. The row is a card, the switch sits
-   in a base colored well with the control edge, and the selected part is the
-   accent fill for ON and a raised neutral for OFF. The doubled classes outweigh
-   Steam's three class rules. */
+/* Plugin and theme options use Steam's two part OFF and ON switch. The doubled classes
+   outweigh its three class rules. */
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField.DialogToggleField._DialogInputContainer {
   background: var(--q-surface-card);
   border-radius: var(--q-radius-control);
@@ -106,10 +89,8 @@
   background: var(--q-surface-hover);
 }
 
-/* Focus. Steam makes the pair of parts one focus target and clips its box with
-   overflow hidden, so the base ring, which sits outside the box, was cut off and
-   keyboard focus left no mark. The ring moves to the box that clips, which
-   can draw its own outline outside itself. */
+/* Steam makes the pair one focus target and clips its box, which cut the ring off. The box
+   that clips draws it instead. */
 :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Control:has(.DialogToggleField_OptionPanel:focus-visible) {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 1px;
@@ -128,11 +109,8 @@
   box-shadow: 0 0 7px 12px var(--sidebar-bg);
 }
 
-/* High contrast mode replaces backgrounds and drops box shadows, so the switch
-   lost its edge and the fill that marks the chosen part, and OFF and ON looked
-   identical. The box gets an outline unless it holds focus, which draws its own
-   ring above, and the chosen part is a selection color fill. A disabled switch
-   marks its chosen part in the disabled text color. */
+/* In high contrast mode OFF and ON looked identical, so the chosen part takes a selection
+   fill. */
 @media (forced-colors: active) {
   :is(.MillenniumSettings, .MillenniumDesktopSidebar) .DialogToggleField_Control.DialogToggleField_Control:not(:has(.DialogToggleField_OptionPanel:focus-visible)) {
     outline: 1px solid ButtonText;

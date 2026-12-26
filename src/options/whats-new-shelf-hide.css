@@ -1,7 +1,4 @@
-/* Hides the What's New row on the library home. The row's wrapper has no
-   size of its own, so the shelves move up with no gap and keyboard focus
-   skips the hidden tiles. Option CSS loads before the main CSS, so the
-   doubled root keeps this ahead of the surface. */
+/* Option CSS loads before the main CSS, so the doubled root keeps this ahead of the surface. */
 :root:root [q="UpdatesContainer"] {
   display: none;
 }

@@ -1,17 +1,9 @@
-/* Dialogs. Every popup window, which is the Steam settings window, the game
-   properties window and each modal dialog, shares one set of controls. The
-   html element of all of them carries ModalDialogPopup, so that class is the
-   scope. The settings and properties shell is in settings.css.
+/* Every popup window carries ModalDialogPopup on its html element, so that class is the scope.
+   Windows draws the edge, radius and shadow. The settings and properties shell is in
+   settings.css. */
 
-   A dialog is its own operating system window and fills it, so the window
-   surface is the layer step and the window edge, radius and shadow belong to
-   Windows. The raised step, the overlay radius, the control edge and the one
-   shadow are for the panels that float inside a popup, which is the dropdown
-   list at the end of this file. */
-
-/* Window surface. Steam fills the window with a black body, an 80% black
-   overlay and a blue-grey gradient on the dialog. All three become the
-   layer step, so no seam shows while a window resizes. */
+/* The body, overlay and dialog all take the layer step, so no seam shows while a window
+   resizes. */
 .ModalDialogPopup .ModalDialogBody {
   background: var(--q-bg-layer);
 }
@@ -26,10 +18,7 @@
   font-family: var(--q-font-text);
 }
 
-/* Text. Titles use the display stack at 20px, body text is 14px and
-   secondary, labels are primary. Steam sets 22px bold titles and 16px light
-   body text. The doubled class outweighs its desktop and paged dialog
-   variants. */
+/* The doubled class outweighs Steam's desktop and paged dialog variants. */
 .ModalDialogPopup .DialogHeader.DialogHeader.DialogHeader {
   font-family: var(--q-font-display);
   font-size: 20px;
@@ -52,12 +41,8 @@
   color: var(--q-accent-text);
 }
 
-/* Dropdown list. Steam opens it as a panel inside the window, over a click
-   catcher, so it is the one floating surface in a popup. It takes the raised
-   step, the overlay radius, the control edge and the shadow. The edge is an
-   inset outline so it adds no size. Items use the menu row metrics. Steam
-   moves focus to the item under the pointer, so focus carries the hover fill
-   and the item that holds the current value takes the accent marker. */
+/* Dropdown list. Steam moves focus to the item under the pointer, so focus carries the hover
+   fill. The edge is an inset outline so it adds no size. */
 .ModalDialogPopup [q="DialogDropDownMenu"][q="DialogDropDownMenu"] {
   color: var(--q-text-primary);
   background: var(--q-surface-raised);
@@ -101,9 +86,7 @@
   background: var(--q-accent-fill);
 }
 
-/* Add non-Steam game list. The header takes the card step, the list the base
-   step and a hovered row the hover fill. Steam uses blue greys for all
-   three. */
+/* Add non-Steam game list. */
 .ModalDialogPopup [q="AddNonSteamGameDialog.Header"][q="AddNonSteamGameDialog.Header"] {
   background: var(--q-surface-card);
   color: var(--q-text-secondary);
@@ -124,12 +107,8 @@
   color: var(--q-text-tertiary);
 }
 
-/* Settings and properties pages. Steam colors their text in two greys and a
-   light blue, and sets blue tracks, a navy card and a dark table edge. All of
-   them become the Quartz text roles and steps. The page body sets the grey
-   that most text inherits, so it moves to secondary text and the labels that
-   Steam lifts to light grey move to primary text. Each rule doubles its class
-   to outweigh Steam's two and three class rules. */
+/* Settings and properties pages. Each rule doubles its class to outweigh Steam's two and three
+   class rules. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties) .DialogBody.DialogBody {
   color: var(--q-text-secondary);
 }
@@ -148,10 +127,8 @@
   color: var(--q-text-primary);
 }
 
-/* Storage page and the fat buttons on the account page. Steam sets these at
-   three and four classes under the page, so the doubled classes go one higher.
-   The grey on the amounts and the drive path was too dim to read, so they take
-   secondary text. A hovered row lifts its text to primary. */
+/* Storage page and the fat buttons on the account page, one class above Steam's. The grey on
+   amounts and the drive path was too dim to read. */
 .ModalDialogPopup [q="ContentManagement.AppsGrid"] :is([q="AppUsageText"][q="AppUsageText"][q="AppUsageText"], [q="AppUsageValue"][q="AppUsageValue"][q="AppUsageValue"]),
 .ModalDialogPopup [q="ContentManagement.AppsGrid"] [q="AppHeaderValue"][q="AppHeaderValue"],
 .ModalDialogPopup [q="DriveUsage"] [q="DriveName"][q="DriveName"] {
@@ -192,9 +169,8 @@
   color: var(--q-text-primary);
 }
 
-/* Surfaces. The update timing card is a card step, the microphone level track
-   is the control edge step with the accent for its fill, which Steam sets as an
-   inline blue through a variable, and the controller list is a card. */
+/* The update timing card, microphone level track and controller list. Steam sets the track's
+   fill inline through a variable. */
 .ModalDialogPopup [q="FakeContainer"][q="FakeContainer"] {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
@@ -220,9 +196,7 @@
   border-top-color: var(--q-stroke-subtle);
 }
 
-/* Select box, used for the notification delivery choices. It is a combobox
-   that takes its colors from variables, so the variables are set and the edge
-   matches the dropdown button in controls.css. */
+/* Select box for notification delivery. It takes its colors from variables. */
 .ModalDialogPopup [q="ControlBox"][q="Variant-inset.Variant-basic"][q="Variant-inset.Variant-basic"] {
   --bg-color: var(--q-surface-card);
   --bg-color-hover: var(--q-surface-hover);
@@ -235,10 +209,8 @@
   transition: background-color var(--q-motion-fade);
 }
 
-/* Radio buttons. The Windows radio, a 20px circle with the strong edge, and
-   when checked an accent ring around a 12px dark dot that grows to 14 on
-   hover and shrinks to 10 when pressed. The ring is the border, so the dot
-   size is the border width and high contrast mode keeps both. */
+/* Radio buttons. The ring is the border and the dot size is the border width, so high contrast
+   mode keeps both. */
 .ModalDialogPopup input[type="radio"] {
   appearance: none;
   box-sizing: border-box;
@@ -285,9 +257,8 @@
   background: var(--q-on-accent);
 }
 
-/* Account card. Steam tints the name and the status line by online state, so
-   the tints map to the Quartz status roles. The state classes sit on the label
-   holder, away sits next to online and is weighed above it. */
+/* Account card. The state classes sit on the label holder. Away sits next to online and is
+   weighed above it. */
 .MillenniumWindow_Settings .online [q="statusAndName.playerName"],
 .MillenniumWindow_Settings .online [q="statusAndName.gameName"][q="statusAndName.gameName"] {
   color: var(--q-status-online);
@@ -312,10 +283,8 @@
   color: var(--q-text-tertiary);
 }
 
-/* Window root. Steam makes the whole dialog a focus target, so the keyboard
-   ring is drawn outside a box the size of the window and never shows. The
-   content layer also covers any ring drawn just inside it. A pseudo element
-   on top of the content draws the ring inside the window edge instead. */
+/* Steam focuses the whole dialog, so a normal ring falls outside the window. A pseudo element
+   on top of the content draws it just inside the edge. */
 .ModalDialogPopup .ModalPosition:focus-visible {
   outline: none;
   box-shadow: none;
@@ -332,12 +301,8 @@
   box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
-/* Game versions list in properties. Steam paints the header and the striped
-   rows in blue greys and edges the table in near black. The header takes the
-   card step and the rows alternate between the base and card steps. The
-   selected row's 3px start edge bar is the left border Steam gives its radio
-   cell, recolored to the accent. It is the only bar, so no second one is
-   drawn. */
+/* Game versions list in properties. The selected row's accent bar is the left border Steam
+   gives its radio cell, recolored. */
 .MillenniumWindow_GameProperties [q="BetaHeaderRow"][q="BetaHeaderRow"][q="BetaHeaderRow"] {
   background: var(--q-surface-card);
   color: var(--q-text-secondary);
@@ -366,12 +331,8 @@
   border-inline-start-color: var(--q-accent-fill);
 }
 
-/* High contrast mode drops box shadows and replaces background colors, so the
-   select box and the drive menu button keep an edge as an outline unless they
-   hold focus, and the focus ring stays. A checked radio uses the selection
-   pair. The level bar gets an outline and its
-   fill, which Steam sets inline through a variable, becomes the selection
-   color. */
+/* High contrast mode drops box shadows and fills. Edges become outlines, except on focused
+   controls, which keep their ring. */
 @media (forced-colors: active) {
   .ModalDialogPopup input[type="radio"] {
     border-color: ButtonText;

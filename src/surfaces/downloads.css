@@ -1,10 +1,7 @@
-/* Downloads page. A graph strip on top, then the queue in cards. Active
-   and queued items share one row layout, so the rules below style rows and
-   only the progress bar and the status text change with the download state. */
+/* Active and queued items share one row layout. Only the progress bar and the status text
+   change with the download state. */
 
-/* Background. Steam paints a radial blue gradient behind the page and a blue
-   gradient across the graph strip. Both become flat steps, the strip on the
-   layer step and the page on the base step. */
+/* Steam paints blue gradients behind the page and the graph strip. Both become flat steps. */
 [q="DownloadsPage"] {
   background: var(--q-bg-layer);
   font-family: var(--q-font-text);
@@ -21,9 +18,8 @@
   background-color: var(--q-bg-layer);
 }
 
-/* The empty state draws a blue wash across the strip. With a game
-   downloading, the art keeps its shape and only the blue multiply layer over
-   it goes. Both match the weight of Steam's rules. */
+/* The empty state's blue wash, and the blue multiply layer over a downloading game's art. Both
+   match the weight of Steam's rules. */
 [q="GraphAndStats.HeroAndLogo"][q="GraphAndStats.Empty"] {
   background: none;
 }
@@ -38,9 +34,7 @@
   background: linear-gradient(to right, var(--q-bg-layer) 0%, var(--q-bg-layer) 35%, transparent 100%);
 }
 
-/* Graph stats. The disk legend swatch shares its color with the disk line.
-   Steam sets the figures 12px bold under its stat scope, so the figure key
-   is repeated to outweigh it. */
+/* Graph stats. The figure key is repeated to outweigh Steam's 12px bold. */
 [q="GraphAndStats.LegendText"][q="GraphAndStats.LegendText"][q="GraphAndStats.LegendText"] {
   font-size: 12px;
   font-weight: 400;
@@ -60,11 +54,8 @@
   background-color: var(--q-text-secondary);
 }
 
-/* Graph. Steam draws the bars at half-opacity Steam blue, white on hover, and
-   the disk line in Steam green. The bars take the download color at 60%, the
-   hovered bar the full color, and the disk line takes secondary text, a
-   neutral second series that stays apart from the bars. Steam sets the bars at two classes and the
-   line at two, so these repeat a key to win. */
+/* The disk line is neutral so it stays apart from the bars. Steam sets both at two classes, so
+   these repeat a key. */
 [q="GraphAndStats.DownloadGraph"] [q="GraphAndStats.GraphBar"][q="GraphAndStats.GraphBarDownload"][q="GraphAndStats.GraphBarDownload"] {
   color: color-mix(in srgb, var(--q-download) 60%, transparent);
 }
@@ -152,9 +143,8 @@
   color: var(--q-text-tertiary);
 }
 
-/* Steam colors the downloaded amount near white and the line around it grey
-   blue, one class heavier than the rule above, so both are matched here. The
-   amount reads as secondary text and the words around it as tertiary. */
+/* Steam colors the downloaded amount and the line around it one class heavier than the rule
+   above. */
 [q="DetailsAndType"] [q="DownloadsPage.ProgressDetails"][q="DownloadsPage.ProgressDetails"] {
   color: var(--q-text-tertiary);
 }
@@ -173,9 +163,7 @@
   color: var(--q-accent-text);
 }
 
-/* Status text. Steam sets it bold, uppercase and 12px grey, and colors the
-   error and the in-progress label on top. Scheduled times, queue position
-   and the paused label are all secondary text. */
+/* Status text. Steam sets it bold, uppercase and 12px grey. */
 [q="DownloadsPage.SectionItemStatus"] {
   font-family: var(--q-font-text);
   font-size: 12px;
@@ -192,11 +180,8 @@
   color: var(--q-text-primary);
 }
 
-/* Progress bars. The track is the control edge step, the fill is the
-   download color. A bar that isn't moving (a paused download or a queued
-   one with progress already made) takes the paused color. The disk bar
-   takes secondary text, the same tone as the graph's disk line. Steam sets
-   the fill at up to three classes, so the bar scope here matches that. */
+/* A bar that isn't moving takes the paused color. Steam sets the fill at up to three classes,
+   so the scope matches that. */
 [q="DownloadsPage.SectionItemStatus"] [q="DownloadsPage.ProgressBar"][q="DownloadsPage.ProgressBar"] {
   background-color: var(--q-stroke-control);
   border-radius: var(--q-radius-control);
@@ -226,12 +211,8 @@
   background-color: var(--q-stroke-control);
 }
 
-/* Row buttons. Steam colors a row button at up to seven classes of weight.
-   Measured on the page, the most it needs beaten is 0,7,0, which is the
-   remove button on hover inside an active row. 0,6,0 covers every other
-   state. So one rule at 0,7,0 paints every state from three custom
-   properties, and the states below only change those properties, at low
-   weight, with no fight with Steam. */
+/* The most a row button needs beaten is 0,7,0, for remove on hover in an active row. One rule
+   at that weight reads custom properties and the states only change those. */
 [q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"].DialogButton:is(:enabled, :disabled) {
   color: var(--q-row-button-fg);
   background: var(--q-row-button-bg);
@@ -255,12 +236,8 @@
   --q-row-button-bg: var(--q-surface-pressed);
 }
 
-/* Accent is only for the one primary action. In the active section that is
-   Resume, which is the button on a row whose bar is stopped. In the queue
-   lists it is Update now, the button on a row with no queue state, only a
-   scheduled time. Pause, Move to top and Retry stay secondary. Steam gives
-   these buttons no class of their own, and the label is translated, so the
-   row state stands in for the label. */
+/* Accent goes to Resume and Update now. Steam gives these buttons no class and translates the
+   label, so the row state stands in for it. */
 [q="SectionItem"]:is([q="DownloadsPage.Active"]:has([q="DownloadsPage.NotActive"]), :not([q="DownloadsPage.Active"]):not(:has([q="DownloadsPage.State"]))) [q="DownloadsPage.Button"]:not([q="DownloadsPage.RemoveFromQueue"]) {
   --q-row-button-fg: var(--q-on-accent);
   --q-row-button-bg: var(--q-accent-fill);
@@ -275,9 +252,8 @@
   --q-row-button-bg: var(--q-accent-fill-pressed);
 }
 
-/* A disabled row button is flat. Steam only styles the enabled ones, so a
-   disabled one used to fall back to its generic look. It matches the painter
-   at one more key than the accent states above, so it holds in every row. */
+/* Steam only styles enabled row buttons. One key more than the accent states keeps this ahead
+   in every row. */
 [q="SectionItem"] [q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"][q="DownloadsPage.Button"]:disabled {
   --q-row-button-fg: var(--q-text-disabled);
   --q-row-button-bg: var(--q-surface-card);
@@ -292,10 +268,8 @@
   color: var(--q-text-tertiary);
 }
 
-/* Clear All, in the section heading, is a standard button. The shared button
-   painter in controls.css colors it. Steam gives it a 40px tall box with
-   wide padding for a dialog, so only the size is set here, at the weight of
-   Steam's rule. */
+/* Clear All. controls.css colors it, and only the size is set here because Steam makes it 40px
+   tall. */
 [q="DownloadsPage.RemoveAllButton"][q="DownloadsPage.RemoveAllButton"][q="DownloadsPage.RemoveAllButton"].DialogButton:enabled {
   padding: calc(6px * var(--q-density)) 16px;
   min-width: 0;
@@ -322,10 +296,8 @@
   box-shadow: inset 0 0 0 3px var(--q-focus-inner);
 }
 
-/* High contrast mode forces backgrounds and drops box shadows, which would
-   leave the graph and the progress bars unreadable. The graph, the bar fills
-   and the tracks opt out of the forced palette and take system colors, and
-   the row buttons get an outline in place of the inset edge. */
+/* The graph, bar fills and tracks opt out of the forced palette, or they would be unreadable
+   in high contrast mode. */
 @media (forced-colors: active) {
   [q="GraphAndStats.DownloadGraph"] [q="GraphAndStats.GraphBar"][q="GraphAndStats.GraphBarDownload"][q="GraphAndStats.GraphBarDownload"] {
     forced-color-adjust: none;

@@ -1,8 +1,5 @@
-/* Store, community and support pages. skin.json loads this by address, so
-   sign-in and checkout stay as Steam ships them. Only names that Steam writes
-   by hand are used here. The short generated ones differ from page to page and
-   Millennium does not translate them on the web. Game art, sale art, discount
-   green and the color of review scores carry meaning and stay. */
+/* Only names Steam writes by hand are used, as Millennium does not translate the generated
+   ones on the web. skin.json leaves out sign-in and checkout. */
 :root {
   --q-font-text: "Segoe UI Variable Text", "Segoe UI", "Motiva Sans", sans-serif;
 }
@@ -68,9 +65,8 @@ body[class] :is(p, a, span, div, td, li, h1, h2, h3, h4, input, textarea, button
   font-style: normal;
 }
 
-/* Buttons. Steam colors the link and a span inside it. The fill goes on the
-   link and the span is left clear. The light blue one sets its dark text with
-   an important rule, so the text color has to be important too. */
+/* Steam colors the link and a span inside it. The light blue one sets its text with an
+   important rule, so this has to as well. */
 :is(.btnv6_blue_hoverfade, .btnv6_lightblue_blue, .btnv6_white_transparent, .btnv6_grey_black, .btn_grey_black, .btn_grey_steamui, .btn_darkblue_white_innerfade, .btn_blue_steamui, .btn_medium.btn_darkblue_white, .btn_profile_action)[class][class][class] {
   background: var(--q-fill-control);
   color: var(--q-text-primary) !important;

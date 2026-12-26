@@ -1,8 +1,5 @@
-/* Library sidebar. Home and collections buttons, the view picker with its
-   filter toggles, the search box, collection headers and the game rows.
-   Row pitch is not styled here. Steam's virtual list sets each row's height
-   and top inline from fixed numbers in its script, so CSS padding cannot make
-   rows shorter without leaving gaps. Density only tightens the header area. */
+/* Library sidebar. Steam's virtual list sets row height and top inline, so CSS cannot make
+   rows shorter without leaving gaps. */
 
 /* Column. The window's base from the home button to the last row, like the
    nav pane. The drag handle beside it draws the edge. */
@@ -44,9 +41,7 @@
   background-color: var(--q-surface-hover);
 }
 
-/* Home is a row of the list, not a boxed button. It has the pane's icon, the
-   subtle fills and the selection pill of a Windows navigation row, in place of
-   Steam's logo watermark. */
+/* Home reads as a list row with the pane's icon, in place of Steam's logo watermark. */
 [q="HomeBox"] [q="CollectionBar.Bar"] {
   position: relative;
   padding-inline-start: 36px;
@@ -79,9 +74,7 @@
   background: var(--q-accent-fill);
 }
 
-/* The four squares on the collections button. Steam fills them grey and
-   white on hover or while the collections view is open. They follow the
-   button label, tertiary at rest and primary on hover or when selected. */
+/* The four squares on the collections button follow its label color. */
 [q="CollectionBar.Bar"] [q="CollectionIcon"] [q="CollectionIconBox"] {
   background: var(--q-text-tertiary);
   transition: background-color var(--q-motion-fade);
@@ -91,9 +84,7 @@
   background: var(--q-text-primary);
 }
 
-/* Scroll to top beside the search box. Steam's arrow box is a translucent
-   slate with a dark edge. It becomes a small button with the card fill and
-   the control edge. */
+/* Scroll to top beside the search box. */
 [q="ScrollToTop"] .SVGIcon_Arrow {
   background-color: var(--q-surface-card);
   border-color: var(--q-stroke-control);
@@ -140,11 +131,8 @@
   background-color: var(--q-fill-subtle-hover);
 }
 
-/* The filter icons keep their own shapes and lose Steam's gray and blue.
-   Fill goes on the svg only, because the circles and lines carry fill none
-   in the markup. Steam paints the shapes at up to five classes, so the
-   selector repeats the button to match that weight. An active filter reads
-   one text step up. */
+/* Filter icons. Fill goes on the svg only, because the circles and lines carry fill none in
+   the markup. The selector repeats the button to match Steam's five classes. */
 [q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"][q="CheckboxWithImage"] svg {
   fill: var(--q-text-tertiary);
 }
@@ -161,9 +149,8 @@
   stroke: var(--q-text-primary);
 }
 
-/* Steam turns the outline off on these buttons, so the shared focus ring
-   never shows. The column scope gives back the ring at a weight that beats
-   Steam. The home box clips anything outside it, so its ring sits inside. */
+/* Steam turns the outline off on these buttons. The home box clips anything outside it, so its
+   ring sits inside. */
 [q="GameListHomeAndSearch.Container"] :is([q="CollectionBar.Bar"], [q="CheckboxWithImage"]):focus-visible {
   outline: 2px solid var(--q-focus-outer);
   outline-offset: 1px;
@@ -187,9 +174,7 @@
   background: linear-gradient(var(--q-bg-base), transparent);
 }
 
-/* Search box, drawn as a Windows text box. A strong bottom edge at rest and
-   a 2px accent edge while typing. Both are inset shadows so focus never
-   changes the box size. */
+/* Search box. The edges are inset shadows so focus never changes the box size. */
 [q="AdvancedSearchContainer.Container"] {
   background-color: var(--q-surface-card);
   border-radius: var(--q-radius-control);
@@ -207,9 +192,8 @@
   box-shadow: inset 0 -2px 0 var(--q-accent-fill), inset 0 0 0 1px var(--q-stroke-control);
 }
 
-/* The input sits on top of the box. Steam gives it a border and a darker
-   hover fill, which would hide the edges above. Two of its own classes are
-   needed to match the weight of Steam's hover rule. */
+/* The input sits on top of the box, and its border and hover fill would hide the edges above.
+   Two of its classes match Steam's hover rule. */
 [q="AdvancedSearchContainer.SearchInput"] .DialogInput.DialogTextInputBase,
 [q="AdvancedSearchContainer.SearchInput"] .DialogInput.DialogTextInputBase:hover {
   font-family: var(--q-font-text);
@@ -236,9 +220,7 @@
   fill: var(--q-on-accent);
 }
 
-/* Collection headers. Sentence case like the top nav, with the count a
-   weight lighter than the name. Hover and selection use the subtle fills,
-   with no edge, the way a Windows list does. */
+/* Collection headers, with the count a weight lighter than the name. */
 [q="SectionHeaderContent.Container"] {
   color: var(--q-text-tertiary);
   background: transparent;
@@ -309,17 +291,14 @@
   color: var(--q-text-secondary);
 }
 
-/* Not installed. Steam dims these, and tertiary keeps the step readable
-   where the disabled color would fail contrast. The hover form matches the
-   weight of Steam's own uninstalled hover rule. */
+/* Not installed. Tertiary, because the disabled color would fail contrast. The hover form
+   matches Steam's weight. */
 [q="GameListEntryContainer.Container"][q="GameListEntryContainer.Uninstalled"],
 [q="GameListEntryContainer.Container"][q="GameListEntryContainer.Uninstalled"]:is(:hover, [q="GameListEntryContainer.HoverOverlay"]) {
   color: var(--q-text-tertiary);
 }
 
-/* Updating, syncing and cloud problems keep a colored name, in the accent
-   text color instead of Steam's blue, at the regular weight where Steam
-   drops to light. Steam writes the status beside it. */
+/* Updating, syncing and cloud problems keep a colored name. */
 [q="GameListEntryContainer.Container"]:is([q="GameListEntryContainer.Updating"], [q="GameListEntryContainer.Synchronizing"], [q="GameListEntryContainer.CloudError"], [q="GameListEntryContainer.CloudOutOfDate"]) {
   color: var(--q-accent-text);
   font-weight: 400;
@@ -329,17 +308,13 @@
   color: var(--q-status-ingame);
 }
 
-/* Status text beside the name, such as Update Queued. It reads as a text step
-   under the name and never takes a hue. The doubled class matches the weight
-   of Steam's status text rule. */
+/* Status text beside the name, such as Update Queued. The doubled class matches Steam's. */
 [q="GameListEntryContainer"] [q="DownloadProgress"][q="DownloadProgress"] {
   color: var(--q-text-secondary);
 }
 
-/* Long titles. Each virtual cell only has a minimum width, so it grows to
-   the title and the list clips it with no ellipsis. Pinning the cell to the
-   list width, and letting the bare name spans of installed games shrink,
-   brings the ellipsis back. */
+/* Steam's cells only have a minimum width, so long titles were clipped with no ellipsis.
+   Pinning the cell to the list width brings it back. */
 [q="NoSearchResultsContainer.Container"] [role="gridcell"] {
   width: 100%;
 }
@@ -351,11 +326,8 @@
   white-space: nowrap;
 }
 
-/* Selected row. The doubled state class outweighs Steam's per-state
-   selected colors and its selected hover fill. The accent bar is a pseudo
-   element, not a box shadow, because keyboard focus clears box shadows.
-   As in a Windows list, a selected row under the pointer steps down to the
-   pressed fill, so it still answers the pointer. */
+/* The accent bar is a pseudo element because keyboard focus clears box shadows. The doubled
+   state class outweighs Steam's selected colors. */
 [q="GameListEntryContainer.Container"][q="GameListEntryContainer.Selected"][q="GameListEntryContainer.Selected"] {
   color: var(--q-text-primary);
   background-color: var(--q-fill-subtle-hover);
@@ -389,9 +361,8 @@
   pointer-events: none;
 }
 
-/* High contrast mode drops box shadows and replaces background colors, which
-   would hide the search focus edge, the selected row marker and the hover
-   fills. System colors survive, so they are redrawn with them. */
+/* High contrast mode would hide the search focus edge, the selected row marker and the hover
+   fills. */
 @media (forced-colors: active) {
   :is([q="GameListEntryContainer.Container"], [q="SectionHeaderContent.Container"], [q="ViewFiltersBar.Filters"] [q="CheckboxWithImage"]):hover {
     outline: 1px solid CanvasText;

@@ -1,7 +1,5 @@
-/* Type. Text up to 14px uses the text stack, 20px and up uses the display
-   stack. Families are resolved from fonts installed on the PC, nothing is
-   downloaded. Motiva Sans stays in the stack so Steam still renders if the
-   Segoe UI Variable families are missing. */
+/* The text stack is for up to 14px, the display stack for 20px and up. Motiva Sans is the
+   fallback when Segoe UI Variable is not installed. */
 :root {
   --q-font-text: "Segoe UI Variable Text", "Segoe UI", "Motiva Sans", sans-serif;
   --q-font-display: "Segoe UI Variable Display", "Segoe UI", "Motiva Sans", sans-serif;
@@ -18,12 +16,8 @@ body {
   background-color: var(--q-bg-base);
 }
 
-/* Headings take the display stack only at 20px and up. A heading with no
-   class keeps the browser size of 1.5em or more, which is 21px or larger on
-   14px text. Steam sizes its classed headings itself and most are small, so
-   those keep the text stack and the surface files set display on the large
-   ones, like dialog titles. Event schedule dates are Steam's one 20px classed
-   heading in a window Quartz styles. */
+/* Unclassed headings are 21px or larger, so they take the display stack. Steam's classed ones
+   are mostly small, and the surface files handle the large ones. */
 :is(h1, h2):not([class]),
 [q="ScheduleTopDate"] {
   font-family: var(--q-font-display);

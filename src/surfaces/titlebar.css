@@ -1,9 +1,8 @@
 /* Title bar. One 32px row placed by shell.css. The bar takes the frame's base
    fill, so this file only styles the items in it. */
 
-/* Back and forward sit over the bar's left padding, 40 by 32 each, like a
-   Windows app's back button. They live in the nav, not the bar, so they need
-   their own no-drag region and a layer above the bar. */
+/* Back and forward live in the nav, not the bar, so they need their own no-drag region and a
+   layer above it. */
 [q="SuperNav"] [q="SuperNavMenu.Arrow"] {
   grid-area: 1 / 1;
   justify-self: start;
@@ -51,9 +50,7 @@
   color: var(--q-text-disabled);
 }
 
-/* Window buttons. Windows 11 uses flat 46px cells, so the container grows to
-   fit three of them. The cells keep Steam's no-drag region, which is what
-   keeps them clickable inside the draggable title area. */
+/* Window buttons, 46px cells. Steam's no-drag region is what keeps them clickable. */
 [q="DragArea.TitleBar"] [q="DragArea.WindowControls"] {
   flex-basis: 138px;
 }
@@ -77,10 +74,8 @@
   display: none;
 }
 
-/* Title bar buttons (announcements, notifications, Big Picture). Neutral ones
-   are flat like Windows title bar buttons and only fill under the pointer.
-   The active announcement is Steam's call to action, so it takes the accent
-   fill with a black label. */
+/* Announcements, notifications and Big Picture. The active announcement is Steam's call to
+   action, so it takes the accent. */
 [q="BranchBar.TitleBarControls"] [q="BranchBar.Button"] {
   border-radius: var(--q-radius-control);
   transition: color var(--q-motion-fade), background-color var(--q-motion-fade);
@@ -121,9 +116,7 @@
   color: var(--q-text-secondary);
 }
 
-/* New notifications mark attention with the accent, the same as an active
-   announcement. Green stays reserved for Play and success. The bell glyph
-   draws in currentColor, so the label color reaches it. */
+/* New notifications. Green stays reserved for Play and success. */
 [q="BranchBar.NotificationsButton"][q="BranchBar.HasNew"] {
   background-color: var(--q-accent-fill);
   color: var(--q-on-accent);
@@ -149,10 +142,8 @@
   color: var(--q-on-accent);
 }
 
-/* Account pill. Flat like the buttons beside it and showing only the round
-   avatar with a presence dot. The name stays in the markup for assistive
-   tech but is hidden visually. Steam's hover fill sits two classes deep, so
-   the doubled key outweighs it. */
+/* Account pill. The name is hidden visually but stays for assistive tech. The doubled key
+   outweighs Steam's hover fill. */
 [q="BranchBar.AccountMenu"][q="BranchBar.AccountMenu"] {
   position: relative;
   padding: 0 4px;
@@ -201,12 +192,8 @@
   box-shadow: none;
 }
 
-/* Presence dot. Steam's 2px status bar becomes an 8px dot at the bottom
-   right, cut out of the avatar by a ring in the title bar color. Each state
-   has its own shape so it never rests on color alone. Filled for online and
-   in game, a crescent for away and snooze, a hollow ring for offline, which
-   is also how Steam marks invisible. Do not disturb sets no class here, so
-   it shows as the state underneath. */
+/* Each state has its own shape so it never rests on color alone. Do not disturb sets no class
+   here, so it shows as the state underneath. */
 [q="BranchBar.AccountMenu"] [q="avatarHolder.avatarStatus"][q="avatarHolder.avatarStatus"] {
   top: auto;
   bottom: -2px;

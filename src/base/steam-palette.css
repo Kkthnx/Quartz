@@ -1,10 +1,5 @@
-/* Steam's own design variables. Its newer parts, such as progress bars,
-   switches, spinners, dropdowns, notifications and the store pages it draws
-   itself, take every color from two twelve step scales, a blue grey and a
-   blue, and every size from one type scale. Pointing those at the Quartz
-   roles restyles all of them at once, in windows that have no rules of their
-   own too. The root is doubled to outweigh Steam's definitions whichever
-   order the files load in. */
+/* Steam's newer parts take every color and size from these scales, so mapping them restyles
+   windows that have no rules here. The root is doubled to outweigh Steam's. */
 :root:root {
   --color-greyneutral-1: var(--q-bg-sunken);
   --color-greyneutral-2: var(--q-bg-base);
@@ -59,9 +54,8 @@
   --line-height-9: 52px;
 }
 
-/* Steam's filled buttons put white text on the accent. The Windows accent is
-   light in dark mode and takes black. Red, green and other buttons name their
-   own color and keep the white. */
+/* Steam puts white text on the accent, which is too light for it in dark mode. Red, green and
+   other buttons keep the white. */
 [q="Kit.Button"]:is([q="Kit.ButtonBasic"], [q="Kit.ButtonVibrant"]):not([data-accent-color]) {
   color: var(--q-on-accent);
 }

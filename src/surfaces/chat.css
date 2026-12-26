@@ -1,6 +1,5 @@
-/* Chat windows. The tab strip is the base surface, the open tab and the
-   conversation share the layer step, so the tab reads as part of its page
-   the way a Windows 11 tab does. */
+/* The open tab and the conversation share the layer step, so the tab reads as part of its
+   page. */
 .friendsui-container .titleBarContainer.ChatTabs {
   background: var(--q-bg-base);
   border-color: transparent;
@@ -58,9 +57,8 @@
   font-family: var(--q-font-text);
 }
 
-/* Messages. The speaker's name is neutral and the status bar beside it is
-   hidden, as the avatar already shows presence. It keeps its space, which
-   holds the name clear of the avatar. */
+/* The avatar already shows presence, so the status bar is hidden. It keeps its space to hold
+   the name clear of the avatar. */
 .friendsui-container .ChatSpeaker .speakerStatus.speakerStatus {
   visibility: hidden;
 }

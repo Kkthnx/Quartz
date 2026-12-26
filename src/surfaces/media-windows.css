@@ -1,12 +1,7 @@
-/* Recordings and Screenshots, and Game Servers. Both are popup windows on
-   the layer step that dialogs.css paints. ClipManager is a plain class Steam
-   writes on the Recordings and Screenshots root, so it scopes that window.
-   The server browser root has a class map key. */
+/* Recordings and Screenshots, and Game Servers. ClipManager is a plain class Steam writes on
+   the first one's root. */
 
-/* Recordings and Screenshots header. Steam fades a blue grey gradient under
-   a blurred strip with a gradient border and a shadow, and the same again
-   along the bottom edge. Both become the layer step with a subtle stroke
-   toward the grid. The border keeps its width so nothing moves. */
+/* Recordings and Screenshots header. The border keeps its width so nothing moves. */
 .ClipManager [q="TopList"] [q="TopList.StickyHeader"] {
   background: var(--q-bg-layer);
   border-color: transparent;
@@ -32,10 +27,8 @@
   color: var(--q-text-primary);
 }
 
-/* Toolbar buttons. Steam paints them slate, turns them white with dark text
-   on hover and blue when a view toggle is on. Its hover rules reach four
-   classes, so the painter repeats the key to five and the states below only
-   change the custom properties, the same pattern as the dialog buttons. */
+/* Toolbar buttons. Steam's hover rules reach four classes, so the painter repeats the key to
+   five and the states only change custom properties. */
 .ClipManager [q="ButtonBox"] {
   --q-bb-fg: var(--q-text-primary);
   --q-bb-bg: var(--q-surface-card);
@@ -104,10 +97,8 @@
   color: var(--q-text-primary);
 }
 
-/* Source tabs. Steam marks the chosen tab with a grey fill that the shared
-   button painter replaces, which left no sign of the current tab. It is a
-   selection, so it takes the accent fill. The icons are white at three
-   elements of weight, so they follow the label color here. */
+/* Source tabs. The shared button painter replaces Steam's grey fill, which left no sign of the
+   current tab. The icons follow the label color. */
 [q="ServerBrowserDialog"] [q="SwitchTabButton"][q="ServerBrowserDialog.Selected"] {
   --q-btn-fg: var(--q-on-accent);
   --q-btn-bg: var(--q-accent-fill);
@@ -126,10 +117,8 @@
   color: inherit;
 }
 
-/* Server list. Steam draws a navy well with a dark border and an inner
-   shadow. It becomes a card with the control stroke, so the list reads as
-   one bounded area on the layer step. Steam's rules sit at four and five
-   classes, so each one here repeats its last key once. */
+/* Server list. Steam's rules sit at four and five classes, so each one here repeats its last
+   key. */
 [q="ServerBrowserDialog"] [q="ServerBrowserDialog.DialogBody"] [q="ServerTabPane"] [q="ServerList"][q="ServerList"] {
   background: var(--q-surface-card);
   border-color: var(--q-stroke-control);
@@ -194,11 +183,8 @@
   box-shadow: inset 3px 0 0 var(--q-accent-fill);
 }
 
-/* High contrast mode keeps borders and outlines in system colors but drops
-   box shadows and fills. Toolbar buttons get a ButtonText edge, the toggle
-   that is on and the chosen tab and row use the selection pair, every cell
-   in the chosen row inherits that text color, and the header band gets a
-   rule under it. Focused buttons keep the focus ring. */
+/* High contrast mode drops box shadows and fills. Every cell in the chosen row inherits the
+   selection text color. */
 @media (forced-colors: active) {
   .ClipManager [q="ButtonBox"][q="ButtonBox"][q="ButtonBox"][q="ButtonBox"]:not(:focus-visible) {
     outline: 1px solid ButtonText;

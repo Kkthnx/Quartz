@@ -6,9 +6,7 @@
   color: var(--q-accent-text);
 }
 
-/* The notifications menu's View All button takes the secondary button look
-   from the dialogs, a card fill with the control edge. Steam sets a blue grey
-   fill that lightens on hover and removes the outline. */
+/* The notifications menu's View All button. Steam removes its outline. */
 [q="BranchBar.NotificationHeader"] [q="BranchBar.AllNotificationsButton"][q="BranchBar.AllNotificationsButton"] {
   background: var(--q-surface-card);
   box-shadow: inset 0 0 0 1px var(--q-stroke-control);

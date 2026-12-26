@@ -1,10 +1,6 @@
-/* Library home. The What's New row, the Add shelf row and the shelves below
-   it with their game capsules. Capsule art keeps Steam's size, so only its corners, the
-   text, the rules and the small controls around the art change. */
+/* Library home. Capsule art keeps Steam's size. */
 
-/* The empty strip Steam keeps above library pages, where browser pages show
-   the URL bar. The title bar already separates the content layer, so the
-   strip goes. */
+/* The empty strip Steam keeps where browser pages show the URL bar. */
 [q="LocalContentContainer"] [q="URLBarReplacement"] {
   display: none;
 }
@@ -80,9 +76,7 @@
   background-color: color-mix(in srgb, var(--q-bg-sunken) 80%, transparent);
 }
 
-/* The News label is hidden until hover and shows in the accent text color.
-   Steam's hover rule carries five classes, so the hover form repeats the
-   container to match its weight. */
+/* Steam's hover rule carries five classes, so the hover form repeats the container. */
 [q="PartnerEventRowCapsule.HoversEnabled"] [q="EventSummaryContainer"] [q="EventSummaryType"] {
   color: transparent;
 }
@@ -134,9 +128,7 @@
   color: var(--q-text-primary);
 }
 
-/* Add shelf. Steam shows it at half opacity and brightens the whole row on
-   hover. Here it reads as a text button at full opacity, with the fill on
-   hover and the disabled text color when another empty shelf is open. */
+/* Add shelf. Steam shows it at half opacity and brightens the row on hover. */
 [q="AddShowcaseRow"] {
   color: var(--q-text-secondary);
   font-weight: 400;
@@ -305,9 +297,8 @@
   color: var(--q-text-primary);
 }
 
-/* The button on a tile is the accent button, or the Play button when the
-   game can start, with the colors of the game page. Steam draws a second
-   lit edge around it on hover. */
+/* The button on a tile, in the colors of the game page. Steam draws a second lit edge around
+   it on hover. */
 [q="LibraryItemBox"][q="LibraryItemBox"][q="LibraryItemBox"] [q="LibraryItem.Action"]:not([q="LibraryItem.Disabled"]) {
   --q-tile-fg: var(--q-on-accent);
   --q-tile-bg: var(--q-accent-fill);

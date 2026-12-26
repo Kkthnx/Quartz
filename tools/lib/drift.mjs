@@ -5,8 +5,7 @@ import { steamFiles } from "./steam-files.mjs";
 // Skin selectors written as [q="Anchor.Key"] go through the class map and fail
 // loudly when Steam renames a key. Plain `.Name` selectors bypass it, so this
 // checks that each such name still shows up in Steam's own files.
-// QuartzNavItem marks the nav items that Quartz's own script adds.
-const OWN = [/^MillenniumWindow_/, /^Millennium(Settings|DesktopSidebar(_\w+)?)$/, /^q-/, /^QuartzNavItem$/];
+const OWN = [/^MillenniumWindow_/, /^Millennium(Settings|DesktopSidebar(_\w+)?)$/, /^q-/];
 // Names in here belong to Steam's web pages, which are not in the client.
 const WEB = "surfaces/web.css";
 const TOKEN = /-?[A-Za-z_][\w-]*/g;

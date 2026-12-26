@@ -622,7 +622,7 @@ select {
   -webkit-app-region: no-drag;
 }
 
-:is(._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ, :where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._3vCzSrrXZzZjVJFZNg9SGu > :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR), .ip-YZhijAMZcuRoXBGiye), .QuartzNavItem) {
+:is(._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ, :where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._3vCzSrrXZzZjVJFZNg9SGu > :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR), .ip-YZhijAMZcuRoXBGiye)) {
   position: relative;
   box-sizing: border-box;
   min-height: 36px;
@@ -639,7 +639,7 @@ select {
   transition: background-color var(--q-motion-fade);
 }
 
-:is(._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ, :where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._3vCzSrrXZzZjVJFZNg9SGu > :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR), .ip-YZhijAMZcuRoXBGiye), .QuartzNavItem)::before {
+:is(._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ, :where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._3vCzSrrXZzZjVJFZNg9SGu > :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR), .ip-YZhijAMZcuRoXBGiye))::before {
   content: "";
   position: absolute;
   top: 0;
@@ -661,12 +661,12 @@ select {
 
 ._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD:not(._2cO0HdvLEGAdhosLekWsmo):is(:hover, ._--XFGHAJq5c-) > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ,
 ._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ,
-:is(:where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._2foCkpRXhqq0UGVE50BWqj, .ip-YZhijAMZcuRoXBGiye, ._1TdaAqMFadi0UTqilrkelR), .QuartzNavItem):not(._2Sdix9OOEHP6z_b4W2oaU9):hover {
+:is(:where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._2foCkpRXhqq0UGVE50BWqj, .ip-YZhijAMZcuRoXBGiye, ._1TdaAqMFadi0UTqilrkelR)):not(._2Sdix9OOEHP6z_b4W2oaU9):hover {
   background-color: var(--q-fill-subtle-hover);
 }
 
 ._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD:not(._2cO0HdvLEGAdhosLekWsmo):active > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ,
-:is(:where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._2foCkpRXhqq0UGVE50BWqj, .ip-YZhijAMZcuRoXBGiye, ._1TdaAqMFadi0UTqilrkelR), .QuartzNavItem):not(._2Sdix9OOEHP6z_b4W2oaU9):active {
+:is(:where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._2foCkpRXhqq0UGVE50BWqj, .ip-YZhijAMZcuRoXBGiye, ._1TdaAqMFadi0UTqilrkelR)):not(._2Sdix9OOEHP6z_b4W2oaU9):active {
   background-color: var(--q-fill-subtle-pressed);
 }
 
@@ -750,7 +750,7 @@ select {
 }
 
 @media not all and (min-width: 1400px) {
-  :is(._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ, :where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._3vCzSrrXZzZjVJFZNg9SGu > :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR), .ip-YZhijAMZcuRoXBGiye), .QuartzNavItem) {
+  :is(._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ, :where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._3vCzSrrXZzZjVJFZNg9SGu > :is(._2foCkpRXhqq0UGVE50BWqj, ._1TdaAqMFadi0UTqilrkelR), .ip-YZhijAMZcuRoXBGiye)) {
     padding-right: 0;
     font-size: 0;
   }
@@ -766,7 +766,7 @@ select {
   }
 
   ._7AlhCx3XGzBeIrQaCneUD._7AlhCx3XGzBeIrQaCneUD:not(._2cO0HdvLEGAdhosLekWsmo):is(:hover, ._--XFGHAJq5c-) > ._19axKcqYRuaJ8vdYKYmtTQ._19axKcqYRuaJ8vdYKYmtTQ,
-  :is(:where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._2foCkpRXhqq0UGVE50BWqj, .ip-YZhijAMZcuRoXBGiye, ._1TdaAqMFadi0UTqilrkelR), .QuartzNavItem):not(._2Sdix9OOEHP6z_b4W2oaU9):hover {
+  :is(:where(._3mz8wQ6Q44B8P7pzPP4Iyw:has(> ._3Z7VQ1IMk4E3HsHvrkLNgo > ._3Z3ohQ8-1NKnCZkbS6fvy)) :is(._2foCkpRXhqq0UGVE50BWqj, .ip-YZhijAMZcuRoXBGiye, ._1TdaAqMFadi0UTqilrkelR)):not(._2Sdix9OOEHP6z_b4W2oaU9):hover {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }

@@ -1,13 +1,5 @@
-/* Menus. The root menus (Steam, View, Friends, Games, Help), the supernav
-   dropdowns, the tray and friend menus and the library right-click menu all
-   share one popup markup. The first four open in their own windows, so the
-   window itself is the menu. The library menu opens inside the main window,
-   so this file loads in both entries.
-
-   Observed with a menu window open and raw key events sent (arrows, Home,
-   End, Tab, Escape). Focus stayed on the popup, no item took it and no item
-   gained a state class. Hover and the active class on an open submenu
-   parent carry the highlight. */
+/* The root, supernav, tray, friend and library menus share one markup. The library menu opens
+   inside the main window, so both entries load this file. */
 
 /* Window mode. The menu windows are sized to the popup, so nothing around it
    may paint. Steam adds no shadow here and the window edge would cut one off. */
@@ -16,14 +8,8 @@
   background: transparent;
 }
 
-/* Surface. Steam paints a radial gradient on the popup and a flat blue on the
-   inner list, so the background shorthand clears the gradient. The edge is
-   a 1px stroke with no shadow, because most menus are their own window sized
-   to the menu and a shadow would be cut off. Without the shadow the Windows
-   flyout stroke is too faint to show, so the edge is the control step. The stroke is
-   an inset outline so it adds no size to a window that Steam measured. The
-   popup is tabindex 0 and holds focus, so the base ring would box the whole
-   menu. The focus-visible rule keeps the stroke instead. */
+/* The edge is an inset outline with no shadow, as most menus are windows sized to the menu.
+   The popup itself holds focus, so the base ring would box the whole menu. */
 [q="ContextMenuPopup.contextMenu"][q="ContextMenuPopup.ContextMenuPosition"] {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
@@ -47,9 +33,7 @@
   padding: 2px 4px;
 }
 
-/* The root and supernav lists reuse the inner element as a list with
-   padding: 0 !important. Only an important rule can give the items room
-   from the edge, so these two keep their inset the same way. */
+/* These two lists set padding: 0 !important, so only an important rule can inset the items. */
 [q="ContextMenuPopup.contextMenu"] [q="MenuWrapper.MenuPopup"],
 [q="ContextMenuPopup.contextMenu"] [q="SuperNavMenu.MenuPopup"] {
   padding: 2px 4px !important;
@@ -99,10 +83,8 @@
   cursor: default;
 }
 
-/* Checked items. Steam colors the text blue and has a 4px bar that its own
-   selector never reveals. Windows keeps the text as it is, so a 3px accent marker at the start
-   edge shows the state without color alone. The marker is positioned out of
-   flow, so checked and unchecked rows keep the same size. */
+/* Checked items. Steam has a 4px bar that its own selector never reveals. The marker is out of
+   flow, so rows keep the same size. */
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"].menuChecked {
   position: relative;
 }
@@ -134,10 +116,8 @@
   fill: var(--q-text-secondary);
 }
 
-/* Separators. Steam draws them as a border on the next item, a hairline hr
-   or a bare div, and the restart plugin adds one with inline styles. They
-   all become one 1px line. The stroke step is the control one because the
-   subtle step is within one level of the menu surface and would not show. */
+/* Separators, a border on the next item, an hr or a bare div. The subtle stroke would not show
+   on the menu surface. */
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.ContextMenuSeparator"],
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.ContextMenuHRSeparator"],
 [q="ContextMenuPopup.contextMenu"] [q="MenuWrapper.Separator"] {
@@ -158,9 +138,8 @@
   background: var(--q-stroke-control) !important;
 }
 
-/* Submenus that open inside a list instead of as their own popup. The rule
-   sits under the menu class, so a main window view that reuses these names
-   never matches it. */
+/* Submenus inside a list. The menu class keeps this off main window views that reuse the
+   names. */
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.PopoutSubMenu"] [q="ContextMenuPopup.PopoutSubMenuItems"] {
   background: var(--q-surface-raised);
   border-radius: var(--q-radius-overlay);
@@ -169,10 +148,8 @@
   outline-offset: -1px;
 }
 
-/* The library menu's first row is the game's primary action. Play uses the
-   play fill and the actions that start a download use the accent. Pause,
-   Stop and Cancel read as ordinary rows. Steam gives every one of them a
-   gradient and capital letters. */
+/* The library menu's first row is the game's primary action. Pause, Stop and Cancel read as
+   ordinary rows. */
 [q="ContextMenuPopup.contextMenu"] [q="ContextMenuPopup.contextMenuItem"][q="OverlayAppDetails.ContextMenuAction"] {
   background: none;
   text-transform: none;
@@ -218,9 +195,8 @@
   color: var(--q-on-play);
 }
 
-/* High contrast mode replaces background colors, so the checked marker is
-   redrawn with a system color, the item under the pointer gets an edge and
-   the menu edge is the text color. */
+/* High contrast mode replaces background colors, so the marker, hover and menu edge are
+   redrawn. */
 @media (forced-colors: active) {
   [q="ContextMenuPopup.contextMenu"][q="ContextMenuPopup.ContextMenuPosition"],
   [q="ContextMenuPopup.contextMenu"][q="ContextMenuPopup.ContextMenuPosition"]:focus-visible,

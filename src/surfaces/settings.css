@@ -1,15 +1,5 @@
-/* The paged dialog shared by the Steam settings window, the game properties
-   window and Millennium's own pages. Each is a page list on the left and a
-   page on the right, so they share one set of rules. The scope list names the
-   window class Millennium puts on the html element for settings and for
-   properties, plus the two containers Millennium's pages render in, and the
-   popup and main entries both import this file. Controls inside the pages come
-   from controls.css and text and surfaces that only the two Steam windows use
-   are in dialogs.css, which the main entry does not load.
-
-   Hierarchy, as in Windows Settings. The page list sits on the base step, the
-   page on the layer step and the rows on the card step, so each level reads as
-   one step above the one behind it. */
+/* The paged dialog of the settings and properties windows and Millennium's pages. The popup
+   and main entries both import this file, but the main one does not load dialogs.css. */
 
 /* Page list. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListColumn"] {
@@ -28,10 +18,8 @@
   overflow-wrap: anywhere;
 }
 
-/* Items. Steam inverts a hovered item to a light fill. The rows take the
-   hover fill instead, and the selected one adds the 3px accent bar that the
-   library list uses. The bar is a pseudo element so it needs no extra
-   markup. */
+/* Steam inverts a hovered item to a light fill. The selected one gets the library list's
+   accent bar. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="ResponsivePageList.PagedSettingsDialog_PageListItem"][q="ResponsivePageList.PagedSettingsDialog_PageListItem"] {
   position: relative;
   margin-inline: 4px;
@@ -81,9 +69,8 @@
   background: none;
 }
 
-/* Page title, 20px on 28px in the display stack. The repeated class
-   outweighs Steam's paged dialog title rule, and the type is set here as well
-   as in dialogs.css because the main window does not load that file. */
+/* The type is set here as well as in dialogs.css, which the main window does not load. The
+   repeated class outweighs Steam's title rule. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .DialogHeader.DialogHeader.DialogHeader.DialogHeader {
   margin-block: 8px 16px;
   font-family: var(--q-font-display);
@@ -143,12 +130,8 @@
   color: var(--q-accent-text);
 }
 
-/* Toggle. The Windows switch, a 40 by 20 track with a 12px knob 4px in
-   from the end. Hover grows the knob to 14 and pressing stretches it to 17
-   by 14, both 3px in. Off is an empty track with the strong edge and a light
-   knob, and on is the accent track with a dark knob. Steam slides a blue
-   layer under a 22px knob, so the layer here only fades. Disabled takes the
-   Windows disabled steps instead of a dimmed copy. */
+/* Toggle. The knob is 12px, 14px on hover and 17 by 14 pressed. Steam slides a blue layer
+   under its knob, so here that layer only fades. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) [q="GamepadDialogContent.Toggle"][q="GamepadDialogContent.Toggle"] {
   width: 40px;
   height: 20px;
@@ -272,10 +255,8 @@
   background: var(--q-accent-fill);
 }
 
-/* Slider. Steam names these classes in two modules with the same keys, so the
-   plain class names are used. The filled part and the handle take the accent
-   and the unfilled track the strong edge color, which stays readable on the
-   card. */
+/* Slider. Steam names these classes in two modules with the same keys, so the plain names are
+   used. */
 :is(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .MillenniumSettings, .MillenniumDesktopSidebar) .SliderControl .SliderTrack {
   --left-track-color: var(--q-accent-fill);
   background-color: var(--q-stroke-strong);
@@ -286,11 +267,8 @@
   box-shadow: inset 0 0 0 1px var(--q-stroke-strong);
 }
 
-/* High contrast mode replaces backgrounds and drops box shadows, which left the
-   toggle track, its knob and the active page bar with nothing to draw. Each one
-   is redrawn from system colors. The knob and bar are system color fills, which
-   the mode keeps, and the track gets an outline. A disabled toggle draws its
-   track and knob in the disabled text color. */
+/* High contrast mode left the toggle and the active page bar with nothing to draw. System
+   color fills survive it. */
 /* Column heads on the Notifications page. Windows writes them as sentences. */
 [q="NotificationSettings.ColumnHeads"] * {
   text-transform: none;

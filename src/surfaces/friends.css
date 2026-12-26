@@ -1,7 +1,5 @@
-/* Friends list window. Steam stacks blue-grey gradients, a grey tab strip and
-   text tinted by status. Here the window is one base surface, names are plain
-   text and the status line carries the color. Its class names are written out
-   in Steam's own markup, so few of them go through the class map. */
+/* Friends list window. Steam writes most of these class names by hand, so few go through the
+   class map. */
 .friendsui-container body,
 .friendsui-container .friendListHeaderContainer,
 .friendsui-container .FriendsListContent,

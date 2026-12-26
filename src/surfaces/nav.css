@@ -1,23 +1,6 @@
-/* Navigation pane. Store, Library, Community, Profile and Console become the
-   rows of a Windows navigation pane in column 1 of the grid in shell.css.
-   The pane is 220px with icon and label from 1400px up and a 48px icon rail
-   below that. The arrows moved to the title bar in titlebar.css.
-
-   Steam opens an item's hover flyout at the left and bottom of the item's
-   wrapper, read each time it shows. The wrapper therefore shrinks to a 0 by 0
-   box at the pane's right edge, level with the row top, and the button draws
-   the row back over the pane. The flyout opens beside the pane with its top
-   on the row's top and covers no other row. The button is still inside the
-   wrapper, so hover and click work as before.
-
-   Steam's selected and hover rules weigh four classes, so the item key is
-   tripled and the button key doubled to win by weight, not load order.
-
-   The footer rows from the bottom bar in shell.css and the script's own
-   items share the row look below. Only the Steam items need the anchor.
-   The footer rules carry the same :has() guard as the grid, inside :where()
-   so the weights stay the same, which leaves Steam's bar in Small Mode
-   untouched. */
+/* Steam opens a flyout at the item wrapper's left and bottom, so the wrapper shrinks to 0 by 0
+   at the pane's right edge and the button draws the row back over the pane. The item key is
+   tripled and the button key doubled to outweigh Steam's four classes. */
 
 /* The wrapper holds a 36px row with 2px above and below. */
 [q="SuperNavMenu"][q="SuperNavMenu"] {
@@ -33,7 +16,7 @@
 
 /* The row. 4px from each pane edge, a 40px icon box, then the label on one
    line. The label stays primary text in every state but disabled. */
-:is([q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], :where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"]), .QuartzNavItem) {
+:is([q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], :where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"])) {
   position: relative;
   box-sizing: border-box;
   min-height: 36px;
@@ -50,7 +33,7 @@
   transition: background-color var(--q-motion-fade);
 }
 
-:is([q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], :where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"]), .QuartzNavItem)::before {
+:is([q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], :where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"]))::before {
   content: "";
   position: absolute;
   top: 0;
@@ -71,19 +54,16 @@
   margin: 0;
 }
 
-/* Hover holds while the item's flyout is open, so the row stays lit while
-   the mouse is in the flyout. Selected rows follow Windows' navigation pane.
-   The selected fill is the hover fill, and under the pointer it steps down
-   to the pressed fill and back up while pressed, so a selected row still
-   answers the pointer. */
+/* Hover holds while the item's flyout is open. A selected row steps down to the pressed fill
+   under the pointer, as in Windows. */
 [q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):is(:hover, [q="MenuWrapper.MenuOpen"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
 [q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu.Selected"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
-:is(:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.DownloadStatusContent"], [q="BottomBarContainer.FriendsButton"]), .QuartzNavItem):not([q="BottomBarContainer.Disabled"]):hover {
+:is(:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.DownloadStatusContent"], [q="BottomBarContainer.FriendsButton"])):not([q="BottomBarContainer.Disabled"]):hover {
   background-color: var(--q-fill-subtle-hover);
 }
 
 [q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):active > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
-:is(:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.DownloadStatusContent"], [q="BottomBarContainer.FriendsButton"]), .QuartzNavItem):not([q="BottomBarContainer.Disabled"]):active {
+:is(:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.DownloadStatusContent"], [q="BottomBarContainer.FriendsButton"])):not([q="BottomBarContainer.Disabled"]):active {
   background-color: var(--q-fill-subtle-pressed);
 }
 
@@ -121,11 +101,8 @@
   animation: none;
 }
 
-/* Icons. No item has a class of its own. Store, Library and Community go by
-   position. Profile is the only item whose button holds a span, and Console
-   follows it. Positions 4 and 5 back them up before the persona loads, when
-   the span is missing. The Profile and Console rules come last and Console's
-   weighs more, so a hidden Community still leaves both their own icons. */
+/* No item has a class of its own. Profile is the only one whose button holds a span, and
+   positions 4 and 5 back that up until the persona loads. */
 [q="SuperNavMenu"][q="SuperNavMenu"]:nth-child(1 of [q="SuperNavMenu"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"]::before {
   background-image: svg("store");
 }
@@ -146,9 +123,8 @@
   background-image: svg("console");
 }
 
-/* Footer icons. Steam's own icons give way to the pane's, so every row has
-   its icon in the same 40px box and its label in the same column. While a
-   game downloads its cover is hidden the same way. */
+/* Footer icons, in the same 40px box as the nav rows. A downloading game's cover is hidden
+   too. */
 :where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) [q="BottomBarContainer.BottomBar"][q="BottomBarContainer.BottomBar"] [q="BottomBarContainer.Icon"] {
   display: none;
 }
@@ -165,9 +141,8 @@
   background-image: svg("friends");
 }
 
-/* Profile. The account name is hidden visually and stays in the markup for
-   assistive tech. A fixed label stands in, since the pane never shows the
-   name and the title bar keeps the avatar. */
+/* Profile. The account name is hidden visually but stays for assistive tech, and a fixed label
+   stands in. */
 [q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"] > span {
   font-size: 0;
   line-height: 0;
@@ -181,7 +156,7 @@
 
 /* The rail shows icons only. The labels keep their text for assistive tech. */
 @media not all and (min-width: 1400px) {
-  :is([q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], :where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"]), .QuartzNavItem) {
+  :is([q="SuperNavMenu"][q="SuperNavMenu"][q="SuperNavMenu"] > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"], :where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.BottomBar"] > :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.FriendsButton"]), [q="BottomBarContainer.DownloadStatusContent"])) {
     padding-right: 0;
     font-size: 0;
   }
@@ -199,7 +174,7 @@
   }
 
   [q="SuperNavMenu"][q="SuperNavMenu"]:not([q="SuperNavMenu.Disabled"]):is(:hover, [q="MenuWrapper.MenuOpen"]) > [q="SuperNavMenu.MenuButton"][q="SuperNavMenu.MenuButton"],
-  :is(:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.DownloadStatusContent"], [q="BottomBarContainer.FriendsButton"]), .QuartzNavItem):not([q="BottomBarContainer.Disabled"]):hover {
+  :is(:where([q="OuterFrame"]:has(> [q="DragArea.TopBar"] > [q="SuperNavBar"])) :is([q="BottomBarContainer.AddGameButton"], [q="BottomBarContainer.DownloadStatusContent"], [q="BottomBarContainer.FriendsButton"])):not([q="BottomBarContainer.Disabled"]):hover {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }
