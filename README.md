@@ -12,25 +12,15 @@ Quartz is a skin for the Steam desktop client that gives it a clean, flat Window
 
 Quartz needs Millennium 3.7 or newer and is tested on 3.10.0.
 
-Open PowerShell and run this line. It downloads the latest release from this repository and puts it into the Millennium themes folder.
-
-```powershell
-irm https://raw.githubusercontent.com/Kkthnx/Quartz/main/install.ps1 | iex
-```
-
-Restart Steam. Then open the Millennium settings, go to Themes and select Quartz.
-
-Run the same line again to update. Copies installed this way do not update by themselves. To remove it, run this one.
-
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Kkthnx/Quartz/main/install.ps1))) -Uninstall
-```
-
-### By hand
-
-1. Download `Quartz.zip` from the [latest release](https://github.com/Kkthnx/Quartz/releases/latest). The green Code button gives you the source instead.
+1. Download [Quartz.zip](https://github.com/Kkthnx/Quartz/releases/latest/download/Quartz.zip) from the latest release. The green Code button gives you the source instead.
 2. Unpack it into `Steam/millennium/themes`, so that you get `themes/Quartz/skin.json`.
 3. Restart Steam. Then open the Millennium settings, go to Themes and select Quartz.
+
+To update, delete the `Quartz` folder and unpack the new release. To remove it, delete the folder and restart Steam.
+
+### With the script
+
+[install.ps1](https://github.com/Kkthnx/Quartz/releases/latest/download/install.ps1) does the same steps for you. Download it, right-click it and choose Run with PowerShell. Run it again to update. Copies installed from GitHub do not update by themselves.
 
 ## Options
 
@@ -77,7 +67,7 @@ The CSS files in the main folder are built, so edit `src/` instead. It needs Nod
 - `npm test` runs the tests
 - `npm run contrast` checks the text contrast of every color set
 - `tools/link.ps1` links this folder into Millennium with a junction
-- `sh tools/package.sh` packs `Quartz.zip`. Pushing a tag such as `v0.1.0` does the same on GitHub and publishes the release
+- `sh tools/package.sh` packs `Quartz.zip`. Pushing a tag such as `v0.1.1` does the same on GitHub and publishes the release
 
 ## Credits
 

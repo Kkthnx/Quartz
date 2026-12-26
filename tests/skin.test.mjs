@@ -22,7 +22,7 @@ const asList = (v) => (Array.isArray(v) ? v : [v]);
 test("identity fields", () => {
   assert.equal(skin.name, "Quartz");
   assert.equal(skin.author, "Kkthnx");
-  assert.equal(skin.version, "0.1.0");
+  assert.equal(skin.version, "0.1.1");
   assert.deepEqual(skin.github, { owner: "Kkthnx", repo_name: "Quartz" });
   assert.equal(skin.RootColors, "colors.css");
 });

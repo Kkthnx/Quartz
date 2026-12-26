@@ -2,7 +2,7 @@
   "name": "Quartz",
   "description": "A clean Windows 11 look for the Steam desktop client.",
   "author": "Kkthnx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "github": { "owner": "Kkthnx", "repo_name": "Quartz" },
   "header_image": "https://raw.githubusercontent.com/Kkthnx/Quartz/main/assets/header.jpg",
   "splash_image": "https://raw.githubusercontent.com/Kkthnx/Quartz/main/assets/game-page.jpg",
